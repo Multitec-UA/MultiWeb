@@ -46,9 +46,9 @@ head1() { printf '\n== %s\n' "$1"; }
 # i18n/templates + i18n/strings.json (see group 24). Every check below that iterates
 # HTML_PAGES therefore checks the English half too, which is the point — an accessibility
 # or SEO regression that only lands on one language is exactly the kind that ships.
-HTML_PAGES=(src/index.html src/inscripcion.html src/enlaces.html src/404.html
-            src/en/index.html src/en/inscripcion.html src/en/enlaces.html src/en/404.html)
-ES_PAGES=(src/index.html src/inscripcion.html src/enlaces.html src/404.html)
+HTML_PAGES=(src/index.html src/inscripcion.html src/eventos.html src/enlaces.html src/404.html
+            src/en/index.html src/en/inscripcion.html src/en/eventos.html src/en/enlaces.html src/en/404.html)
+ES_PAGES=(src/index.html src/inscripcion.html src/eventos.html src/enlaces.html src/404.html)
 
 # ---------------------------------------------------------------------------
 head1 "0. This script cannot report a false failure through a broken pipe"
@@ -107,6 +107,8 @@ for page in pages:
             continue
         url = clean if clean.startswith("/") else posixpath.join(base, clean)
         url = posixpath.normpath(url)
+        # a page at the root has base "//", which normpath keeps; one slash is the URL
+        url = "/" + url.lstrip("/")
         if clean.endswith("/") and not url.endswith("/"):
             url += "/"
         if url in locations or url.rstrip("/") in locations:
@@ -455,7 +457,7 @@ head1 "11. A phone has navigation"
 # got the logo and nothing else. No way to reach any section of an 11,000px page, and no
 # INSCRÍBETE, on the page students arrive at from Instagram. style.css styled the panel and
 # script.js drove it; only the markup was ever missing. Audit item 2.1.
-for page in src/index.html src/inscripcion.html src/en/index.html src/en/inscripcion.html; do
+for page in src/index.html src/inscripcion.html src/eventos.html src/en/index.html src/en/inscripcion.html src/en/eventos.html; do
   flat=$(tr '\n' ' ' < "$page")
   ok=1
   case "$flat" in *'id="menu-item"'*) ;; *) echo "  $page: no #menu-item panel"; ok=0 ;; esac
@@ -691,6 +693,8 @@ def to_file(url):
     rel = url[len(SITE):].lstrip("/")
     if rel == "" or rel.endswith("/"):
         rel += "index.html"
+    elif "." not in rel.rsplit("/", 1)[-1]:
+        rel += ".html"          # /eventos is served from eventos.html by nginx
     return pathlib.Path("src") / rel
 
 locs = re.findall(r"<loc>([^<]+)</loc>", xml)
@@ -706,6 +710,8 @@ for f in sorted(pathlib.Path("src").glob("*.html")) + sorted(pathlib.Path("src/e
     if re.search(r'<meta name="robots" content="[^"]*noindex', f.read_text(encoding="utf-8")):
         continue
     rel = str(f.relative_to("src"))
+    if rel in ("eventos.html", "en/eventos.html"):
+        rel = rel[:-len(".html")]       # the canonical URL has no extension
     want.append(SITE + "/" + rel.replace("index.html", ""))
 for url in want:
     if url not in locs:
@@ -857,7 +863,7 @@ en_html=$(curl -sS -H 'Accept-Language: es-ES,es;q=0.9' "$BASE_URL/en/")
 grep -q '<html lang="en">' <<<"$en_html" \
   && pass "/en/ is English even when the browser asks for Spanish" \
   || fail "/en/ did not answer in English"
-for pair in "/en:301" "/en/:200" "/en/inscripcion.html:200" "/en/enlaces:200" "/enlaces:200"; do
+for pair in "/en:301" "/en/:200" "/en/inscripcion.html:200" "/en/eventos:200" "/eventos:200" "/en/enlaces:200" "/enlaces:200"; do
   u="${pair%%:*}"; want="${pair##*:}"
   got=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE_URL$u")
   [ "$got" = "$want" ] && pass "$u -> $got" || fail "$u -> $got, expected $want"
@@ -921,7 +927,9 @@ for page in pages:
             print("    %s: the switch has no href — it is not a link" % page)
         if " lang=" not in a:
             print("    %s: the switch must carry lang= as well as hreflang=" % page)
-    if re.search(r"onclick=|<select\b", html):
+    # (the archive's year filter on /eventos is a <select>, the one control that is not a
+    # switch; it is exempted by its id, not by loosening the rule)
+    if re.search(r'onclick=|<select\b(?![^>]*id="evp-year")', html):
         print("    %s: the switch must stay a plain link, with no script" % page)
     # An English page that links back into the Spanish tree drops the visitor's language
     # without warning. The English pages link relatively (inscripcion.html, #faq), which

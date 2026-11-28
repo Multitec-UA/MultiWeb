@@ -53,7 +53,7 @@ DEFAULT = "es"
 SITE = "https://multitecua.com"
 # Kept in step with the /assets/vN/ segment in the templates by tests/verify.sh
 # group 7 and by test_events.py, so a version bump cannot leave the cards behind.
-ASSETS = "../assets/v22"
+ASSETS = "../assets/v23"
 
 # The endonym is deliberately NOT a translated string: a language is offered in its own
 # language, so an English reader on the Spanish page recognises the word without reading
@@ -74,6 +74,14 @@ PAGES = {
     },
     "inscripcion.html": {
         "url": {"es": "/inscripcion.html", "en": "/en/inscripcion.html"},
+        "indexable": True,
+    },
+    "eventos.html": {
+        # The whole calendar: the month grid, what is coming and the archive. nginx serves
+        # /eventos and /en/eventos from these files, like /enlaces; the .html URL is never
+        # linked. Indexable, unlike /enlaces: it is the one page that makes the events
+        # public and searchable, which is the point of it.
+        "url": {"es": "/eventos", "en": "/en/eventos"},
         "indexable": True,
     },
     "enlaces.html": {
@@ -136,7 +144,24 @@ def context(page: str, lang: str, table: dict) -> dict:
             if row is None:
                 raise SystemExit("events: no such string: %s" % key)
             return row.get(in_lang) or row[DEFAULT]
-        ctx["@events"] = events_table.render(lang, string, asset_prefix=ASSETS)
+        ctx["@events"] = events_table.render(lang, string, asset_prefix=ASSETS,
+                                             limit=events_table.HOME_RENDER)
+    if page == "eventos.html":
+        def string(key, in_lang):
+            row = table["strings"].get(key)
+            if row is None:
+                raise SystemExit("events: no such string: %s" % key)
+            return row.get(in_lang) or row[DEFAULT]
+        loaded = events_table.load()
+        ctx["@evp_cards"] = events_table.render_page(lang, string, asset_prefix=ASSETS,
+                                                     events=loaded)
+        ctx["@evp_years"] = "\n".join(
+            '                        <option value="%s">%s</option>' % (y, y)
+            for y in events_table.years(loaded))
+        ctx["@evp_cats"] = "\n".join(
+            '                    <button type="button" class="evp-chipfilter evp-cat-%s"'
+            ' data-cat="%s" aria-pressed="false" hidden>%s</button>'
+            % (c, c, string("events_cat_" + c, lang)) for c in events_table.categories())
     if cfg["indexable"]:
         lines = ['    <link rel="alternate" hreflang="%s" href="%s%s">' % (l, SITE, cfg["url"][l])
                  for l in LANGUAGES]

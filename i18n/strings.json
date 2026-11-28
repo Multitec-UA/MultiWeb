@@ -1219,6 +1219,158 @@
     "act_cohetes_body": {
       "es": "Diseñamos, construimos y lanzamos cohetes de alta potencia con aviónica propia. Lucentum voló a 459 m en una competición universitaria L1. El siguiente apunta a unos 2.400 m.",
       "en": "We design, build and fly high-power rockets with our own avionics. Lucentum flew to 459 m at a university L1 competition. The next one aims at about 2,400 m."
+    },
+    "evp_title": {
+      "es": "Eventos | MultitecUA",
+      "en": "Events | MultitecUA"
+    },
+    "evp_meta_description": {
+      "es": "Calendario público de MultitecUA: próximos eventos, hackathons, game jams, talleres y charlas, y todo el archivo desde 2010 con filtros por categoría, año y texto.",
+      "en": "MultitecUA public calendar: upcoming events, hackathons, game jams, workshops and talks, and the whole archive since 2010 with filters by category, year and text."
+    },
+    "evp_h1": {
+      "es": "Todos los eventos",
+      "en": "All the events"
+    },
+    "evp_lede": {
+      "es": "Lo que viene, lo que ya pasó y quién lo organizó. Elige una categoría, busca por nombre y abre cualquier evento para ver todos sus datos.",
+      "en": "What is coming, what already happened and who ran it. Pick a category, search by name and open any event to see all its details."
+    },
+    "evp_jump_label": {
+      "es": "En esta página",
+      "en": "On this page"
+    },
+    "evp_jump_calendar": {
+      "es": "Calendario",
+      "en": "Calendar"
+    },
+    "evp_jump_upcoming": {
+      "es": "Próximos",
+      "en": "Upcoming"
+    },
+    "evp_jump_archive": {
+      "es": "Archivo",
+      "en": "Archive"
+    },
+    "evp_filter_label": {
+      "es": "Categorías",
+      "en": "Categories"
+    },
+    "evp_filter_hint": {
+      "es": "Pulsa una o varias para filtrar el calendario, los próximos y el archivo.",
+      "en": "Tap one or more to filter the calendar, the upcoming events and the archive."
+    },
+    "evp_calendar_title": {
+      "es": "Mes a mes",
+      "en": "Month by month"
+    },
+    "evp_cal_label": {
+      "es": "Calendario de eventos",
+      "en": "Events calendar"
+    },
+    "evp_prev_month": {
+      "es": "Mes anterior",
+      "en": "Previous month"
+    },
+    "evp_next_month": {
+      "es": "Mes siguiente",
+      "en": "Next month"
+    },
+    "evp_today": {
+      "es": "Hoy",
+      "en": "Today"
+    },
+    "evp_month_tbc": {
+      "es": "Sin día fijo este mes",
+      "en": "No fixed day this month"
+    },
+    "evp_month_empty": {
+      "es": "No hay eventos este mes con estos filtros.",
+      "en": "No events this month with these filters."
+    },
+    "evp_goto_next": {
+      "es": "Ir al próximo evento",
+      "en": "Go to the next event"
+    },
+    "evp_more_in_day": {
+      "es": "+%d más",
+      "en": "+%d more"
+    },
+    "evp_upcoming_title": {
+      "es": "Próximos eventos",
+      "en": "Upcoming events"
+    },
+    "evp_upcoming_empty": {
+      "es": "Ahora mismo no hay nada confirmado con estos filtros. Mira el archivo, o sigue a MultitecUA en Instagram para enterarte el primero.",
+      "en": "Nothing is confirmed right now with these filters. Browse the archive, or follow MultitecUA on Instagram to hear first."
+    },
+    "evp_archive_title": {
+      "es": "Eventos pasados",
+      "en": "Past events"
+    },
+    "evp_archive_lede": {
+      "es": "Todo lo que ya ha pasado, del más reciente al más antiguo.",
+      "en": "Everything that already happened, newest first."
+    },
+    "evp_search_label": {
+      "es": "Buscar",
+      "en": "Search"
+    },
+    "evp_search_placeholder": {
+      "es": "Nombre, lugar o tema",
+      "en": "Name, place or topic"
+    },
+    "evp_year_label": {
+      "es": "Año",
+      "en": "Year"
+    },
+    "evp_year_all": {
+      "es": "Todos los años",
+      "en": "All years"
+    },
+    "evp_count_many": {
+      "es": "%d eventos",
+      "en": "%d events"
+    },
+    "evp_count_one": {
+      "es": "1 evento",
+      "en": "1 event"
+    },
+    "evp_show_more": {
+      "es": "Mostrar más",
+      "en": "Show more"
+    },
+    "evp_empty": {
+      "es": "Ningún evento coincide. Prueba con otra categoría o borra la búsqueda.",
+      "en": "No event matches. Try another category or clear the search."
+    },
+    "evp_reset": {
+      "es": "Quitar filtros",
+      "en": "Clear filters"
+    },
+    "evp_more_info": {
+      "es": "Más información",
+      "en": "More information"
+    },
+    "evp_dialog_close": {
+      "es": "Cerrar",
+      "en": "Close"
+    },
+    "evp_dialog_place": {
+      "es": "Lugar",
+      "en": "Place"
+    },
+    "evp_dialog_when": {
+      "es": "Fecha",
+      "en": "Date"
+    },
+    "events_see_all": {
+      "es": "Ver todos los eventos",
+      "en": "See all events"
+    },
+    "events_see_all_hint": {
+      "es": "Calendario completo, archivo y filtros por categoría.",
+      "en": "Full calendar, archive and category filters."
     }
   }
 }

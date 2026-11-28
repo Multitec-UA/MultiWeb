@@ -98,7 +98,9 @@ def main() -> int:
     check(not dead, "no string in the table is unused by every template", ", ".join(dead[:8]))
 
     computed = sorted(k for k in used if k.startswith("@"))
-    known_computed = set(build.context("index.html", "es", table))
+    known_computed = set()
+    for page in build.PAGES:       # computed values are per page: the events ones exist only on two
+        known_computed |= set(build.context(page, "es", table))
     unknown_computed = sorted(set(computed) - known_computed)
     check(not unknown_computed, "every {{@computed}} value a template asks for is produced",
           ", ".join(unknown_computed))
@@ -166,6 +168,9 @@ def main() -> int:
                 rel = href[len(build.SITE):].lstrip("/") or "index.html"
                 if rel.endswith("/"):
                     rel += "index.html"
+                elif "." not in rel.rsplit("/", 1)[-1]:
+                    # an extensionless URL (/eventos) is served from <name>.html by nginx
+                    rel += ".html"
                 if not (build.SRC / rel).exists():
                     dangling.append("%s -> %s" % (path.name, href))
     check(not dangling, "every hreflang alternate resolves to a page in src/", "; ".join(dangling))

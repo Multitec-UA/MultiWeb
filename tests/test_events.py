@@ -465,6 +465,57 @@ def main() -> int:
             print("     NOTE no upcoming event is confirmed yet. The wheel opens on the most "
                   "recent past one, which is correct behaviour but worth Sergio knowing.")
 
+    # -- 10. the homepage wheel is the recent past plus everything ahead -----------------
+    # The home page renders the newest HOME_RENDER rows and script.js drops the oldest past
+    # ones down to PAST_LIMIT, in the browser, where today is known. Three things can rot:
+    # the two numbers drifting apart, the rendered tail being too short to hold every
+    # upcoming event plus PAST_LIMIT past ones, and the full archive ceasing to be
+    # reachable. Added 2026-11-28 with /eventos.
+    js = (ROOT / "assets" / "js" / "script.js").read_text(encoding="utf-8")
+    m = re.search(r"var PAST_LIMIT = (\d+);", js)
+    check(bool(m) and int(m.group(1)) == events.HOME_PAST,
+          "script.js PAST_LIMIT equals HOME_PAST in events.py (%s)"
+          % (m.group(1) if m else "not found"))
+    if rows:
+        today_s = dt.date.today()
+        ahead = [e for e in rows
+                 if events._parse(e["end"] or e["start"]).date() >= today_s]
+        check(len(ahead) <= events.HOME_RENDER - events.HOME_PAST,
+              "the homepage tail can hold every upcoming event (%d ahead, room for %d)"
+              % (len(ahead), events.HOME_RENDER - events.HOME_PAST),
+              "raise HOME_RENDER in i18n/events.py, or upcoming events fall off the wheel")
+    for lang, path in (("es", "src/index.html"), ("en", "src/en/index.html")):
+        page = (ROOT / path).read_text(encoding="utf-8")
+        n = page.count('class="ev-card')
+        check(n == min(len(rows), events.HOME_RENDER) and 'href="eventos"' in page,
+              "%s renders %d wheel cards and links the events page" % (path, n))
+
+    # -- 11. /eventos reads the same file, and every category has a colour ---------------
+    css = (ROOT / "assets" / "css" / "eventos.css").read_text(encoding="utf-8")
+    uncoloured = [c for c in raw["categories"] if (".evp-cat-%s " % c) not in css
+                  and (".evp-cat-%s{" % c) not in css]
+    check(not uncoloured, "every category has a colour in eventos.css",
+          "no .evp-cat-<name> rule for: " + ", ".join(uncoloured))
+    for lang, path in (("es", "src/eventos.html"), ("en", "src/en/eventos.html")):
+        page = (ROOT / path).read_text(encoding="utf-8")
+        ids = re.findall(r'<li class="evp-card[^"]*" data-id="([^"]+)"', page)
+        want = sorted(e["id"] for e in rows)
+        check(sorted(ids) == want,
+              "%s carries every event exactly once (%d of %d)" % (path, len(ids), len(rows)),
+              "the page and events.json disagree: run python3 i18n/build.py")
+        chips = re.findall(r'class="evp-chipfilter evp-cat-(\w+)"', page)
+        check(chips == raw["categories"],
+              "%s offers one filter per category, in the file's order" % path)
+    js2 = (ROOT / "assets" / "js" / "eventos.js").read_text(encoding="utf-8")
+    page = (ROOT / "src" / "eventos.html").read_text(encoding="utf-8")
+    attrs = sorted(set(re.findall(r"getAttribute\('(data-[a-z-]+)'\)", js2)))
+    root_tag = re.search(r'<div class="evp"[^>]*>', page, re.S).group(0)
+    card_attrs = {"data-start", "data-end", "data-id", "data-cat", "data-year", "data-kind",
+                  "data-cancelled", "data-tentative"}
+    missing = [a for a in attrs if a not in card_attrs and (a + "=") not in root_tag]
+    check(not missing, "every data-* attribute eventos.js reads is in the markup",
+          ", ".join(missing))
+
     print("\n%d checks, %d failed" % (len(CHECKS), len(FAILED)))
     return 1 if FAILED else 0
 

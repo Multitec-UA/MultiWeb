@@ -145,6 +145,30 @@
         return L.days.replace('%d', days);
     }
 
+    // ---- pass 0: keep the recent past, not the whole archive ------------------------
+    // The wheel shows every event still ahead plus the PAST_LIMIT most recent ones; the
+    // rest of the history lives on /eventos, which reads the same i18n/events.json.
+    // This is decided here and not in i18n/build.py for the usual reason: what is past
+    // depends on today, and src/*.html is generated and committed. build.py renders the
+    // newest HOME_RENDER rows, a superset, and this pass drops the oldest past ones.
+    // PAST_LIMIT is mirrored by HOME_PAST in i18n/events.py; test_events.py fails if the
+    // two numbers ever differ. A cancelled card counts as past when its date has passed.
+    var PAST_LIMIT = 20;
+
+    function trimPast() {
+        var now = new Date();
+        var past = cards.filter(function (card) {
+            var end = endOf(card);
+            return end && now > end;
+        });
+        var drop = past.slice(0, Math.max(0, past.length - PAST_LIMIT));
+        drop.forEach(function (card) {
+            if (card.parentNode) card.parentNode.removeChild(card);
+        });
+        cards = cards.filter(function (card) { return drop.indexOf(card) === -1; });
+    }
+    trimPast();
+
     // ---- pass 1: what has happened, what has not, and what is next -----------------
     var featured = null;
 

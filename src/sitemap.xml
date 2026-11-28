@@ -58,4 +58,24 @@
   <priority>0.80</priority>
 </url>
 
+<url>
+  <loc>https://multitecua.com/eventos</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://multitecua.com/eventos"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://multitecua.com/en/eventos"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://multitecua.com/eventos"/>
+  <lastmod>2026-11-28T12:00:00+00:00</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.90</priority>
+</url>
+
+<url>
+  <loc>https://multitecua.com/en/eventos</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://multitecua.com/eventos"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://multitecua.com/en/eventos"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://multitecua.com/eventos"/>
+  <lastmod>2026-11-28T12:00:00+00:00</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.80</priority>
+</url>
+
 </urlset>

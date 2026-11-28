@@ -132,6 +132,13 @@ SERIES_EMBLEM = {
     "charlas":              "multitec.webp",
 }
 
+# The homepage wheel: how many of the newest rows build.py renders into the page, and how
+# many PAST cards the browser keeps of them. The second number is mirrored by PAST_LIMIT in
+# assets/js/script.js (tests/test_events.py fails when the two disagree). Everything older
+# lives on /eventos, which reads the same events.json.
+HOME_RENDER = 60
+HOME_PAST = 20
+
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # Three shapes, and which one is used says how well the date is known. Sergio, 2026-08-31:
@@ -394,7 +401,7 @@ def strings_used(table_path: pathlib.Path = TABLE):
     return ({"events_cat_" + c for c in raw["categories"]}
             | {"events_role_" + r for r in ROLES}
             | {"events_aud_" + a for a in AUDIENCES}
-            | {"events_approx", "events_pill_cancelled"})
+            | {"events_approx", "events_pill_cancelled", "evp_more_info"})
 
 
 def when_label(ev, lang):
@@ -436,8 +443,16 @@ def _e(text):
     return html.escape(text, quote=True)
 
 
-def render(lang, strings, asset_prefix="../assets/v14", events=None):
+def render(lang, strings, asset_prefix="../assets/v14", events=None, limit=None):
     """The <li> list for the events wheel, in one language.
+
+    `limit` keeps only the LAST n rows in chronological order. The homepage uses it:
+    it is not "the last n past events", because what is past depends on today and the
+    page is generated once and committed. The tail of the sorted list is a superset of
+    "every upcoming event plus the recent past" for as long as fewer than
+    HOME_RENDER - HOME_PAST events are still ahead, which tests/test_events.py checks;
+    assets/js/script.js then trims the rendered tail to exactly HOME_PAST past cards in
+    the browser, where today is known.
 
     `strings` is the resolved i18n table (build.py hands over a lookup so the labels the
     card needs — the category name, the 'more information' link — come out of the same
@@ -445,6 +460,8 @@ def render(lang, strings, asset_prefix="../assets/v14", events=None):
     """
     if events is None:
         events = load()
+    if limit is not None:
+        events = events[-limit:]
     out = []
     for index, ev in enumerate(events):
         w, h = ev["_image_size"]
@@ -520,6 +537,91 @@ def render(lang, strings, asset_prefix="../assets/v14", events=None):
                 _e(ev["summary"][lang]),
                 _e(where),
                 asset_prefix, _e(emblem),
+            )
+        )
+    return "\n".join(out)
+
+
+
+def categories(table_path: pathlib.Path = TABLE):
+    """The closed vocabulary, in the order events.json declares it."""
+    return json.loads(table_path.read_text(encoding="utf-8"))["categories"]
+
+
+def years(events):
+    """Every year that has at least one event, newest first, for the archive's filter."""
+    return sorted({ev["start"][:4] for ev in events}, reverse=True)
+
+
+def render_page(lang, strings, asset_prefix="../assets/v23", events=None):
+    """Every event as one card, newest first, for /eventos.
+
+    One list, in the page, and nothing else carries the data: the calendar, the upcoming
+    grid and the archive are all built by assets/js/eventos.js out of these <li>, moving
+    them or reading their data-* attributes. That is what keeps events.json the only file
+    anybody edits, and what keeps the page honest with scripting off: it is then simply
+    the whole archive, newest first.
+
+    Past versus upcoming is NOT decided here for the same reason it is not on the
+    homepage: it depends on today, and src/*.html is generated and committed.
+    """
+    if events is None:
+        events = load()
+    out = []
+    for ev in sorted(events, key=sort_key, reverse=True):
+        w, h = ev["_image_size"]
+        kind = ev.get("image_kind", "photo")
+        category = strings("events_cat_" + ev["category"], lang)
+        role = strings("events_role_" + ev["role"], lang)
+        audience = strings("events_aud_" + ev["audience"], lang)
+        where = ev["location"][lang] + " \u00b7 " + audience if ev.get("location") else audience
+        tentative = bool(ev.get("tentative"))
+        cancelled = bool(ev.get("cancelled"))
+        clock = ev["start"][11:] if precision(ev["start"]) == "exact" else ""
+        time_span = "" if clock in ("", "00:00") else '<span class="evp-time">%s</span>' % _e(clock)
+        if tentative:
+            time_span += '<span class="evp-approx">%s</span>' % _e(strings("events_approx", lang))
+        badge = ('<p class="evp-pill">%s</p>' % _e(strings("events_pill_cancelled", lang))
+                 if cancelled else "")
+        link = ev.get("link")
+        link_html = ('<a class="evp-link" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+                     % (_e(link), _e(strings("evp_more_info", lang)))) if link else ""
+        out.append(
+            '                    <li class="evp-card%s" data-id="%s" data-start="%s"%s data-cat="%s"'
+            ' data-year="%s" data-kind="%s"%s%s>\n'
+            '                        <article class="evp-inner">\n'
+            '                            <div class="evp-media">\n'
+            '                                <img class="evp-img" src="%s/images/%s" alt="%s"'
+            ' width="%d" height="%d" loading="lazy" decoding="async">\n'
+            '                                %s\n'
+            '                            </div>\n'
+            '                            <div class="evp-body">\n'
+            '                                <p class="evp-meta"><span class="evp-badge evp-cat-%s">%s</span>'
+            '<span class="evp-role">%s</span></p>\n'
+            '                                <p class="evp-when"><time datetime="%s">%s</time>%s</p>\n'
+            '                                <h3 class="evp-title">%s</h3>\n'
+            '                                <p class="evp-summary">%s</p>\n'
+            '                                <p class="evp-where">%s</p>\n'
+            '                                <p class="evp-state"></p>\n'
+            '                                %s\n'
+            '                            </div>\n'
+            '                        </article>\n'
+            '                    </li>'
+            % (
+                " is-cancelled" if cancelled else "",
+                _e(ev["id"]), _e(ev["start"]),
+                (' data-end="%s"' % _e(ev["end"])) if ev.get("end") else "",
+                _e(ev["category"]), _e(ev["start"][:4]), _e(kind),
+                ' data-tentative="1"' if tentative else "",
+                ' data-cancelled="1"' if cancelled else "",
+                asset_prefix, _e(ev["image"]), _e(ev["image_alt"][lang]), w, h,
+                badge,
+                _e(ev["category"]), _e(category), _e(role),
+                _e(ev["start"]), _e(when_label(ev, lang)), time_span,
+                _e(ev["title"][lang]),
+                _e(ev["summary"][lang]),
+                _e(where),
+                link_html,
             )
         )
     return "\n".join(out)
