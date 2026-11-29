@@ -401,7 +401,7 @@ def strings_used(table_path: pathlib.Path = TABLE):
     return ({"events_cat_" + c for c in raw["categories"]}
             | {"events_role_" + r for r in ROLES}
             | {"events_aud_" + a for a in AUDIENCES}
-            | {"events_approx", "events_pill_cancelled", "evp_more_info"})
+            | {"events_approx", "events_pill_cancelled", "evp_more_info", "events_in_calendar"})
 
 
 def when_label(ev, lang):
@@ -441,6 +441,18 @@ def when_label(ev, lang):
 
 def _e(text):
     return html.escape(text, quote=True)
+
+
+def glyph(category):
+    """The category's glyph, an inline <use> of the page's own sprite.
+
+    One drawing per category, the same on the homepage wheel, the /eventos legend, its
+    cards and its dialog (audit 2026-11-29, P1-2): the brand has one hue, so colour alone
+    cannot tell six categories apart, and the shape is what does. Decorative for a screen
+    reader, because the category's name is always printed beside it.
+    """
+    return ('<svg class="ic-cat" aria-hidden="true" focusable="false">'
+            '<use href="#ic-cat-%s"></use></svg>' % _e(category))
 
 
 def render(lang, strings, asset_prefix="../assets/v14", events=None, limit=None):
@@ -500,12 +512,12 @@ def render(lang, strings, asset_prefix="../assets/v14", events=None, limit=None)
 
         out.append(
             '                            <li class="ev-card%s" style="--i:%d"'
-            ' data-start="%s"%s%s%s>\n'
+            ' data-id="%s" data-start="%s"%s%s%s>\n'
             '                                <article class="ev-inner">\n'
             '                                    <div class="ev-media">\n'
             '                                        <img class="ev-img ev-img-%s" src="%s/images/%s"'
             ' alt="%s" width="%d" height="%d" loading="lazy" decoding="async">\n'
-            '                                        <p class="ev-cat">%s</p>\n'
+            '                                        <p class="ev-cat ev-cat-%s">%s%s</p>\n'
             '                                        <p class="ev-role ev-role-%s">%s</p>\n'
             '%s'
             '                                    </div>\n'
@@ -515,6 +527,7 @@ def render(lang, strings, asset_prefix="../assets/v14", events=None, limit=None)
             '                                        <h3 class="ev-title">%s</h3>\n'
             '                                        <p class="ev-summary">%s</p>\n'
             '                                        <p class="ev-where">%s</p>\n'
+            '                                        <a class="ev-more" href="eventos#%s">%s</a>\n'
             '                                    </div>\n'
             '                                    <div class="ev-foot">\n'
             '                                        <p class="ev-state"></p>\n'
@@ -526,16 +539,19 @@ def render(lang, strings, asset_prefix="../assets/v14", events=None, limit=None)
             % (
                 " " + CANCELLED_CLASS if cancelled else "",
                 index,
+                _e(ev["id"]),
                 _e(ev["start"]),
                 (' data-end="%s"' % _e(ev["end"])) if ev.get("end") else "",
                 ' data-tentative="1"' if tentative else "",
                 ' data-cancelled="1"' if cancelled else "",
                 _e(kind), asset_prefix, _e(ev["image"]), _e(ev["image_alt"][lang]), w, h,
-                _e(category), _e(ev["role"]), _e(role), cancel_badge,
+                _e(ev["category"]), glyph(ev["category"]), _e(category),
+                _e(ev["role"]), _e(role), cancel_badge,
                 _e(ev["start"]), _e(when_label(ev, lang)), time_span,
                 heading,
                 _e(ev["summary"][lang]),
                 _e(where),
+                _e(ev["id"]), _e(strings("events_in_calendar", lang)),
                 asset_prefix, _e(emblem),
             )
         )
@@ -553,7 +569,7 @@ def years(events):
     return sorted({ev["start"][:4] for ev in events}, reverse=True)
 
 
-def render_page(lang, strings, asset_prefix="../assets/v23", events=None):
+def render_page(lang, strings, asset_prefix="../assets/v24", events=None):
     """Every event as one card, newest first, for /eventos.
 
     One list, in the page, and nothing else carries the data: the calendar, the upcoming
@@ -596,7 +612,7 @@ def render_page(lang, strings, asset_prefix="../assets/v23", events=None):
             '                                %s\n'
             '                            </div>\n'
             '                            <div class="evp-body">\n'
-            '                                <p class="evp-meta"><span class="evp-badge evp-cat-%s">%s</span>'
+            '                                <p class="evp-meta"><span class="evp-badge evp-cat-%s">%s%s</span>'
             '<span class="evp-role">%s</span></p>\n'
             '                                <p class="evp-when"><time datetime="%s">%s</time>%s</p>\n'
             '                                <h3 class="evp-title">%s</h3>\n'
@@ -616,7 +632,7 @@ def render_page(lang, strings, asset_prefix="../assets/v23", events=None):
                 ' data-cancelled="1"' if cancelled else "",
                 asset_prefix, _e(ev["image"]), _e(ev["image_alt"][lang]), w, h,
                 badge,
-                _e(ev["category"]), _e(category), _e(role),
+                _e(ev["category"]), glyph(ev["category"]), _e(category), _e(role),
                 _e(ev["start"]), _e(when_label(ev, lang)), time_span,
                 _e(ev["title"][lang]),
                 _e(ev["summary"][lang]),

@@ -53,7 +53,7 @@ DEFAULT = "es"
 SITE = "https://multitecua.com"
 # Kept in step with the /assets/vN/ segment in the templates by tests/verify.sh
 # group 7 and by test_events.py, so a version bump cannot leave the cards behind.
-ASSETS = "../assets/v23"
+ASSETS = "../assets/v24"
 
 # The endonym is deliberately NOT a translated string: a language is offered in its own
 # language, so an English reader on the Spanish page recognises the word without reading
@@ -158,10 +158,15 @@ def context(page: str, lang: str, table: dict) -> dict:
         ctx["@evp_years"] = "\n".join(
             '                        <option value="%s">%s</option>' % (y, y)
             for y in events_table.years(loaded))
+        # One chip per category, after the template's own "Todas": the category's glyph,
+        # its name and a count eventos.js fills in. `hidden` until the script that makes
+        # them work has run.
         ctx["@evp_cats"] = "\n".join(
-            '                    <button type="button" class="evp-chipfilter evp-cat-%s"'
-            ' data-cat="%s" aria-pressed="false" hidden>%s</button>'
-            % (c, c, string("events_cat_" + c, lang)) for c in events_table.categories())
+            '                            <button type="button" class="evp-chipfilter evp-cat-%s"'
+            ' data-cat="%s" aria-pressed="false" hidden>%s<span class="evp-cname">%s</span>'
+            '<span class="evp-n"></span></button>'
+            % (c, c, events_table.glyph(c), string("events_cat_" + c, lang))
+            for c in events_table.categories())
     if cfg["indexable"]:
         lines = ['    <link rel="alternate" hreflang="%s" href="%s%s">' % (l, SITE, cfg["url"][l])
                  for l in LANGUAGES]

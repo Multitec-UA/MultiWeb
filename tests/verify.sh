@@ -1139,6 +1139,25 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# WHY: the calendar's worst defect lived in what eventos.js DRAWS, which no file check can
+# see: a three-day hackathon as three chips with the same start time, a five-week programme
+# as a chip every Monday plus thirty unlabelled bands (audit 2026-11-29, P1-1). So with a
+# preview running, tests/calendar.test.js loads it in headless Chrome with the clock frozen
+# on 2026-11-29 and checks the drawing: one bar per event per week, one Tab stop for the
+# grid, the phone agenda, deep links, no sideways scroll, no page errors, no-JS fallback.
+# Exit 3 from the runner means it never ran, which is never a pass.
+if [ -n "${BASE_URL:-}" ]; then
+  head1 "28. The calendar as a browser draws it ($BASE_URL)"
+  out=$(BASE_URL="$BASE_URL" bash tests/test_calendar.sh 2>&1); rc=$?
+  while IFS= read -r line; do
+    case "$line" in PASS\ *) pass "${line#PASS }" ;; FAIL\ *) fail "${line#FAIL }" ;; esac
+  done <<< "$out"
+  if [ "$rc" -eq 3 ]; then fail "the browser test could not run: $out"; elif [ "$rc" -ne 0 ]; then fail "tests/calendar.test.js exited $rc"; fi
+else
+  head1 "28. The calendar in a browser: SKIPPED (set BASE_URL to a running preview to include)"
+fi
+
+# ---------------------------------------------------------------------------
 printf '\n'
 if [ "$FAILED" -eq 0 ]; then printf '\033[32mverify.sh: all checks passed\033[0m\n'; else printf '\033[31mverify.sh: FAILURES above\033[0m\n'; fi
 exit "$FAILED"

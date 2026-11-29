@@ -512,9 +512,35 @@ def main() -> int:
     root_tag = re.search(r'<div class="evp"[^>]*>', page, re.S).group(0)
     card_attrs = {"data-start", "data-end", "data-id", "data-cat", "data-year", "data-kind",
                   "data-cancelled", "data-tentative"}
-    missing = [a for a in attrs if a not in card_attrs and (a + "=") not in root_tag]
+    # the labels live on .evp; a few controls (the calendar, the view switch) carry their
+    # own, so anything else must at least be somewhere in the page's markup
+    missing = [a for a in attrs if a not in card_attrs and (a + "=") not in root_tag
+               and (" " + a + '="') not in page]
     check(not missing, "every data-* attribute eventos.js reads is in the markup",
           ", ".join(missing))
+
+    # -- 12. one category language, and the calendar draws a bar, not a band ---------------
+    # Audit 2026-11-29 (P1-1, P1-2, P2-8): a multi-day event was a chip on every day or a
+    # Monday chip plus unlabelled bands, and the six categories were three similar reds and
+    # three greys, with the homepage wheel speaking none of it. The drawing itself is
+    # checked in a browser by tests/calendar.test.js; these are the static halves of it.
+    check("LONG_DAYS" not in js2 and "function band(" not in js2 and ".evp-band" not in css,
+          "eventos.js draws no per-day bands (LONG_DAYS/band() are gone)")
+    check("renderWeek" in js2 and "MAX_LANES" in js2 and ".evp-week" in css,
+          "the month grid is drawn a week at a time, with lanes")
+    style = (ROOT / "assets" / "css" / "style.css").read_text(encoding="utf-8")
+    for c in raw["categories"]:
+        ok = all('<symbol id="ic-cat-%s"' % c in (build.TEMPLATES / t).read_text(encoding="utf-8")
+                 for t in ("index.html", "eventos.html"))
+        ok = ok and ("--cat-%s:" % c) in style and ("--cat-%s-dk:" % c) in style
+        ok = ok and (".ev-cat-%s " % c) in style and ("--cat-%s)" % c) in css
+        check(ok, "category %s has one glyph and one mark, shared by /eventos and the home wheel" % c)
+    home = (ROOT / "src" / "index.html").read_text(encoding="utf-8")
+    tags = re.findall(r'<p class="ev-cat ev-cat-(\w+)"><svg class="ic-cat"[^>]*><use href="#ic-cat-(\w+)">', home)
+    check(len(tags) == home.count('class="ev-card') and all(a == b for a, b in tags),
+          "every home wheel card tags its category with that category's glyph (%d)" % len(tags))
+    check(home.count('class="ev-more" href="eventos#') == home.count('class="ev-card'),
+          "every home wheel card links its own entry on /eventos")
 
     print("\n%d checks, %d failed" % (len(CHECKS), len(FAILED)))
     return 1 if FAILED else 0

@@ -284,10 +284,6 @@
       "es": "Lo que viene y lo que ya hicimos, en orden. Desliza la rueda para recorrer el calendario.",
       "en": "What is coming and what we already did, in order. Drag the wheel to travel the calendar."
     },
-    "events_hint": {
-      "es": "Desliza para recorrer el calendario",
-      "en": "Drag to travel the calendar"
-    },
     "events_track_label": {
       "es": "Calendario de eventos, del más antiguo al más próximo",
       "en": "Event calendar, from the oldest to the nearest"
@@ -1256,10 +1252,6 @@
       "es": "Categorías",
       "en": "Categories"
     },
-    "evp_filter_hint": {
-      "es": "Pulsa una o varias para filtrar el calendario, los próximos y el archivo.",
-      "en": "Tap one or more to filter the calendar, the upcoming events and the archive."
-    },
     "evp_calendar_title": {
       "es": "Mes a mes",
       "en": "Month by month"
@@ -1371,6 +1363,82 @@
     "events_see_all_hint": {
       "es": "Calendario completo, archivo y filtros por categoría.",
       "en": "Full calendar, archive and category filters."
+    },
+    "evp_filter_all": {
+      "es": "Todas",
+      "en": "All"
+    },
+    "evp_clear_n": {
+      "es": "Quitar filtros (%d)",
+      "en": "Clear filters (%d)"
+    },
+    "evp_active": {
+      "es": "Mostrando:",
+      "en": "Showing:"
+    },
+    "evp_showing": {
+      "es": "Mostrando %d de %d",
+      "en": "Showing %d of %d"
+    },
+    "evp_view_label": {
+      "es": "Vista",
+      "en": "View"
+    },
+    "evp_view_grid": {
+      "es": "Cuadrícula",
+      "en": "Grid"
+    },
+    "evp_view_list": {
+      "es": "Lista",
+      "en": "List"
+    },
+    "evp_search_clear": {
+      "es": "Borrar la búsqueda",
+      "en": "Clear the search"
+    },
+    "evp_continues": {
+      "es": "Continúa",
+      "en": "Continues"
+    },
+    "evp_day_none": {
+      "es": "sin eventos",
+      "en": "no events"
+    },
+    "evp_state_now": {
+      "es": "Ahora",
+      "en": "Now"
+    },
+    "evp_state_tomorrow": {
+      "es": "Mañana",
+      "en": "Tomorrow"
+    },
+    "evp_state_days": {
+      "es": "En %d días",
+      "en": "In %d days"
+    },
+    "evp_state_tbc": {
+      "es": "Por confirmar",
+      "en": "To be confirmed"
+    },
+    "evp_add_calendar": {
+      "es": "Añadir al calendario",
+      "en": "Add to calendar"
+    },
+    "evp_copy_link": {
+      "es": "Copiar enlace",
+      "en": "Copy link"
+    },
+    "evp_link_copied": {
+      "es": "Enlace copiado",
+      "en": "Link copied"
+    },
+    "evp_skip_archive": {
+      "es": "Saltar al archivo",
+      "en": "Skip to the archive"
+    },
+    "events_in_calendar": {
+      "es": "Ver en el calendario",
+      "en": "See it in the calendar"
     }
   }
 }

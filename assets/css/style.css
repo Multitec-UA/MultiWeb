@@ -33,6 +33,8 @@
     --mt-grey:   #BCBFBE;
     --mt-white:  #FFFFFF;
     --mt-red-1:  #FF3A41;
+    --mt-red-2:  #FF0009;
+    --mt-red-3:  #DB0008;
     --mt-red-4:  #630004;
     --mt-red-5:  #330002;
     --mt-grey-1: #F6F6F6;
@@ -87,6 +89,27 @@
     --wrap: 1180px;
     --gutter: clamp(16px, 4vw, 40px);
     --head-h: 68px;
+
+    /* The six event categories, ONE system for /eventos (calendar, legend, cards, dialog)
+       and the homepage wheel. The brand has one hue, so a colour alone cannot name six
+       things: each category also has a glyph (<symbol id="ic-cat-*">), and the glyph is
+       what carries identity. The colour carries the family: reds make something, greys
+       listen and meet. Every mark is >= 3:1 on the ground it is drawn on (WCAG 1.4.11);
+       measured values beside each. Light marks on white, dark marks on Gris 5 panels. */
+    --cat-hackathon: var(--mt-red);      /* 8.2:1 on white */
+    --cat-jam:       var(--mt-red-2);    /* 4.0:1 */
+    --cat-taller:    var(--mt-red-4);    /* 13.7:1 */
+    --cat-charla:    var(--mt-grey-5);   /* 16.2:1 */
+    --cat-jornada:   var(--mt-grey-4);   /* 7.8:1 */
+    --cat-social:    var(--mt-grey-3);   /* 3.8:1 */
+    --cat-hackathon-dk: var(--mt-red-1); /* 4.0:1 on the dark panel, 5.1:1 on the wheel */
+    --cat-jam-dk:       var(--mt-red-2); /* 3.5:1, 4.5:1 */
+    /* Rojo 3 is 2.7:1 on a dark panel and Rojo 4/5 vanish, so dark Taller is a tint of
+       Rojo 1 toward Blanco: a mix of two brand tokens, not a new hex. */
+    --cat-taller-dk:    color-mix(in srgb, var(--mt-red-1) 55%, var(--mt-white));
+    --cat-charla-dk:    var(--mt-grey-1);
+    --cat-jornada-dk:   var(--mt-grey);
+    --cat-social-dk:    var(--mt-grey-3); /* 3.7:1 */
 }
 
 /* ── base ────────────────────────────────────────────────────────────────── */
@@ -195,6 +218,9 @@ strong, b { font-weight: 700; }
 
 /* ── icons ───────────────────────────────────────────────────────────────── */
 .ic, .ic-fa { width: 20px; height: 20px; fill: currentColor; flex: none; }
+/* A category glyph. Sized here because an inline <svg> with no size is 300x150. Its
+   colour is the category mark, set by .evp-cat-* (eventos.css) or .ev-cat-* (below). */
+.ic-cat { width: 1em; height: 1em; flex: none; fill: none; color: var(--cat-mark, currentColor); }
 
 /* ── header ──────────────────────────────────────────────────────────────── */
 .site-head {
@@ -985,9 +1011,20 @@ strong, b { font-weight: 700; }
 
 .ev-cat {
     left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: rgba(23, 23, 26, .86);
     color: #fff;
 }
+/* The same glyph and mark the category wears on /eventos, in its dark-ground variant. */
+.ev-cat .ic-cat { width: 14px; height: 14px; }
+.ev-cat-hackathon { --cat-mark: var(--cat-hackathon-dk); }
+.ev-cat-jam       { --cat-mark: var(--cat-jam-dk); }
+.ev-cat-taller    { --cat-mark: var(--cat-taller-dk); }
+.ev-cat-charla    { --cat-mark: var(--cat-charla-dk); }
+.ev-cat-jornada   { --cat-mark: var(--cat-jornada-dk); }
+.ev-cat-social    { --cat-mark: var(--cat-social-dk); }
 
 .ev-pill {
     right: 12px;
@@ -1417,23 +1454,24 @@ strong, b { font-weight: 700; }
 .ev-prev .ic-fa { transform: rotate(180deg); }
 .ev-next { right: 14px; }
 
-.ev-hint {
-    max-width: none;
-    text-align: center;
-    color: #bcbfbe;
-    font-family: var(--font-ui);
-    font-size: 13px;
-    letter-spacing: .4px;
-    margin: 6px 0 0;
-}
 
 /* The way out of the wheel: every event, as a calendar and an archive. A white button on
    the dark band, like the join band's, so it is the loudest thing under the cards. */
-.ev-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s3) var(--s5); margin-top: var(--s6); }
-.ev-all .btn { background: var(--mt-white); border-color: var(--mt-white); color: var(--mt-red); }
+/* Stacked and centred on the same axis as the heading and the wheel: side by side, the
+   pair was centred as a unit and the button sat off-axis (audit 2026-11-29, P2-8). */
+.ev-all { display: flex; flex-direction: column; align-items: center; gap: var(--s2); margin-top: var(--s6); text-align: center; }
+.ev-all .btn { min-width: min(280px, 100%); justify-content: center; background: var(--mt-white); border-color: var(--mt-white); color: var(--mt-red); }
 .ev-all .btn:hover, .ev-all .btn:focus-visible { background: var(--mt-grey-1); border-color: var(--mt-grey-1); color: var(--mt-red-4); }
 .ev-all p { max-width: none; color: var(--mt-grey); font-size: var(--t-sm); }
 .events :focus-visible { outline-color: var(--ev-accent); }
+/* The way in from the top of the section, so the calendar is not only under the wheel. */
+.events-go { display: flex; justify-content: center; max-width: none; margin-top: var(--s2); }
+.events-go a { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--tap); color: var(--mt-white); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.events-go a:hover, .events-go a:focus-visible { color: var(--ev-accent); }
+.events-go .ic { width: 18px; height: 18px; }
+/* Each card's own entry on /eventos, which opens its detail there. */
+.ev-more { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; min-height: var(--tap); margin-top: 4px; font-family: var(--font-ui); font-size: 13px; font-weight: 700; color: var(--main-color); text-decoration: underline; text-underline-offset: 3px; }
+.ev-more:hover, .ev-more:focus-visible { color: var(--mt-red-4); }
 
 /* ---- narrow screens ---------------------------------------------------------
    The wheel is shallower on a phone: at 300px wide the neighbours are barely on screen,
@@ -1441,7 +1479,8 @@ strong, b { font-weight: 700; }
    better gesture. */
 
 @media only screen and (max-width: 767px) {
-    .events { --ev-card-w: 272px; --ev-gap: 20px; }
+    /* room under the button for the chat bubble, which is fixed bottom-right */
+    .events { --ev-card-w: 272px; --ev-gap: 20px; padding-bottom: 96px; }
 
     .ev-card .ev-inner {
         transform:
