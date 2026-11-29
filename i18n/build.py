@@ -46,6 +46,9 @@ import events as events_table  # i18n/events.py — the calendar and the box it 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = ROOT / "i18n" / "strings.json"
 TEMPLATES = ROOT / "i18n" / "templates"
+# Pieces more than one page shares (the header, the footer navigation). A template pulls
+# one in with {{>name}}, or {{>name|home}} for a piece only the home page carries.
+PARTIALS = ROOT / "i18n" / "partials"
 SRC = ROOT / "src"
 
 LANGUAGES = ("es", "en")
@@ -53,7 +56,7 @@ DEFAULT = "es"
 SITE = "https://multitecua.com"
 # Kept in step with the /assets/vN/ segment in the templates by tests/verify.sh
 # group 7 and by test_events.py, so a version bump cannot leave the cards behind.
-ASSETS = "../assets/v24"
+ASSETS = "../assets/v25"
 
 # The endonym is deliberately NOT a translated string: a language is offered in its own
 # language, so an English reader on the Spanish page recognises the word without reading
@@ -98,6 +101,7 @@ PAGES = {
 }
 
 KEY = re.compile(r"\{\{(@?[a-z_0-9]+)\}\}")
+INCLUDE = re.compile(r"^\{\{>([a-z_]+)(?:\|(home))?\}\}\n", re.M)
 FIELD = re.compile(r"\{(\w+)\}")
 
 
@@ -134,6 +138,14 @@ def context(page: str, lang: str, table: dict) -> dict:
         # resolve against the URL that was asked for — need to be told.
         "@home_href": PAGES["index.html"]["url"][lang],
         "@join_href": PAGES["inscripcion.html"]["url"][lang],
+        "@events_href": PAGES["eventos.html"]["url"][lang],
+        # The navigation marks the page you are on (aria-current="page"), and the home
+        # page's own sections are bare anchors there and /#about from anywhere else.
+        "@cur_home": ' aria-current="page"' if page == "index.html" else "",
+        "@cur_events": ' aria-current="page"' if page == "eventos.html" else "",
+        "@cur_join": ' aria-current="page"' if page == "inscripcion.html" else "",
+        "@sec": "" if page == "index.html" else PAGES["index.html"]["url"][lang],
+        "@head_class": " has-local-nav" if page == "index.html" else "",
     }
     # The events wheel. Only index.html asks for it, and loading the calendar is what
     # validates it — see i18n/events.py — so an event that breaks the card shape fails
@@ -202,7 +214,14 @@ def render(page: str, lang: str, table: dict) -> str:
         value = row.get(lang) or row[DEFAULT]
         return FIELD.sub(lambda m: variables[m.group(1)], value)
 
-    out = KEY.sub(resolve, (TEMPLATES / page).read_text(encoding="utf-8"))
+    def include(match):
+        name, only = match.group(1), match.group(2)
+        if only == "home" and page != "index.html":
+            return ""
+        return INCLUDE.sub(include, (PARTIALS / (name + ".html")).read_text(encoding="utf-8"))
+
+    text = INCLUDE.sub(include, (TEMPLATES / page).read_text(encoding="utf-8"))
+    out = KEY.sub(resolve, text)
     if missing:
         raise SystemExit("%s [%s]: no such string: %s" % (page, lang, ", ".join(sorted(set(missing)))))
     return out

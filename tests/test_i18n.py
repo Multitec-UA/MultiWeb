@@ -49,6 +49,10 @@ def main() -> int:
     variables = table["vars"]
     same_in_both = set(table["same_in_both"])
     templates = {p.name: p.read_text(encoding="utf-8") for p in build.TEMPLATES.glob("*.html")}
+    # the shared header and footer are templates too: their strings count as used, and
+    # their text goes through the same leftover-sentence check
+    templates.update({"partials/" + p.name: p.read_text(encoding="utf-8")
+                      for p in build.PARTIALS.glob("*.html")})
 
     # -- 1. both languages, always ------------------------------------------------
     missing = {k: sorted(set(build.LANGUAGES) - set(v))

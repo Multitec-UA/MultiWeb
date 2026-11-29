@@ -1139,6 +1139,57 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+head1 "29. The header keeps pages, home sections and other websites apart"
+# WHY: until round 3 (2026-11-29) one row mixed anchors of the home page (Qué es,
+# Multicasa...), a page of this site (Eventos) and another website (Cohetes), all looking
+# the same, and from /eventos the anchors were bare links to another page's sections.
+# The header now comes from ONE partial (i18n/partials/site_head.html): page tabs with
+# aria-current="page", the home sections only on the home page, and other Multitec sites
+# grouped under "Más webs", each marked as leaving the site. tests/calendar.test.js
+# checks the same in a browser; this is the offline half.
+navcheck=$(python3 - <<'PYNAV' 2>&1
+import re
+want = {'index.html': '/', 'eventos.html': '/eventos', 'inscripcion.html': '/inscripcion.html'}
+out = []
+for page, cur in want.items():
+    for prefix in ('', 'en/'):
+        path = 'src/' + prefix + page
+        html = open(path, encoding='utf-8').read()
+        head = re.search(r'<header class="site-head[^"]*">.*?</header>', html, re.S).group(0)
+        bar = re.search(r'<div class="wrap head-bar">.*?<div class="head-tools">', head, re.S)
+        bar = bar.group(0) if bar else head
+        current = re.findall(r'<a [^>]*href="([^"]+)"[^>]*aria-current="page"', bar)
+        expect = ('/en' + cur if prefix and cur != '/' else ('/en/' if prefix else cur))
+        if current != [expect]:
+            out.append('%s: aria-current="page" on %s, want [%s]' % (path, current, expect))
+        tabs = re.search(r'<nav class="nav nav-pages".*?</nav>', bar, re.S)
+        if not tabs:
+            out.append('%s: no page tabs (.nav-pages)' % path)
+        elif re.search(r'href="(https?:|[^"]*#)', tabs.group(0)):
+            out.append('%s: a page tab links an anchor or another site' % path)
+        sites = re.search(r'<details class="nav-sites">.*?</details>', bar, re.S)
+        ext = re.findall(r'<a class="ext" href="(https://[^"]+)"[^>]*>.*?</a>', sites.group(0) if sites else '', re.S)
+        if len(ext) < 2 or any('//multitecua.com' in h or '//www.multitecua.com' in h for h in ext):
+            out.append('%s: "Más webs" does not hold the other Multitec sites (%s)' % (path, ext))
+        local = 'class="local-nav"' in head
+        if local != (page == 'index.html'):
+            out.append('%s: the home-sections row is %s' % (path, 'here and should not be' if local else 'missing'))
+        if page != 'index.html' and re.search(r'href="#(about|activities|multicasa|members|faq|contact)"', html):
+            out.append('%s: a bare #anchor to a home section, which this page does not have' % path)
+        for a in re.findall(r'<a [^>]*href="https://(?!(?:www\.)?multitecua\.com)[^"]*multitecua\.com[^"]*"[^>]*>.*?</a>', head, re.S):
+            if 'ic-ext' not in a:
+                out.append('%s: a link to another Multitec site in the header without its mark' % path)
+print('\n'.join(out), end='')
+PYNAV
+)
+if [ -z "$navcheck" ]; then
+  pass "six pages: page tabs with aria-current, home sections on the home page only, other sites grouped and marked"
+else
+  fail "the header mixes its three kinds of link again"
+  printf '%s\n' "$navcheck" | sed 's/^/    /' | head -10
+fi
+
+# ---------------------------------------------------------------------------
 # WHY: the calendar's worst defect lived in what eventos.js DRAWS, which no file check can
 # see: a three-day hackathon as three chips with the same start time, a five-week programme
 # as a chip every Monday plus thirty unlabelled bands (audit 2026-11-29, P1-1). So with a

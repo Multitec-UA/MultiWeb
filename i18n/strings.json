@@ -896,10 +896,6 @@
       "es": "Saltar al contenido",
       "en": "Skip to content"
     },
-    "nav_label": {
-      "es": "Navegación principal",
-      "en": "Main navigation"
-    },
     "nav_activities": {
       "es": "Actividades",
       "en": "Activities"
@@ -1192,10 +1188,6 @@
       "es": "Las respuestas a lo que más nos preguntan están en la portada, y para todo lo demás tienes el correo de la asociación.",
       "en": "The answers to what we get asked most are on the home page, and for anything else there is the association’s mail."
     },
-    "nav_cohetes": {
-      "es": "Cohetes",
-      "en": "Rocketry"
-    },
     "href_cohetes": {
       "es": "https://cohetes.multitecua.com/",
       "en": "https://cohetes.multitecua.com/en/"
@@ -1225,36 +1217,16 @@
       "en": "MultitecUA public calendar: upcoming events, hackathons, game jams, workshops and talks, and the whole archive since 2010 with filters by category, year and text."
     },
     "evp_h1": {
-      "es": "Todos los eventos",
-      "en": "All the events"
+      "es": "Eventos",
+      "en": "Events"
     },
     "evp_lede": {
-      "es": "Lo que viene, lo que ya pasó y quién lo organizó. Elige una categoría, busca por nombre y abre cualquier evento para ver todos sus datos.",
-      "en": "What is coming, what already happened and who ran it. Pick a category, search by name and open any event to see all its details."
-    },
-    "evp_jump_label": {
-      "es": "En esta página",
-      "en": "On this page"
-    },
-    "evp_jump_calendar": {
-      "es": "Calendario",
-      "en": "Calendar"
-    },
-    "evp_jump_upcoming": {
-      "es": "Próximos",
-      "en": "Upcoming"
-    },
-    "evp_jump_archive": {
-      "es": "Archivo",
-      "en": "Archive"
+      "es": "Hackathons, game jams, talleres y charlas en la Universidad de Alicante. Abre cualquier evento para ver fecha, lugar y cómo apuntarte.",
+      "en": "Hackathons, game jams, workshops and talks at the University of Alicante. Open any event to see the date, the place and how to sign up."
     },
     "evp_filter_label": {
       "es": "Categorías",
       "en": "Categories"
-    },
-    "evp_calendar_title": {
-      "es": "Mes a mes",
-      "en": "Month by month"
     },
     "evp_cal_label": {
       "es": "Calendario de eventos",
@@ -1288,10 +1260,6 @@
       "es": "+%d más",
       "en": "+%d more"
     },
-    "evp_upcoming_title": {
-      "es": "Próximos eventos",
-      "en": "Upcoming events"
-    },
     "evp_upcoming_empty": {
       "es": "Ahora mismo no hay nada confirmado con estos filtros. Mira el archivo, o sigue a MultitecUA en Instagram para enterarte el primero.",
       "en": "Nothing is confirmed right now with these filters. Browse the archive, or follow MultitecUA on Instagram to hear first."
@@ -1299,10 +1267,6 @@
     "evp_archive_title": {
       "es": "Eventos pasados",
       "en": "Past events"
-    },
-    "evp_archive_lede": {
-      "es": "Todo lo que ya ha pasado, del más reciente al más antiguo.",
-      "en": "Everything that already happened, newest first."
     },
     "evp_search_label": {
       "es": "Buscar",
@@ -1336,10 +1300,6 @@
       "es": "Ningún evento coincide. Prueba con otra categoría o borra la búsqueda.",
       "en": "No event matches. Try another category or clear the search."
     },
-    "evp_reset": {
-      "es": "Quitar filtros",
-      "en": "Clear filters"
-    },
     "evp_more_info": {
       "es": "Más información",
       "en": "More information"
@@ -1372,10 +1332,6 @@
       "es": "Quitar filtros (%d)",
       "en": "Clear filters (%d)"
     },
-    "evp_active": {
-      "es": "Mostrando:",
-      "en": "Showing:"
-    },
     "evp_showing": {
       "es": "Mostrando %d de %d",
       "en": "Showing %d of %d"
@@ -1383,14 +1339,6 @@
     "evp_view_label": {
       "es": "Vista",
       "en": "View"
-    },
-    "evp_view_grid": {
-      "es": "Cuadrícula",
-      "en": "Grid"
-    },
-    "evp_view_list": {
-      "es": "Lista",
-      "en": "List"
     },
     "evp_search_clear": {
       "es": "Borrar la búsqueda",
@@ -1439,6 +1387,74 @@
     "events_in_calendar": {
       "es": "Ver en el calendario",
       "en": "See it in the calendar"
+    },
+    "nav_home": {
+      "es": "Inicio",
+      "en": "Home"
+    },
+    "nav_pages": {
+      "es": "Páginas",
+      "en": "Pages"
+    },
+    "nav_onpage": {
+      "es": "En esta página",
+      "en": "On this page"
+    },
+    "nav_sites": {
+      "es": "Más webs",
+      "en": "More sites"
+    },
+    "nav_sites_title": {
+      "es": "Otras webs de Multitec",
+      "en": "Other Multitec sites"
+    },
+    "nav_cohetes_desc": {
+      "es": "El equipo de cohetería",
+      "en": "The rocketry team"
+    },
+    "nav_portal_desc": {
+      "es": "Solo socios, con tu cuenta @multitecua.com",
+      "en": "Members only, with your @multitecua.com account"
+    },
+    "nav_home_sections": {
+      "es": "La asociación",
+      "en": "The association"
+    },
+    "evp_next_title": {
+      "es": "Lo próximo",
+      "en": "Coming up"
+    },
+    "evp_view_month": {
+      "es": "Mes",
+      "en": "Month"
+    },
+    "evp_view_agenda": {
+      "es": "Agenda",
+      "en": "Schedule"
+    },
+    "evp_view_archive": {
+      "es": "Archivo",
+      "en": "Archive"
+    },
+    "evp_whole_month": {
+      "es": "Todo el mes",
+      "en": "Whole month"
+    },
+    "evp_agenda_title": {
+      "es": "Todo lo que viene",
+      "en": "Everything coming up"
+    },
+    "enl_link_events": {
+      "es": "Calendario de eventos",
+      "en": "Events calendar"
+    },
+    "e404_events": {
+      "es": "Ver los eventos",
+      "en": "See the events"
+    },
+    "evp_all_title": {
+      "es": "Todos los eventos",
+      "en": "All the events"
     }
   }
 }

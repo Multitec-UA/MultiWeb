@@ -12,7 +12,7 @@
 {{@alternates}}
 
     <title>{{evp_title}}</title>
-    <link rel="shortcut icon" type="image/x-icon" href="../assets/v24/images/favicon.webp" />
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/v25/images/favicon.webp" />
 
     <meta property="og:locale" content="{{@og_locale}}">
     <meta property="og:locale:alternate" content="{{@og_locale_alt}}">
@@ -32,8 +32,8 @@
     <meta name="twitter:description" content="{{evp_meta_description}}">
     <meta name="twitter:image" content="https://multitecua.com/assets/images/og-card.jpg">
 
-    <link href="../assets/v24/css/style.css" rel="stylesheet">
-    <link href="../assets/v24/css/eventos.css" rel="stylesheet">
+    <link href="../assets/v25/css/style.css" rel="stylesheet">
+    <link href="../assets/v25/css/eventos.css" rel="stylesheet">
 </head>
 
 <body class="evp-page">
@@ -61,55 +61,18 @@
         <symbol id="ic-tick" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4.6 4.6 0 0 0 6.5 0l3.2-3.2a4.6 4.6 0 0 0-6.5-6.5l-1 1M14 10a4.6 4.6 0 0 0-6.5 0l-3.2 3.2a4.6 4.6 0 0 0 6.5 6.5l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
         <symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+        <symbol id="ic-archive" viewBox="0 0 24 24"><path d="M3.5 4.5h17v4h-17zM5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M9.5 12.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8.5 6H20M8.5 12H20M8.5 18H20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.2" cy="6" r="1.4" fill="currentColor"/><circle cx="4.2" cy="12" r="1.4" fill="currentColor"/><circle cx="4.2" cy="18" r="1.4" fill="currentColor"/></symbol>
         <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
         <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M13.2 5.2 19.9 12l-6.7 6.8-1.7-1.7 3.8-3.9H4v-2.4h11.3l-3.8-3.9z"/></symbol>
     </defs></svg>
 
-    <header class="site-head">
-        <div class="wrap head-bar">
-            <a class="brand" href="{{@home_href}}"><img alt="{{alt_logo}}" src="../assets/v24/images/multitec-logo.webp" width="1080" height="200"></a>
-            <nav class="nav" aria-label="{{nav_label}}">
-                <a href="{{@home_href}}#about">{{nav_about}}</a>
-                <a href="{{@home_href}}#activities">{{nav_activities}}</a>
-                <a href="eventos" aria-current="page">{{nav_events}}</a>
-                <a href="{{href_cohetes}}" hreflang="{{@lang}}">{{nav_cohetes}}</a>
-                <a href="{{@home_href}}#multicasa">{{nav_multicasa}}</a>
-                <a href="{{@home_href}}#members">{{nav_members}}</a>
-                <a href="{{@home_href}}#faq">{{nav_faq}}</a>
-                <a href="{{@home_href}}#contact">{{nav_contact}}</a>
-                <a href="{{@join_href}}" class="btn">{{nav_join}}</a>
-                <a href="{{@alt_href}}" class="lang-link" hreflang="{{@alt_lang}}" lang="{{@alt_lang}}" aria-label="{{@alt_aria}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>{{@alt_code}}</a>
-            </nav>
-            <div class="head-tools">
-                <a href="{{@alt_href}}" class="lang-link" hreflang="{{@alt_lang}}" lang="{{@alt_lang}}" aria-label="{{@alt_aria}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>{{@alt_code}}</a>
-                <button type="button" class="menu" id="menu-toggle" aria-controls="menu-item" aria-expanded="false" aria-label="{{alt_menu_toggle}}">
-                    <svg class="menu-icon" width="24" height="24" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-                        <path class="menu-icon-bars" d="M4 8h22M4 15h22M4 22h22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                        <path class="menu-icon-x" d="M7 7l16 16M23 7L7 23" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <div id="menu-item" class="menu-item hide-menu">
-            <ul>
-                <li><a href="{{@home_href}}#about">{{nav_about}}</a></li>
-                <li><a href="{{@home_href}}#activities">{{nav_activities}}</a></li>
-                <li><a href="eventos" aria-current="page">{{nav_events}}</a></li>
-                <li><a href="{{href_cohetes}}" hreflang="{{@lang}}">{{nav_cohetes}}</a></li>
-                <li><a href="{{@home_href}}#multicasa">{{nav_multicasa}}</a></li>
-                <li><a href="{{@home_href}}#members">{{nav_members}}</a></li>
-                <li><a href="{{@home_href}}#faq">{{nav_faq}}</a></li>
-                <li><a href="{{@home_href}}#contact">{{nav_contact}}</a></li>
-                <li><a href="{{@join_href}}" class="menu-item-cta">{{nav_join}}</a></li>
-            </ul>
-        </div>
-    </header>
+{{>site_head}}
 
     <main id="main">
         <!-- The events page. The data is NOT here: every card below is one row of
              i18n/events.json, rendered by i18n/events.py, and assets/js/eventos.js builds
-             the calendar, the upcoming grid and the archive out of those same <li>. With
+             the calendar, the agenda and the archive out of those same <li>. With
              scripting off the page is the whole archive, newest first. -->
         <!-- impeccable-disable aphoristic-cadence: 140 event summaries written over six years,
              each boxed to 110-150 characters by i18n/events.py; three of them end on a short
@@ -121,7 +84,6 @@
             <div class="wrap">
                 <h1>{{evp_h1}}</h1>
                 <p class="evp-lede">{{evp_lede}}</p>
-                <p class="evp-nextline" hidden></p>
             </div>
         </section>
 
@@ -145,89 +107,94 @@
              data-month-tbc="{{evp_month_tbc}}"
              data-month-empty="{{evp_month_empty}}"
              data-goto-next="{{evp_goto_next}}"
-             data-copied="{{evp_link_copied}}">
-
-            <!-- One bar for the whole page, under the site header: where you are, and what
-                 is filtered. It needs the script, so it is `hidden` until eventos.js runs;
-                 without scripting the page is the archive and there is nothing to filter. -->
-            <div class="evp-toolbar" hidden>
-                <div class="wrap evp-toolbar-in">
-                    <nav class="evp-tabs" aria-label="{{evp_jump_label}}">
-                        <a href="#proximos">{{evp_jump_upcoming}}</a>
-                        <a href="#calendario">{{evp_jump_calendar}}</a>
-                        <a href="#archivo">{{evp_jump_archive}}</a>
-                    </nav>
-                    <div class="evp-chipfilters" role="group" aria-label="{{evp_filter_label}}">
-                            <button type="button" class="evp-chipfilter evp-all" aria-pressed="true" hidden>{{evp_filter_all}}</button>
-{{@evp_cats}}
-                    </div>
-                    <button type="button" class="evp-clear" hidden></button>
-                </div>
-            </div>
-
-            <section id="proximos" class="evp-section evp-upcoming" aria-labelledby="evp-up-h" hidden>
-                <div class="wrap">
-                    <h2 class="title" id="evp-up-h">{{evp_upcoming_title}}</h2>
-                    <ul class="evp-cards" id="evp-upcoming"></ul>
-                    <p class="evp-empty" id="evp-upcoming-empty" hidden>{{evp_upcoming_empty}}</p>
-                </div>
-            </section>
-
-            <section id="calendario" class="evp-section" aria-labelledby="evp-cal-h" hidden>
-                <div class="wrap">
-                    <h2 class="title" id="evp-cal-h">{{evp_calendar_title}}</h2>
-                    <div class="evp-cal" data-label="{{evp_cal_label}}">
-                        <div class="evp-cal-bar">
-                            <h3 class="evp-month" id="evp-month" aria-live="polite"></h3>
-                            <div class="evp-cal-nav">
+             data-copied="{{evp_link_copied}}"
+             data-archive-title="{{evp_archive_title}}">
+            <div class="wrap">
+                <!-- ONE panel, the calendar, and everything else is a way of looking at it:
+                     what is next sits in its header, the month is the main view, and the
+                     agenda and the archive are two other views of the same events, driven by
+                     the same filters. It all needs the script, so it is `hidden` until
+                     eventos.js runs; without scripting the page is the archive below. -->
+                <div class="evp-app">
+                    <div class="evp-head" hidden>
+                        <section class="evp-next" aria-labelledby="evp-next-h">
+                            <h2 class="evp-next-h" id="evp-next-h">{{evp_next_title}}</h2>
+                            <ol class="evp-next-list" id="evp-next"></ol>
+                            <p class="evp-next-empty" hidden>{{evp_upcoming_empty}}</p>
+                        </section>
+                        <div class="evp-bar">
+                            <div class="evp-monthnav">
                                 <button type="button" class="evp-today">{{evp_today}}</button>
                                 <button type="button" class="evp-step evp-prev" aria-label="{{evp_prev_month}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
-                                <button type="button" class="evp-step evp-next" aria-label="{{evp_next_month}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
+                                <button type="button" class="evp-step evp-next-m" aria-label="{{evp_next_month}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
+                                <h2 class="evp-month" id="evp-month" aria-live="polite"></h2>
+                            </div>
+                            <h2 class="evp-viewtitle" id="evp-agenda-h" hidden>{{evp_agenda_title}}</h2>
+                            <div class="evp-views" role="group" aria-label="{{evp_view_label}}">
+                                <button type="button" class="evp-view" data-view="month" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-grid"></use></svg><span>{{evp_view_month}}</span></button>
+                                <button type="button" class="evp-view" data-view="agenda" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-list"></use></svg><span>{{evp_view_agenda}}</span></button>
+                                <button type="button" class="evp-view" data-view="archive" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-archive"></use></svg><span>{{evp_view_archive}}</span></button>
                             </div>
                         </div>
-                        <div class="evp-weekdays" aria-hidden="true"></div>
-                        <div class="evp-grid-days" role="grid" aria-labelledby="evp-month"></div>
-                        <ol class="evp-agenda"></ol>
-                        <div class="evp-tbc"></div>
-                        <p class="evp-empty-month" hidden></p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="archivo" class="evp-section" aria-labelledby="evp-arch-h">
-                <div class="wrap">
-                    <h2 class="title" id="evp-arch-h">{{evp_archive_title}}</h2>
-                    <p class="lede">{{evp_archive_lede}}</p>
-                    <div class="evp-tools" hidden>
-                        <label class="evp-field evp-field-search">
-                            <span>{{evp_search_label}}</span>
-                            <span class="evp-search">
-                                <svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg>
-                                <input type="search" id="evp-search" placeholder="{{evp_search_placeholder}}" autocomplete="off">
-                                <button type="button" class="evp-search-clear" aria-label="{{evp_search_clear}}" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
-                            </span>
-                        </label>
-                        <label class="evp-field">
-                            <span>{{evp_year_label}}</span>
-                            <select id="evp-year">
-                                <option value="">{{evp_year_all}}</option>
-{{@evp_years}}
-                            </select>
-                        </label>
-                        <div class="evp-view" role="group" aria-label="{{evp_view_label}}">
-                            <button type="button" class="evp-view-btn" data-view="grid" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-grid"></use></svg><span>{{evp_view_grid}}</span></button>
-                            <button type="button" class="evp-view-btn" data-view="list" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-list"></use></svg><span>{{evp_view_list}}</span></button>
+                        <div class="evp-filterbar">
+                            <div class="evp-chipfilters" role="group" aria-label="{{evp_filter_label}}">
+                                <button type="button" class="evp-chipfilter evp-all" aria-pressed="true" hidden>{{evp_filter_all}}</button>
+{{@evp_cats}}
+                            </div>
+                            <button type="button" class="evp-clear" hidden></button>
                         </div>
-                        <p class="evp-count" id="evp-count" aria-live="polite"></p>
                     </div>
-                    <p class="evp-active" hidden><span class="evp-active-label">{{evp_active}}</span> <span class="evp-active-list"></span> <button type="button" class="evp-reset">{{evp_reset}}</button></p>
-                    <ul class="evp-cards evp-cards-past" id="evp-archive">
+
+                    <section id="calendario" class="evp-pane evp-pane-month" aria-labelledby="evp-month" hidden>
+                        <div class="evp-cal" data-label="{{evp_cal_label}}">
+                            <div class="evp-weekdays" aria-hidden="true"></div>
+                            <div class="evp-grid-days" role="grid" aria-labelledby="evp-month"></div>
+                            <div class="evp-mini">
+                                <div class="evp-mini-wd" aria-hidden="true"></div>
+                                <div class="evp-mini-grid" role="grid" aria-labelledby="evp-month"></div>
+                            </div>
+                            <div class="evp-daylist">
+                                <p class="evp-daylist-h" hidden><span class="evp-daylist-day"></span> <button type="button" class="evp-wholemonth">{{evp_whole_month}}</button></p>
+                                <ol class="evp-agenda"></ol>
+                            </div>
+                            <div class="evp-tbc"></div>
+                            <p class="evp-empty-month" hidden></p>
+                        </div>
+                    </section>
+
+                    <section id="agenda" class="evp-pane evp-pane-agenda" aria-labelledby="evp-agenda-h" hidden>
+                        <ol class="evp-sched"></ol>
+                        <p class="evp-empty" id="evp-agenda-empty" hidden>{{evp_upcoming_empty}}</p>
+                    </section>
+
+                    <section id="archivo" class="evp-pane evp-pane-archive" aria-labelledby="evp-arch-h">
+                        <h2 class="title evp-arch-title" id="evp-arch-h">{{evp_all_title}}</h2>
+                        <div class="evp-tools" hidden>
+                            <label class="evp-field evp-field-search">
+                                <span class="sr-only">{{evp_search_label}}</span>
+                                <span class="evp-search">
+                                    <svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg>
+                                    <input type="search" id="evp-search" placeholder="{{evp_search_placeholder}}" autocomplete="off">
+                                    <button type="button" class="evp-search-clear" aria-label="{{evp_search_clear}}" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
+                                </span>
+                            </label>
+                            <label class="evp-field">
+                                <span class="sr-only">{{evp_year_label}}</span>
+                                <select id="evp-year">
+                                    <option value="">{{evp_year_all}}</option>
+{{@evp_years}}
+                                </select>
+                            </label>
+                            <p class="evp-count" id="evp-count" aria-live="polite"></p>
+                        </div>
+                        <ul class="evp-cards evp-cards-past" id="evp-archive">
 {{@evp_cards}}
-                    </ul>
-                    <p class="evp-empty" id="evp-archive-empty" hidden>{{evp_empty}}</p>
-                    <div class="evp-morewrap"><button type="button" class="btn btn-lg btn-ghost evp-more" hidden>{{evp_show_more}}</button></div>
+                        </ul>
+                        <p class="evp-empty" id="evp-archive-empty" hidden>{{evp_empty}}</p>
+                        <div class="evp-morewrap"><button type="button" class="btn btn-ghost evp-more" hidden>{{evp_show_more}}</button></div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </div>
 
         <dialog class="evp-dialog" id="evp-dialog" aria-labelledby="evp-dialog-title" data-close="{{evp_dialog_close}}">
@@ -269,19 +236,13 @@
         <div class="wrap">
             <div class="foot-partners">
                 <p>{{footer_partners}}</p>
-                <a href="https://pca.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="{{alt_logo_pca}}" src="../assets/v24/images/pca.webp" width="800" height="450" loading="lazy"></a>
-                <a href="https://www.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="{{alt_logo_ua}}" src="../assets/v24/images/ua.webp" width="800" height="450" loading="lazy"></a>
-                <a href="https://eps.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="{{alt_logo_eps}}" src="../assets/v24/images/eps.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://pca.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="{{alt_logo_pca}}" src="../assets/v25/images/pca.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://www.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="{{alt_logo_ua}}" src="../assets/v25/images/ua.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://eps.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="{{alt_logo_eps}}" src="../assets/v25/images/eps.webp" width="800" height="450" loading="lazy"></a>
             </div>
+{{>site_foot}}
             <div class="foot-grid">
-                <nav class="foot-nav" aria-label="{{nav_label}}">
-                    <a href="{{@home_href}}#about">{{nav_about}}</a>
-                    <a href="eventos">{{nav_events}}</a>
-                    <a href="{{href_cohetes}}" hreflang="{{@lang}}">{{nav_cohetes}}</a>
-                    <a href="inscripcion.html">{{nav_join}}</a>
-                    <a href="https://socios.multitecua.com/" target="_blank" rel="noopener noreferrer">{{nav_members}}</a>
-                    <a href="{{@alt_href}}" hreflang="{{@alt_lang}}" lang="{{@alt_lang}}" aria-label="{{@alt_aria}}">{{@alt_endonym}}</a>
-                </nav>
+                <a class="foot-lang" href="{{@alt_href}}" hreflang="{{@alt_lang}}" lang="{{@alt_lang}}" aria-label="{{@alt_aria}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>{{@alt_endonym}}</a>
                 <div class="social-row">
                     <a href="https://www.instagram.com/multitecua/" target="_blank" rel="noopener noreferrer" aria-label="{{aria_instagram}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-instagram"></use></svg></a>
                     <a href="https://twitter.com/MultiTecUA" target="_blank" rel="noopener noreferrer" aria-label="{{aria_twitter}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-twitter"></use></svg></a>
@@ -295,8 +256,8 @@
         </div>
     </footer>
 
-    <script src="../assets/v24/js/script.js" defer></script>
-    <script src="../assets/v24/js/eventos.js" defer></script>
+    <script src="../assets/v25/js/script.js" defer></script>
+    <script src="../assets/v25/js/eventos.js" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,31 @@
+            <!-- The same three groups as the header, written out: pages of this site, the
+                 sections of the home page (reachable from every page here, so the footer
+                 is where an anchor from /eventos lives), and the other Multitec websites. -->
+            <div class="foot-cols">
+                <nav class="foot-col" aria-labelledby="foot-h-pages">
+                    <h2 class="foot-h" id="foot-h-pages">{{nav_pages}}</h2>
+                    <ul>
+                        <li><a href="{{@home_href}}"{{@cur_home}}>{{nav_home}}</a></li>
+                        <li><a href="{{@events_href}}"{{@cur_events}}>{{nav_events}}</a></li>
+                        <li><a href="{{@join_href}}"{{@cur_join}}>{{nav_join}}</a></li>
+                    </ul>
+                </nav>
+                <nav class="foot-col" aria-labelledby="foot-h-home">
+                    <h2 class="foot-h" id="foot-h-home">{{nav_home_sections}}</h2>
+                    <ul>
+                        <li><a href="{{@sec}}#about">{{nav_about}}</a></li>
+                        <li><a href="{{@sec}}#activities">{{nav_activities}}</a></li>
+                        <li><a href="{{@sec}}#multicasa">{{nav_multicasa}}</a></li>
+                        <li><a href="{{@sec}}#members">{{nav_members}}</a></li>
+                        <li><a href="{{@sec}}#faq">{{nav_faq}}</a></li>
+                        <li><a href="{{@sec}}#contact">{{nav_contact}}</a></li>
+                    </ul>
+                </nav>
+                <nav class="foot-col" aria-labelledby="foot-h-sites">
+                    <h2 class="foot-h" id="foot-h-sites">{{nav_sites_title}}</h2>
+                    <ul>
+                        <li><a class="ext" href="{{href_cohetes}}" hreflang="{{@lang}}">{{act_cohetes_title}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                        <li><a class="ext" href="https://socios.multitecua.com/">{{members_portal_title}}<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                    </ul>
+                </nav>
+            </div>

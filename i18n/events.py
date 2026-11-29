@@ -569,7 +569,7 @@ def years(events):
     return sorted({ev["start"][:4] for ev in events}, reverse=True)
 
 
-def render_page(lang, strings, asset_prefix="../assets/v24", events=None):
+def render_page(lang, strings, asset_prefix="../assets/v25", events=None):
     """Every event as one card, newest first, for /eventos.
 
     One list, in the page, and nothing else carries the data: the calendar, the upcoming

@@ -2,9 +2,8 @@
  *
  * The page carries ONE copy of the data: a <li class="evp-card"> per row of
  * i18n/events.json, written by i18n/events.py. Everything here is built out of those
- * nodes, so the calendar, the upcoming grid and the archive can never disagree with
- * each other or with the homepage wheel, and the only file anybody edits stays
- * events.json.
+ * nodes, so the calendar, the agenda and the archive can never disagree with each other
+ * or with the homepage wheel, and the only file anybody edits stays events.json.
  *
  * What the script adds, and why it is the browser's job and not the build's: which
  * events are past depends on today, and src/*.html is generated and committed. With
@@ -13,15 +12,19 @@
  * Words (month and weekday names come from Intl in the page's language; every other
  * sentence comes from i18n/strings.json through data-* on .evp) never live in this file.
  * Layout is eventos.css. The script only places a calendar bar on its week's grid
- * (column, span, lane: that IS the data) and publishes the toolbar's measured height as
- * --toolbar-h, so anchors and the archive's year headings land under it.
+ * (column, span, lane: that IS the data).
  *
- * The month grid (audit 2026-11-29, P1-1 in both reports): every week is its own CSS
- * grid of seven columns. The day cells are the background layer, spanning every row; an
- * event is ONE button per week it touches, spanning its days, in the lowest lane that is
- * free. Three lanes are drawn; what does not fit becomes "+N más" in its day, and that
- * opens the week. A five-week programme is therefore one labelled bar per week, not a chip
- * on every Monday and a band on every other day, and a three-day hackathon is one bar.
+ * The page is ONE panel, the calendar (round 3, 2026-11-29). There is no separate
+ * "upcoming" section any more:
+ *   - what is next is the panel's own header, "Lo próximo": up to three events, on the
+ *     first screen at every width;
+ *   - the month is the main view. On a wide screen it is a grid of weeks, where an
+ *     upcoming one-day event is a small card with its picture and a multi-day event is
+ *     ONE bar per week it crosses (the audit's P1-1). Below 1024px the grid's cells are
+ *     too narrow for a title, so the month is a mini calendar with a dot per event plus
+ *     that month's events as a list; tapping a day narrows the list to it;
+ *   - "Agenda" lists everything from today on, by month, and "Archivo" is what already
+ *     happened, searchable. All three views follow the same category chips.
  */
 (function () {
     'use strict';
@@ -52,9 +55,9 @@
         copied: root.getAttribute('data-copied')
     };
 
-    var PAGE_GRID = 24;     // archive cards per "show more" as image cards
-    var PAGE_LIST = 30;     // ... and as list rows, which are a sixth of the height
+    var PAGE = 30;          // archive rows per "show more"
     var MAX_LANES = 3;      // event rows a week draws before "+N más"
+    var NEXT_N = 3;         // events in "Lo próximo"
     var SVG = 'http://www.w3.org/2000/svg';
 
     // ---- dates: 2015, 2026-10, 2026-10-15, 2026-10-15T17:00, all local time -------------
@@ -75,6 +78,7 @@
         return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     }
     function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
     // Sentence case dates out of Intl, in the page's language: "26 nov 2026", "26 Nov 2026".
     var fDay = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short' });
@@ -82,6 +86,7 @@
     var fMon = new Intl.DateTimeFormat(lang, { month: 'short' });
     var fMonL = new Intl.DateTimeFormat(lang, { month: 'long' });
     var fWd = new Intl.DateTimeFormat(lang, { weekday: 'short' });
+    var fWdN = new Intl.DateTimeFormat(lang, { weekday: 'narrow' });
     var fDayLong = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' });
     var DASH = ' – ';   // en dash, the mark for a range
     function clean(s) { return s.replace('.', ''); }
@@ -127,7 +132,6 @@
 
     // ---- the events, read back out of the cards ---------------------------------------
     var archive = document.getElementById('evp-archive');
-    var upcomingList = document.getElementById('evp-upcoming');
     var cards = Array.prototype.slice.call(archive.querySelectorAll('.evp-card'));
     var events = cards.map(function (card, index) {
         var start = card.getAttribute('data-start');
@@ -179,25 +183,20 @@
     var byId = {};
     events.forEach(function (ev) { byId[ev.id] = ev; });
 
-    // ---- filters --------------------------------------------------------------------------
+    // ---- filters: the chips drive every view; search and year only the archive ---------
     var cats = {};          // category -> true while its chip is pressed; none pressed = all
     var query = '';
     var year = '';
-    // Below 1024px (the same line where the calendar becomes an agenda) the archive opens
-    // as a list: image cards one or two per row made the phone page 19,500px (UX P1-3).
-    var narrow = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
-    var view = narrow ? 'list' : 'grid';
-    function page() { return view === 'list' ? PAGE_LIST : PAGE_GRID; }
-    var shown = page();
+    var shown = PAGE;
 
     function catOn(ev) {
         for (var c in cats) { if (cats[c]) return !!cats[ev.cat]; }
         return true;
     }
-    function activeCount() {
+    function catCount() {
         var n = 0;
         for (var c in cats) { if (cats[c]) n++; }
-        return n + (query ? 1 : 0) + (year ? 1 : 0);
+        return n;
     }
 
     // ---- state of each event against today ----------------------------------------------------
@@ -209,85 +208,128 @@
         return n <= 0 ? L.today : n === 1 ? L.tomorrow : L.days.replace('%d', n);
     }
 
-    var nextEv = null, nowEvs = [];
+    var today = new Date();
+    var nextEv = null;
     function classify() {
         var now = new Date();
-        nowEvs = [];
         nextEv = null;
         events.forEach(function (ev) {
             ev.past = now > ev.last;
             ev.running = !ev.past && !ev.cancelled && now >= ev.start && ev.precision !== 'year';
-            if (ev.running) nowEvs.push(ev);
         });
-        // The upcoming grid is chronological, so the soonest is first.
-        var up = events.filter(function (ev) { return !ev.past; })
-            .sort(function (a, b) { return a.start - b.start; });
-        up.forEach(function (ev) {
-            upcomingList.appendChild(ev.card);
-            // "Próximo" goes to the first event that has not started yet: one that is on
-            // right now says "Ahora", and wearing both was a contradiction (UX P2-7).
-            if (!nextEv && !ev.cancelled && !ev.running && ev.precision !== 'year') nextEv = ev;
-        });
-        up.forEach(function (ev) {
-            var pills = ev.card.querySelector('.evp-pills');
-            var keep = pills.querySelector('.evp-pill.is-cancelled');
-            pills.textContent = '';
-            if (keep) pills.appendChild(keep);
-            ev.card.classList.toggle('is-next', ev === nextEv);
-            ev.card.classList.toggle('is-now', ev.running);
-            if (ev.running) {
-                pills.appendChild(el('span', 'evp-pill is-now', L.now));
-            } else {
-                if (ev === nextEv) pills.appendChild(el('span', 'evp-pill is-next', L.next));
-                var st = stateText(ev, now);
-                if (st) pills.appendChild(el('span', 'evp-pill', st));
-            }
-        });
+        // "Próximo" goes to the first event that has not started yet: one that is on right
+        // now says "Ahora", and wearing both was a contradiction (UX P2-7).
+        events.filter(function (ev) { return !ev.past; })
+            .sort(function (p, q) { return p.start - q.start; })
+            .forEach(function (ev) {
+                if (!nextEv && !ev.cancelled && !ev.running && ev.precision !== 'year') nextEv = ev;
+            });
+    }
+    function upcoming() {
+        return events.filter(function (ev) { return !ev.past && catOn(ev); })
+            .sort(function (p, q) { return p.start - q.start || (p.title < q.title ? -1 : 1); });
     }
 
-    // ---- the hero's one live line: what is on now, and what is next --------------------------
-    function nextLine() {
-        var p = document.querySelector('.evp-nextline');
-        if (!p) return;
-        p.textContent = '';
-        var rows = nowEvs.slice(0, 1).map(function (ev) { return [L.now, ev]; });
-        if (nextEv) rows.push([L.next, nextEv]);
-        rows.forEach(function (r) {
-            var line = el('span', 'evp-nextrow');
-            line.appendChild(el('span', 'evp-dot'));
-            line.appendChild(document.createTextNode(r[0] + ': '));
-            var a = el('a', null, r[1].title);
-            a.href = '#' + r[1].id;
-            line.appendChild(a);
-            line.appendChild(document.createTextNode(', ' + whenText(r[1])));
-            p.appendChild(line);
-        });
-        p.hidden = rows.length === 0;
+    // the label a screen reader hears for any control that opens an event
+    function label(ev) {
+        var bits = [ev.title];
+        if (ev.cancelled) bits.unshift(L.cancelled);
+        bits.push(ev.catName, whenText(ev) + (ev.clock ? ' ' + ev.clock : '') + (ev.tentative ? ' (' + L.approx + ')' : ''));
+        return bits.join(', ');
+    }
+    function stateClasses(ev) {
+        return ' evp-cat-' + ev.cat + (ev.cancelled ? ' is-cancelled' : '') + (ev.past ? ' is-past' : '') +
+            (ev.tentative ? ' is-tentative' : '') + (ev === nextEv ? ' is-next' : '') + (ev.running ? ' is-now' : '');
+    }
+    // The event's picture, small: a real photo, poster or logo; a shared illustration is
+    // replaced by its category's glyph on the category's tint, so ten different events do
+    // not all show the same drawing side by side.
+    // Where only a few events are side by side ("Lo próximo", a card in the grid) the
+    // drawing is shown too: it is the repetition down a long list that it is spared.
+    function thumb(ev, cls, drawing) {
+        var box = el('span', (cls || 'evp-thumb') + ' is-' + ev.kind + ' evp-cat-' + ev.cat);
+        box.setAttribute('aria-hidden', 'true');
+        var src = ev.card.querySelector('.evp-img');
+        if ((drawing || ev.kind !== 'illustration') && src) {
+            var img = document.createElement('img');
+            img.src = src.getAttribute('src');
+            img.alt = '';
+            img.width = +src.getAttribute('width');
+            img.height = +src.getAttribute('height');
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            box.appendChild(img);
+        } else {
+            box.appendChild(icon('ic-cat-' + ev.cat, 'ic-cat'));
+        }
+        return box;
+    }
+    // the one pill that matters for an event that is not past
+    function pill(ev) {
+        if (ev.cancelled) return el('span', 'evp-pill is-cancelled', L.cancelled);
+        if (ev.running) return el('span', 'evp-pill is-now', L.now);
+        var st = stateText(ev, new Date());
+        return st ? el('span', 'evp-pill' + (ev === nextEv ? ' is-next' : ''), st) : null;
+    }
+    function opens(b, ev) {
+        b.type = 'button';
+        b.setAttribute('aria-label', label(ev));
+        b.addEventListener('click', function () { openDialog(ev, b); });
+        return b;
     }
 
-    // ---- upcoming and archive -----------------------------------------------------------------
+    // An event as a row: picture, then category, title, and when and where. Used by "Lo
+    // próximo", the phone's month list and the agenda, so an event looks the same in all
+    // three.
+    function row(ev, opts) {
+        opts = opts || {};
+        var b = opens(el('button', 'evp-row' + stateClasses(ev) + (opts.cls ? ' ' + opts.cls : '')), ev);
+        if (opts.thumb !== false) b.appendChild(thumb(ev, null, opts.drawing));
+        var body = el('span', 'evp-row-body');
+        var top = el('span', 'evp-row-top');
+        top.appendChild(icon('ic-cat-' + ev.cat, 'ic-cat'));
+        top.appendChild(el('span', 'evp-row-cat', ev.catName));
+        if (!ev.past) { var p = pill(ev); if (p) top.appendChild(p); }
+        body.appendChild(top);
+        body.appendChild(el('span', 'evp-row-title', ev.title));
+        var sub = [opts.when === false ? (ev.multi ? rangeShort(ev) : ev.clock) : whenText(ev) + (ev.clock ? ' · ' + ev.clock : '')].filter(Boolean);
+        if (ev.place) sub.push(ev.place);
+        if (sub.length) body.appendChild(el('span', 'evp-row-sub', sub.join(' · ')));
+        b.appendChild(body);
+        return b;
+    }
+
+    // ---- "Lo próximo": the panel's header --------------------------------------------------
+    var nextList = document.getElementById('evp-next');
+    function renderNext() {
+        nextList.textContent = '';
+        var list = upcoming().filter(function (ev) { return !ev.cancelled && ev.precision !== 'year'; }).slice(0, NEXT_N);
+        list.forEach(function (ev) {
+            var li = el('li');
+            li.appendChild(row(ev, { cls: 'evp-nx', drawing: true }));
+            nextList.appendChild(li);
+        });
+        root.querySelector('.evp-next-empty').hidden = list.length > 0;
+        nextList.hidden = list.length === 0;
+    }
+
+    // ---- the archive ---------------------------------------------------------------------------
     var countEl = document.getElementById('evp-count');
     var moreBtn = root.querySelector('.evp-more');
     var clearBtn = root.querySelector('.evp-clear');
-    var active = root.querySelector('.evp-active');
 
     function renderLists() {
-        var upVisible = 0, archMatches = 0, archShown = 0;
-        Array.prototype.forEach.call(archive.querySelectorAll('.evp-year-h'), function (h) { h.parentNode.removeChild(h); });
+        var matches = 0, shownNow = 0;
+        each(archive.querySelectorAll('.evp-year-h'), function (h) { h.parentNode.removeChild(h); });
         var lastYear = null;
         events.forEach(function (ev) {
-            var ok = catOn(ev);
-            if (!ev.past) {
-                ev.card.hidden = !ok;
-                if (ok) upVisible++;
-                return;
-            }
+            var ok = ev.past && catOn(ev);
             if (ok && year && ev.year !== year) ok = false;
             if (ok && query && ev.haystack.indexOf(query) === -1) ok = false;
             if (ok) {
-                archMatches++;
-                if (archShown < shown) {
-                    archShown++;
+                matches++;
+                if (shownNow < shown) {
+                    shownNow++;
                     ev.card.hidden = false;
                     // A heading for each year, so a long scroll always says where it is.
                     if (ev.year !== lastYear) {
@@ -302,87 +344,95 @@
                 ev.card.hidden = true;
             }
         });
-        document.getElementById('evp-upcoming-empty').hidden = upVisible > 0;
-        document.getElementById('evp-archive-empty').hidden = archMatches > 0;
-        countEl.textContent = archMatches > archShown
-            ? L.showing.replace('%d', archShown).replace('%d', archMatches)
-            : archMatches === 1 ? L.countOne : L.countMany.replace('%d', archMatches);
-        moreBtn.hidden = archMatches <= archShown;
-
-        // what is filtered, said once in the bar and once above the archive
-        var n = activeCount();
+        document.getElementById('evp-archive-empty').hidden = matches > 0;
+        countEl.textContent = matches > shownNow
+            ? L.showing.replace('%d', shownNow).replace('%d', matches)
+            : matches === 1 ? L.countOne : L.countMany.replace('%d', matches);
+        moreBtn.hidden = matches <= shownNow;
+        var n = catCount() + (query ? 1 : 0) + (year ? 1 : 0);
         clearBtn.hidden = n === 0;
         clearBtn.textContent = L.clearN.replace('%d', n);
-        var bits = [];
-        Array.prototype.forEach.call(root.querySelectorAll('.evp-chipfilter[data-cat]'), function (b) {
-            if (cats[b.getAttribute('data-cat')]) bits.push(b.querySelector('.evp-cname').textContent);
-        });
-        if (year) bits.push(year);
-        if (query) bits.push('«' + search.value.trim() + '»');
-        active.hidden = n === 0;
-        active.querySelector('.evp-active-list').textContent = bits.join(' · ');
-        root.querySelector('.evp-all').setAttribute('aria-pressed', Object.keys(cats).some(function (c) { return cats[c]; }) ? 'false' : 'true');
-        return archShown;
+        root.querySelector('.evp-all').setAttribute('aria-pressed', catCount() ? 'false' : 'true');
     }
 
-    // ---- the month calendar ------------------------------------------------------------------
+    // ---- the agenda: everything from today on, by month --------------------------------------
+    var sched = root.querySelector('.evp-sched');
+    function renderSched() {
+        sched.textContent = '';
+        var list = upcoming();
+        var group = null, n = 0;
+        list.forEach(function (ev) {
+            var g = ev.running ? 'now' : ev.precision === 'year' ? String(ev.start.getFullYear()) : key(ev.start).slice(0, 7);
+            if (g !== group) {
+                group = g;
+                var h = el('li', 'evp-sched-h');
+                h.setAttribute('role', 'presentation');
+                h.appendChild(el('h3', null, g === 'now' ? L.now : g.length === 4 ? g : monthYear(ev.start)));
+                sched.appendChild(h);
+            }
+            var li = el('li', 'evp-sched-row');
+            li.appendChild(dateBox(ev));
+            li.appendChild(row(ev));
+            sched.appendChild(li);
+            n++;
+        });
+        document.getElementById('evp-agenda-empty').hidden = n > 0;
+    }
+    // the date block at the left of a row: day number and weekday, or the month
+    function dateBox(ev, date) {
+        var box = el('span', 'evp-adate');
+        box.setAttribute('aria-hidden', 'true');
+        var d = date || ev.a;
+        if (!date && ev.precision !== 'day') {
+            box.className += ' is-cont';
+            box.appendChild(el('span', null, ev.precision === 'month' ? clean(fMon.format(ev.start)) : String(ev.start.getFullYear())));
+        } else {
+            box.appendChild(el('b', null, String(d.getDate())));
+            box.appendChild(el('span', null, clean(fWd.format(d))));
+        }
+        return box;
+    }
+
+    // ---- the month ---------------------------------------------------------------------------
     var cal = root.querySelector('.evp-cal');
     var grid = cal.querySelector('.evp-grid-days');
+    var mini = cal.querySelector('.evp-mini-grid');
     var agenda = cal.querySelector('.evp-agenda');
-    var today = new Date();
     var monthView = new Date(today.getFullYear(), today.getMonth(), 1);
+    var selDay = null;      // the phone list narrowed to one day (a key), or null for the month
     var expanded = {};      // week start key -> every lane shown
     var segId = 0;
 
     function weekdays() {
         var box = cal.querySelector('.evp-weekdays');
+        var small = cal.querySelector('.evp-mini-wd');
         box.textContent = '';
+        small.textContent = '';
         for (var i = 0; i < 7; i++) {
-            box.appendChild(el('span', null, cap(clean(fWd.format(new Date(2024, 0, 1 + i))))));   // 2024-01-01 is a Monday
+            var d = new Date(2024, 0, 1 + i);   // 2024-01-01 is a Monday
+            box.appendChild(el('span', null, cap(clean(fWd.format(d)))));
+            small.appendChild(el('span', null, fWdN.format(d).toUpperCase()));
         }
     }
 
-    function label(ev) {
-        var bits = [ev.title];
-        if (ev.cancelled) bits.unshift(L.cancelled);
-        bits.push(ev.catName, whenText(ev) + (ev.clock ? ' ' + ev.clock : '') + (ev.tentative ? ' (' + L.approx + ')' : ''));
-        return bits.join(', ');
-    }
-
-    function chipClasses(ev) {
-        return 'evp-chip evp-cat-' + ev.cat + (ev.cancelled ? ' is-cancelled' : '') + (ev.past ? ' is-past' : '') +
-            (ev.tentative ? ' is-tentative' : '') + (ev === nextEv ? ' is-next' : '') + (ev.running ? ' is-now' : '');
-    }
-
-    // a calendar chip: glyph, time on the first day only, the title
+    // a calendar chip in the wide grid. An upcoming one-day event is a small card with its
+    // picture; everything else is a slim chip, and a multi-day event a bar.
     function chip(ev, withTime) {
-        var b = el('button', chipClasses(ev));
-        b.type = 'button';
-        b.appendChild(icon('ic-cat-' + ev.cat, 'ic-cat'));
+        var rich = !ev.past && !ev.cancelled && !ev.multi && ev.precision === 'day';
+        var b = opens(el('button', 'evp-chip' + stateClasses(ev) + (rich ? ' is-rich' : '')), ev);
+        if (rich) b.appendChild(thumb(ev, 'evp-chip-media', true));
+        var top = rich ? el('span', 'evp-chip-top') : b;
+        top.appendChild(icon('ic-cat-' + ev.cat, 'ic-cat'));
         if (withTime && ev.clock) {
-            b.appendChild(el('time', null, ev.clock));
+            top.appendChild(el('time', null, ev.clock));
             b.className += ' has-time';
         }
+        if (rich) {
+            var p = pill(ev);
+            if (p && !ev.running) top.appendChild(p);
+            b.appendChild(top);
+        }
         b.appendChild(el('span', 'evp-t', (ev.cancelled ? L.cancelled + ' · ' : '') + ev.title));
-        b.setAttribute('aria-label', label(ev));
-        b.addEventListener('click', function () { openDialog(ev, b); });
-        return b;
-    }
-
-    // a phone agenda row's chip: category, title, then the range and the place
-    function achip(ev) {
-        var b = el('button', chipClasses(ev) + ' evp-achip');
-        b.type = 'button';
-        var top = el('span', 'evp-achip-cat');
-        top.appendChild(icon('ic-cat-' + ev.cat, 'ic-cat'));
-        top.appendChild(document.createTextNode(ev.catName));
-        b.appendChild(top);
-        b.appendChild(el('span', 'evp-achip-title', (ev.cancelled ? L.cancelled + ' · ' : '') + ev.title));
-        var sub = [ev.multi ? rangeShort(ev) : ev.clock].filter(Boolean);
-        if (ev.place) sub.push(ev.place);
-        if (sub.length) b.appendChild(el('span', 'evp-achip-sub', sub.join(' · ')));
-        b.setAttribute('aria-label', label(ev));
-        b.addEventListener('click', function () { openDialog(ev, b); });
         return b;
     }
 
@@ -402,8 +452,8 @@
         });
     }
 
-    // One week: the seven cells and a lane for every bar.
-    function renderWeek(ws, m, isTodayKey) {
+    // One week of the wide grid: the seven cells and a lane for every bar.
+    function renderWeek(ws, m, todayKey) {
         var we = addDays(ws, 6);
         var wk = key(ws);
         var week = el('div', 'evp-week');
@@ -436,7 +486,8 @@
         var cells = [];
         for (var i = 0; i < 7; i++) {
             var d = addDays(ws, i);
-            var cell = el('div', 'evp-day' + (d.getMonth() === m ? '' : ' is-out') + (key(d) === isTodayKey ? ' is-today' : '') + (i >= 5 ? ' is-weekend' : ''));
+            var cell = el('div', 'evp-day' + (d.getMonth() === m ? '' : ' is-out') + (key(d) === todayKey ? ' is-today' : '') +
+                (i >= 5 ? ' is-weekend' : '') + (key(d) < todayKey ? ' is-before' : ''));
             cell.setAttribute('role', 'gridcell');
             cell.setAttribute('tabindex', '-1');
             cell.style.gridColumn = String(i + 1);
@@ -491,8 +542,7 @@
         }
         cells.forEach(function (cell, c) {
             var n = segs.filter(function (s) { return c >= s.col && c < s.col + s.n; }).length;
-            cell.setAttribute('aria-label', cap(fDayLong.format(cell._date)) + ', ' +
-                (n === 0 ? L.dayNone : n === 1 ? L.countOne : L.countMany.replace('%d', n)));
+            cell.setAttribute('aria-label', dayLabel(cell._date, n));
             if (cell._owns.length) cell.setAttribute('aria-owns', cell._owns.join(' '));
             perDay[c].sort(function (p, q) { return (p._lane || 0) - (q._lane || 0); });
         });
@@ -500,9 +550,74 @@
         week.style.setProperty('--lanes', String(Math.max(1, rows)));
         return week;
     }
+    function dayLabel(d, n) {
+        return cap(fDayLong.format(d)) + ', ' + (n === 0 ? L.dayNone : n === 1 ? L.countOne : L.countMany.replace('%d', n));
+    }
 
+    // The narrow month: a mini calendar, a dot per event (up to three, in their category's
+    // mark), today ringed and the chosen day filled.
+    function renderMini(y, m, gridStart, nWeeks, todayKey) {
+        mini.textContent = '';
+        var list = dayEvents(gridStart, addDays(gridStart, nWeeks * 7 - 1));
+        for (var w = 0; w < nWeeks; w++) {
+            var r = el('div', 'evp-mini-row');
+            r.setAttribute('role', 'row');
+            for (var i = 0; i < 7; i++) {
+                var d = addDays(gridStart, w * 7 + i);
+                var k = key(d);
+                var on = list.filter(function (ev) { return ev.a <= d && ev.z >= d; });
+                // A programme of weeks is a line under its days, not a dot on each of
+                // them: a dot is "something happens on this day".
+                var long = on.filter(function (ev) { return daysUntil(ev.a, ev.z) >= 6; })[0];
+                on = on.filter(function (ev) { return daysUntil(ev.a, ev.z) < 6; });
+                var c = el('div', 'evp-mday' + (d.getMonth() === m ? '' : ' is-out') + (k === todayKey ? ' is-today' : '') +
+                    (k === selDay ? ' is-sel' : '') + (on.length ? ' has-ev' : '') + (k < todayKey ? ' is-before' : '') +
+                    (long ? ' has-long evp-cat-' + long.cat + (long.past ? ' is-long-past' : '') +
+                        (key(d) === key(long.a) || i === 0 ? ' is-long-a' : '') + (key(d) === key(long.z) || i === 6 ? ' is-long-z' : '') : ''));
+                c.setAttribute('role', 'gridcell');
+                c.setAttribute('tabindex', '-1');
+                c.setAttribute('aria-selected', k === selDay ? 'true' : 'false');
+                c.setAttribute('aria-label', dayLabel(d, on.length + (long ? 1 : 0)));
+                c.appendChild(el('span', 'evp-mnum', String(d.getDate())));
+                var dots = el('span', 'evp-dots');
+                on.slice(0, 3).forEach(function (ev) {
+                    dots.appendChild(el('span', 'evp-dot evp-cat-' + ev.cat + (ev.past ? ' is-past' : '') + (ev.cancelled ? ' is-cancelled' : '')));
+                });
+                c.appendChild(dots);
+                c._key = k;
+                c._date = d;
+                c._n = on.length + (long ? 1 : 0);
+                c.addEventListener('click', pickDay);
+                r.appendChild(c);
+            }
+            mini.appendChild(r);
+        }
+    }
+    function pickDay(e) {
+        var c = e.currentTarget;
+        if (c.classList.contains('is-out')) {      // a day of the next or last month: go there
+            monthView = new Date(c._date.getFullYear(), c._date.getMonth(), 1);
+        }
+        selDay = selDay === c._key ? null : c._key;
+        renderCalendar();
+        var again = mini.querySelector('.evp-mday[data-k="' + c._key + '"]') || mini.querySelector('.evp-mday.is-sel');
+        if (again) { roving(mini, again); again.focus(); }
+    }
+
+    // The month as a list (the narrow screens): one row per event start, "Continúa" for
+    // what began in an earlier month, and a "Hoy" line where today falls.
     function renderAgenda(y, m, from, to) {
         agenda.textContent = '';
+        var head = cal.querySelector('.evp-daylist-h');
+        if (selDay) {
+            var d0 = at(selDay);
+            from = d0;
+            to = d0;
+            head.hidden = false;
+            head.querySelector('.evp-daylist-day').textContent = cap(fDayLong.format(d0));
+        } else {
+            head.hidden = true;
+        }
         var list = dayEvents(from, to);
         var rows = {};
         var cont = [];
@@ -511,20 +626,17 @@
             else (rows[key(ev.a)] = rows[key(ev.a)] || []).push(ev);
         });
         var todayKey = key(today);
-        var thisMonth = today.getFullYear() === y && today.getMonth() === m;
-        var divider = null;
-        if (thisMonth) {
-            divider = el('li', 'evp-now', L.today + ', ' + fDay.format(today));
-        }
+        var thisMonth = !selDay && today.getFullYear() === y && today.getMonth() === m;
+        var divider = thisMonth ? el('li', 'evp-now', L.today + ', ' + fDay.format(today)) : null;
         var any = false;
-        function row(date, evs, labelText) {
+        function line(date, evs, labelText) {
             any = true;
             evs.sort(function (p, q) { return p.start - q.start; });
             var li = el('li', 'evp-arow');
-            var past = evs.every(function (ev) { return ev.past; });
-            if (past) li.className += ' is-past';
+            if (evs.every(function (ev) { return ev.past; })) li.className += ' is-past';
             if (date && key(date) === todayKey) li.className += ' is-today';
-            var box = el('div', 'evp-adate');
+            var box = el('span', 'evp-adate');
+            box.setAttribute('aria-hidden', 'true');
             if (date) {
                 box.appendChild(el('b', null, String(date.getDate())));
                 box.appendChild(el('span', null, clean(fWd.format(date))));
@@ -533,63 +645,70 @@
                 box.appendChild(el('span', null, labelText));
             }
             var chips = el('div', 'evp-achips');
-            evs.forEach(function (ev) { chips.appendChild(achip(ev)); });
+            evs.forEach(function (ev) { chips.appendChild(row(ev, { when: false, thumb: !ev.past })); });
             li.appendChild(box);
             li.appendChild(chips);
             return li;
         }
-        if (cont.length) agenda.appendChild(row(null, cont, L.continues));
+        if (cont.length) agenda.appendChild(line(null, cont, L.continues));
         Object.keys(rows).sort().forEach(function (k) {
-            var d = at(k);
             if (divider && k >= todayKey && !divider.parentNode) agenda.appendChild(divider);
-            agenda.appendChild(row(d, rows[k]));
+            agenda.appendChild(line(at(k), rows[k]));
         });
         if (divider && !divider.parentNode) agenda.appendChild(divider);
+        if (selDay && !any) agenda.appendChild(el('li', 'evp-arow-none', L.dayNone));
         return any;
     }
 
     function renderCalendar() {
         var y = monthView.getFullYear(), m = monthView.getMonth();
-        var title = cal.querySelector('.evp-month');
+        if (selDay && selDay.slice(0, 7) !== key(monthView).slice(0, 7)) selDay = null;
+        var title = document.getElementById('evp-month');
         title.textContent = cap(fMonL.format(monthView)) + ' ';
         title.appendChild(el('span', 'evp-year', String(y)));
         var isNow = today.getFullYear() === y && today.getMonth() === m;
-        cal.querySelector('.evp-today').setAttribute('aria-disabled', isNow ? 'true' : 'false');
+        root.querySelector('.evp-today').setAttribute('aria-disabled', isNow ? 'true' : 'false');
 
         var lead = (new Date(y, m, 1).getDay() + 6) % 7;                // Monday first
         var gridStart = new Date(y, m, 1 - lead);
         var nWeeks = Math.ceil((lead + new Date(y, m + 1, 0).getDate()) / 7);
         var focusWas = grid.contains(document.activeElement);
+        var miniFocus = mini.contains(document.activeElement);
         grid.textContent = '';
         var todayKey = key(today);
         for (var w = 0; w < nWeeks; w++) grid.appendChild(renderWeek(addDays(gridStart, w * 7), m, todayKey));
+        renderMini(y, m, gridStart, nWeeks, todayKey);
+        each(mini.querySelectorAll('.evp-mday'), function (c) { c.setAttribute('data-k', c._key); });
 
-        // one tab stop for the whole grid: today when it is on screen, else the 1st
-        var cellsAll = grid.querySelectorAll('.evp-day');
-        var start = grid.querySelector('.evp-day.is-today:not(.is-out)') ||
-            Array.prototype.filter.call(cellsAll, function (c) { return !c.classList.contains('is-out'); })[0];
-        if (start) start.setAttribute('tabindex', '0');
-        if (focusWas && start) start.focus();
+        // one tab stop for each grid: the chosen day, else today when it is on screen, else the 1st
+        [grid, mini].forEach(function (g) {
+            var cellsAll = g.querySelectorAll('[role=gridcell]');
+            var start = g.querySelector('.is-sel') || g.querySelector('.is-today:not(.is-out)') ||
+                Array.prototype.filter.call(cellsAll, function (c) { return !c.classList.contains('is-out'); })[0];
+            if (start) start.setAttribute('tabindex', '0');
+        });
+        if (focusWas) { var f = grid.querySelector('[role=gridcell][tabindex="0"]'); if (f) f.focus(); }
+        if (miniFocus) { var f2 = mini.querySelector('[role=gridcell][tabindex="0"]'); if (f2) f2.focus(); }
 
-        var anyInMonth = renderAgenda(y, m, new Date(y, m, 1), new Date(y, m + 1, 0));
+        renderAgenda(y, m, new Date(y, m, 1), new Date(y, m + 1, 0));
+        var anyInMonth = dayEvents(new Date(y, m, 1), new Date(y, m + 1, 0)).length > 0;
 
         var tbc = cal.querySelector('.evp-tbc');
         tbc.textContent = '';
         var loose = monthOnly(y, m);
         if (loose.length) {
             anyInMonth = true;
-            tbc.appendChild(el('h4', null, L.monthTbc));
+            tbc.appendChild(el('h3', null, L.monthTbc));
             loose.forEach(function (ev) { tbc.appendChild(chip(ev, false)); });
         }
 
         var empty = cal.querySelector('.evp-empty-month');
         empty.hidden = anyInMonth;
         empty.textContent = '';
+        cal.classList.toggle('is-empty', !anyInMonth);
         if (!anyInMonth) {
-            empty.appendChild(document.createTextNode(L.monthEmpty));
-            var target = events.filter(function (ev) {
-                return !ev.past && catOn(ev) && ev.precision !== 'year';
-            }).sort(function (a, b) { return a.start - b.start; })[0];
+            empty.appendChild(el('span', null, L.monthEmpty));
+            var target = upcoming().filter(function (ev) { return ev.precision !== 'year'; })[0];
             if (target) {
                 var go = el('button', 'btn btn-ghost', L.gotoNext);
                 go.type = 'button';
@@ -604,40 +723,54 @@
 
     function stepMonth(n) {
         monthView = new Date(monthView.getFullYear(), monthView.getMonth() + n, 1);
+        selDay = null;
         renderCalendar();
     }
 
-    // Keyboard: arrows move day by day (up and down by week), Enter goes into the day's
-    // events, arrows walk them, Escape comes back out. One Tab stop in total (UX P2-6).
-    grid.addEventListener('keydown', function (e) {
-        var t = e.target;
-        var cells = Array.prototype.slice.call(grid.querySelectorAll('.evp-day'));
-        function go(cell) {
-            if (!cell) return;
-            cells.forEach(function (c) { c.setAttribute('tabindex', '-1'); });
-            cell.setAttribute('tabindex', '0');
-            cell.focus();
-            e.preventDefault();
-        }
-        if (t.classList.contains('evp-day')) {
-            var i = cells.indexOf(t);
-            var move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key];
-            if (move) return go(cells[i + move]);
-            if (e.key === 'Home') return go(cells[i - (i % 7)]);
-            if (e.key === 'End') return go(cells[i - (i % 7) + 6]);
-            if ((e.key === 'Enter' || e.key === ' ') && t._events.length) {
-                grid._from = t;
-                t._events[0].focus();
+    // Keyboard, for both grids: arrows move day by day (up and down by week), Home and End
+    // to the ends of the week. One Tab stop per grid (UX P2-6). In the wide grid Enter goes
+    // into the day's events, arrows walk them and Escape comes back out; in the mini month
+    // Enter picks the day.
+    function roving(g, cell) {
+        each(g.querySelectorAll('[role=gridcell]'), function (c) { c.setAttribute('tabindex', '-1'); });
+        cell.setAttribute('tabindex', '0');
+    }
+    function gridKeys(g, enter) {
+        g.addEventListener('keydown', function (e) {
+            var t = e.target;
+            var cells = Array.prototype.slice.call(g.querySelectorAll('[role=gridcell]'));
+            function go(cell) {
+                if (!cell) return;
+                roving(g, cell);
+                cell.focus();
                 e.preventDefault();
             }
-            return;
-        }
-        var from = grid._from;
-        if (!from || !from._events) return;
-        var list = from._events, j = list.indexOf(t);
-        if (e.key === 'Escape') { go(from); return; }
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { if (list[j + 1]) { list[j + 1].focus(); e.preventDefault(); } }
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { if (list[j - 1]) { list[j - 1].focus(); e.preventDefault(); } else go(from); }
+            if (t.getAttribute('role') === 'gridcell') {
+                var i = cells.indexOf(t);
+                var move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key];
+                if (move) return go(cells[i + move]);
+                if (e.key === 'Home') return go(cells[i - (i % 7)]);
+                if (e.key === 'End') return go(cells[i - (i % 7) + 6]);
+                if (e.key === 'Enter' || e.key === ' ') { enter(t, e); }
+                return;
+            }
+            var from = g._from;
+            if (!from || !from._events) return;
+            var list = from._events, j = list.indexOf(t);
+            if (e.key === 'Escape') { go(from); return; }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { if (list[j + 1]) { list[j + 1].focus(); e.preventDefault(); } }
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { if (list[j - 1]) { list[j - 1].focus(); e.preventDefault(); } else go(from); }
+        });
+    }
+    gridKeys(grid, function (t, e) {
+        if (!t._events.length) return;
+        grid._from = t;
+        t._events[0].focus();
+        e.preventDefault();
+    });
+    gridKeys(mini, function (t, e) {
+        e.preventDefault();
+        t.click();
     });
 
     // Swipe left and right on a touch screen changes the month (UX P2-4).
@@ -763,7 +896,7 @@
     dialog.querySelector('.evp-dialog-title').setAttribute('tabindex', '-1');
     dialog.addEventListener('close', function () {
         if (window.history && history.replaceState && location.hash.length > 1 && byId[location.hash.slice(1)]) {
-            history.replaceState(null, '', location.pathname + location.search);
+            history.replaceState(null, '', location.pathname + location.search + (view === 'month' ? '' : '#' + PANE[view]));
         }
         if (lastOpener && document.body.contains(lastOpener)) lastOpener.focus();
     });
@@ -771,10 +904,39 @@
     // a click on the backdrop lands on the <dialog> itself, never on its inner box
     dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
 
+    // ---- views: the month, the agenda, the archive ----------------------------------------------
+    var PANE = { month: 'calendario', agenda: 'agenda', archive: 'archivo' };
+    var view = 'month';
+    var archTitle = document.getElementById('evp-arch-h');
+    var bar = root.querySelector('.evp-bar');
+    // The archive's heading is the panel's title while the archive is shown: it moves up
+    // into the bar, where the month's name is in the month view.
+    bar.insertBefore(archTitle, root.querySelector('.evp-views'));
+    archTitle.className = 'evp-viewtitle';
+    // without the script it heads every event; with it, only the past ones are in there
+    archTitle.textContent = root.getAttribute('data-archive-title');
+    function setView(v, fromUser) {
+        view = v;
+        Object.keys(PANE).forEach(function (k) { document.getElementById(PANE[k]).hidden = k !== v; });
+        each(root.querySelectorAll('.evp-view'), function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false');
+        });
+        root.querySelector('.evp-monthnav').hidden = v !== 'month';
+        document.getElementById('evp-agenda-h').hidden = v !== 'agenda';
+        archTitle.hidden = v !== 'archive';
+        root.setAttribute('data-view', v);
+        if (fromUser && window.history && history.replaceState) {
+            history.replaceState(null, '', location.pathname + location.search + (v === 'month' ? '' : '#' + PANE[v]));
+        }
+    }
+    each(root.querySelectorAll('.evp-view'), function (b) {
+        b.addEventListener('click', function () { setView(b.getAttribute('data-view'), true); });
+    });
+
     // ---- wiring ----------------------------------------------------------------------------------
-    // Cards: the title becomes a button and the whole card opens the dialog; the date is
-    // rewritten in sentence case and gets a stamp. Without this script the card is simply
-    // complete (full summary, its own link, the date as the build wrote it).
+    // Cards: in the archive a card is a row (the date stamp, the title, category and place);
+    // the title becomes a button and the whole row opens the dialog. Without this script
+    // the card is simply complete (full summary, its own link, the date as written).
     events.forEach(function (ev) {
         ev.card.classList.add('is-js');
         var h = ev.card.querySelector('.evp-title');
@@ -785,13 +947,6 @@
         ev.titleBtn = b;
         var t = ev.card.querySelector('.evp-when time');
         if (t) t.textContent = whenText(ev);
-        var media = ev.card.querySelector('.evp-media');
-        var pills = el('div', 'evp-pills');
-        var cancelled = media.querySelector('.evp-pill');
-        if (cancelled) { cancelled.className = 'evp-pill is-cancelled'; pills.appendChild(cancelled); }
-        media.appendChild(pills);
-        // the archive shows an illustration's category instead of the shared drawing
-        if (ev.kind === 'illustration') media.appendChild(icon('ic-cat-' + ev.cat, 'ic-cat evp-ph'));
         var stamp = el('div', 'evp-stamp');
         stamp.setAttribute('aria-hidden', 'true');
         if (ev.precision === 'day') {
@@ -803,46 +958,39 @@
         } else {
             stamp.appendChild(el('b', 'is-year', String(ev.start.getFullYear())));
         }
+        var media = ev.card.querySelector('.evp-media');
         media.parentNode.insertBefore(stamp, media.nextSibling);
         ev.card.querySelector('.evp-inner').addEventListener('click', function (e) {
             if (e.target.closest('a')) return;
             openDialog(ev, b);
         });
     });
+    archive.classList.add('is-list');
 
     classify();
-    nextLine();
 
     // controls that need scripting are in the markup as `hidden` and revealed here
-    var toolbar = root.querySelector('.evp-toolbar');
-    toolbar.hidden = false;
-    document.getElementById('proximos').hidden = false;
-    document.getElementById('calendario').hidden = false;
+    root.querySelector('.evp-head').hidden = false;
     root.querySelector('.evp-tools').hidden = false;
     document.documentElement.classList.add('evp-js');
     cal.setAttribute('aria-label', cal.getAttribute('data-label'));
-    cal.setAttribute('role', 'region');
-
-    function publishToolbar() {
-        document.documentElement.style.setProperty('--toolbar-h', toolbar.offsetHeight + 'px');
-    }
-    publishToolbar();
-    window.addEventListener('resize', publishToolbar);
 
     var counts = {};
     events.forEach(function (ev) { counts[ev.cat] = (counts[ev.cat] || 0) + 1; });
     function refilter() {
-        shown = page();
+        shown = PAGE;
+        renderNext();
         renderLists();
+        renderSched();
         renderCalendar();
     }
-    Array.prototype.forEach.call(root.querySelectorAll('.evp-chipfilter'), function (btn) {
+    each(root.querySelectorAll('.evp-chipfilter'), function (btn) {
         btn.hidden = false;
         var c = btn.getAttribute('data-cat');
         if (!c) {     // "Todas"
             btn.addEventListener('click', function () {
                 cats = {};
-                Array.prototype.forEach.call(root.querySelectorAll('.evp-chipfilter[data-cat]'), function (o) { o.setAttribute('aria-pressed', 'false'); });
+                each(root.querySelectorAll('.evp-chipfilter[data-cat]'), function (o) { o.setAttribute('aria-pressed', 'false'); });
                 refilter();
             });
             return;
@@ -861,72 +1009,39 @@
     search.addEventListener('input', function () {
         query = fold(search.value.trim());
         searchClear.hidden = !search.value;
-        shown = page();
+        shown = PAGE;
         renderLists();
     });
     searchClear.addEventListener('click', function () {
-        search.value = ''; query = ''; searchClear.hidden = true; shown = page(); renderLists(); search.focus();
+        search.value = ''; query = ''; searchClear.hidden = true; shown = PAGE; renderLists(); search.focus();
     });
-    select.addEventListener('change', function () { year = select.value; shown = page(); renderLists(); });
-    function resetAll() {
+    select.addEventListener('change', function () { year = select.value; shown = PAGE; renderLists(); });
+    clearBtn.addEventListener('click', function () {
         search.value = ''; query = ''; searchClear.hidden = true; select.value = ''; year = ''; cats = {};
-        Array.prototype.forEach.call(root.querySelectorAll('.evp-chipfilter[data-cat]'), function (btn) {
-            btn.setAttribute('aria-pressed', 'false');
-        });
+        each(root.querySelectorAll('.evp-chipfilter[data-cat]'), function (btn) { btn.setAttribute('aria-pressed', 'false'); });
         refilter();
-    }
-    root.querySelector('.evp-reset').addEventListener('click', resetAll);
-    clearBtn.addEventListener('click', resetAll);
+    });
     moreBtn.addEventListener('click', function () {
         var before = shown;
-        shown += page();
+        shown += PAGE;
         renderLists();
-        // keep the reader's place: focus goes to the first card that just appeared
+        // keep the reader's place: focus goes to the first row that just appeared
         var fresh = events.filter(function (ev) { return ev.past && !ev.card.hidden; })[before];
         if (fresh) fresh.titleBtn.focus();
     });
 
-    function setView(v) {
-        view = v;
-        archive.classList.toggle('is-list', v === 'list');
-        Array.prototype.forEach.call(root.querySelectorAll('.evp-view-btn'), function (b) {
-            b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false');
-        });
-        shown = Math.max(shown, page());
-        renderLists();
-    }
-    Array.prototype.forEach.call(root.querySelectorAll('.evp-view-btn'), function (b) {
-        b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
-    });
-    archive.classList.toggle('is-list', view === 'list');
-    Array.prototype.forEach.call(root.querySelectorAll('.evp-view-btn'), function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
-    });
-
-    cal.querySelector('.evp-prev').addEventListener('click', function () { stepMonth(-1); });
-    cal.querySelector('.evp-next').addEventListener('click', function () { stepMonth(1); });
-    cal.querySelector('.evp-today').addEventListener('click', function () {
+    root.querySelector('.evp-prev').addEventListener('click', function () { stepMonth(-1); });
+    root.querySelector('.evp-next-m').addEventListener('click', function () { stepMonth(1); });
+    root.querySelector('.evp-today').addEventListener('click', function () {
         today = new Date();
         monthView = new Date(today.getFullYear(), today.getMonth(), 1);
+        selDay = null;
         renderCalendar();
     });
-
-    // the tab of the section being read is marked in the bar
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('.evp-tabs a'));
-    var sections = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    var ticking = false;
-    function markTab() {
-        ticking = false;
-        var line = toolbar.getBoundingClientRect().bottom + 24;
-        var current = -1;
-        sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) current = i; });
-        tabs.forEach(function (a, i) {
-            if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        });
-    }
-    window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; window.requestAnimationFrame(markTab); }
-    }, { passive: true });
+    cal.querySelector('.evp-wholemonth').addEventListener('click', function () {
+        selDay = null;
+        renderCalendar();
+    });
 
     weekdays();
     // Open on the month that matters: this one when something is on in it, otherwise the
@@ -938,20 +1053,23 @@
     if (nextEv && !hasMonth(monthView)) {
         monthView = new Date(nextEv.start.getFullYear(), nextEv.start.getMonth(), 1);
     }
-    renderLists();
-    renderCalendar();
-    markTab();
+    refilter();
+    setView('month');
 
-    // a shared link, /eventos#gamejam-2026, opens that event
+    // A shared link opens what it names: /eventos#gamejam-2026 that event (in its month),
+    // /eventos#agenda and /eventos#archivo those views (the skip link is the second).
     function fromHash() {
         var id = decodeURIComponent((location.hash || '').slice(1));
         var hit = byId[id];
-        if (!hit) return;
+        if (!hit) {
+            var v = { calendario: 'month', agenda: 'agenda', archivo: 'archive' }[id];
+            if (v) setView(v);
+            return;
+        }
         if (hit.precision !== 'year') {
             monthView = new Date(hit.start.getFullYear(), hit.start.getMonth(), 1);
             renderCalendar();
         }
-        hit.card.hidden = false;
         openDialog(hit, null);
     }
     fromHash();

@@ -14,7 +14,7 @@
     <link rel="alternate" hreflang="x-default" href="https://multitecua.com/eventos">
 
     <title>Eventos | MultitecUA</title>
-    <link rel="shortcut icon" type="image/x-icon" href="../assets/v24/images/favicon.webp" />
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/v25/images/favicon.webp" />
 
     <meta property="og:locale" content="es_ES">
     <meta property="og:locale:alternate" content="en_GB">
@@ -34,8 +34,8 @@
     <meta name="twitter:description" content="Calendario público de MultitecUA: próximos eventos, hackathons, game jams, talleres y charlas, y todo el archivo desde 2010 con filtros por categoría, año y texto.">
     <meta name="twitter:image" content="https://multitecua.com/assets/images/og-card.jpg">
 
-    <link href="../assets/v24/css/style.css" rel="stylesheet">
-    <link href="../assets/v24/css/eventos.css" rel="stylesheet">
+    <link href="../assets/v25/css/style.css" rel="stylesheet">
+    <link href="../assets/v25/css/eventos.css" rel="stylesheet">
 </head>
 
 <body class="evp-page">
@@ -63,26 +63,46 @@
         <symbol id="ic-tick" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4.6 4.6 0 0 0 6.5 0l3.2-3.2a4.6 4.6 0 0 0-6.5-6.5l-1 1M14 10a4.6 4.6 0 0 0-6.5 0l-3.2 3.2a4.6 4.6 0 0 0 6.5 6.5l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
         <symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+        <symbol id="ic-archive" viewBox="0 0 24 24"><path d="M3.5 4.5h17v4h-17zM5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M9.5 12.5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8.5 6H20M8.5 12H20M8.5 18H20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.2" cy="6" r="1.4" fill="currentColor"/><circle cx="4.2" cy="12" r="1.4" fill="currentColor"/><circle cx="4.2" cy="18" r="1.4" fill="currentColor"/></symbol>
         <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
         <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M13.2 5.2 19.9 12l-6.7 6.8-1.7-1.7 3.8-3.9H4v-2.4h11.3l-3.8-3.9z"/></symbol>
     </defs></svg>
 
+    <!-- The site header, ONE copy for every page that has it (i18n/build.py includes it).
+         Three kinds of destination, and each looks like what it is:
+           1. pages of this site: the tabs next to the wordmark, plus the join button,
+              each marked aria-current="page" where you are;
+           2. sections of the home page: a second row that exists on the home page only,
+              because an anchor is "where on this page", not "where on the site";
+           3. other Multitec websites: grouped under "Más webs", each with the arrow that
+              says it leaves this site.
+         The phone panel lists the same three groups in the same order. -->
     <header class="site-head">
+        <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+            <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="ic-caret" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        </defs></svg>
         <div class="wrap head-bar">
-            <a class="brand" href="/"><img alt="Logo de la asociación MultitecUA de la Universidad de Alicante" src="../assets/v24/images/multitec-logo.webp" width="1080" height="200"></a>
-            <nav class="nav" aria-label="Navegación principal">
-                <a href="/#about">Qué es</a>
-                <a href="/#activities">Actividades</a>
-                <a href="eventos" aria-current="page">Eventos</a>
-                <a href="https://cohetes.multitecua.com/" hreflang="es">Cohetes</a>
-                <a href="/#multicasa">Multicasa</a>
-                <a href="/#members">Socios</a>
-                <a href="/#faq">Preguntas</a>
-                <a href="/#contact">Contacto</a>
+            <a class="brand" href="/"><img alt="Logo de la asociación MultitecUA de la Universidad de Alicante" src="../assets/v25/images/multitec-logo.webp" width="1080" height="200"></a>
+            <nav class="nav nav-pages" aria-label="Páginas">
+                <a class="nav-tab" href="/">Inicio</a>
+                <a class="nav-tab" href="/eventos" aria-current="page">Eventos</a>
+            </nav>
+            <div class="nav nav-end">
+                <details class="nav-sites">
+                    <summary class="nav-sites-btn">Más webs<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-caret"></use></svg></summary>
+                    <div class="nav-sites-panel">
+                        <p class="nav-sites-h">Otras webs de Multitec</p>
+                        <ul>
+                            <li><a class="ext" href="https://cohetes.multitecua.com/" hreflang="es"><span class="ext-name">Cohetes Multitec<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></span><span class="ext-desc">El equipo de cohetería</span></a></li>
+                            <li><a class="ext" href="https://socios.multitecua.com/"><span class="ext-name">Portal de socios<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></span><span class="ext-desc">Solo socios, con tu cuenta @multitecua.com</span></a></li>
+                        </ul>
+                    </div>
+                </details>
                 <a href="/inscripcion.html" class="btn">Inscríbete</a>
                 <a href="/en/eventos" class="lang-link" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>EN</a>
-            </nav>
+            </div>
             <div class="head-tools">
                 <a href="/en/eventos" class="lang-link" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>EN</a>
                 <button type="button" class="menu" id="menu-toggle" aria-controls="menu-item" aria-expanded="false" aria-label="Abrir el menú">
@@ -94,15 +114,17 @@
             </div>
         </div>
         <div id="menu-item" class="menu-item hide-menu">
+            <p class="menu-h">Páginas</p>
             <ul>
-                <li><a href="/#about">Qué es</a></li>
-                <li><a href="/#activities">Actividades</a></li>
-                <li><a href="eventos" aria-current="page">Eventos</a></li>
-                <li><a href="https://cohetes.multitecua.com/" hreflang="es">Cohetes</a></li>
-                <li><a href="/#multicasa">Multicasa</a></li>
-                <li><a href="/#members">Socios</a></li>
-                <li><a href="/#faq">Preguntas</a></li>
-                <li><a href="/#contact">Contacto</a></li>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/eventos" aria-current="page">Eventos</a></li>
+            </ul>
+            <p class="menu-h">Otras webs de Multitec</p>
+            <ul>
+                <li><a class="ext" href="https://cohetes.multitecua.com/" hreflang="es">Cohetes Multitec<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                <li><a class="ext" href="https://socios.multitecua.com/">Portal de socios<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+            </ul>
+            <ul>
                 <li><a href="/inscripcion.html" class="menu-item-cta">Inscríbete</a></li>
             </ul>
         </div>
@@ -111,7 +133,7 @@
     <main id="main">
         <!-- The events page. The data is NOT here: every card below is one row of
              i18n/events.json, rendered by i18n/events.py, and assets/js/eventos.js builds
-             the calendar, the upcoming grid and the archive out of those same <li>. With
+             the calendar, the agenda and the archive out of those same <li>. With
              scripting off the page is the whole archive, newest first. -->
         <!-- impeccable-disable aphoristic-cadence: 140 event summaries written over six years,
              each boxed to 110-150 characters by i18n/events.py; three of them end on a short
@@ -121,9 +143,8 @@
             <span class="evp-hex evp-hex-b" aria-hidden="true"></span>
             <span class="evp-hex evp-hex-c" aria-hidden="true"></span>
             <div class="wrap">
-                <h1>Todos los eventos</h1>
-                <p class="evp-lede">Lo que viene, lo que ya pasó y quién lo organizó. Elige una categoría, busca por nombre y abre cualquier evento para ver todos sus datos.</p>
-                <p class="evp-nextline" hidden></p>
+                <h1>Eventos</h1>
+                <p class="evp-lede">Hackathons, game jams, talleres y charlas en la Universidad de Alicante. Abre cualquier evento para ver fecha, lugar y cómo apuntarte.</p>
             </div>
         </section>
 
@@ -147,77 +168,86 @@
              data-month-tbc="Sin día fijo este mes"
              data-month-empty="No hay eventos este mes con estos filtros."
              data-goto-next="Ir al próximo evento"
-             data-copied="Enlace copiado">
-
-            <!-- One bar for the whole page, under the site header: where you are, and what
-                 is filtered. It needs the script, so it is `hidden` until eventos.js runs;
-                 without scripting the page is the archive and there is nothing to filter. -->
-            <div class="evp-toolbar" hidden>
-                <div class="wrap evp-toolbar-in">
-                    <nav class="evp-tabs" aria-label="En esta página">
-                        <a href="#proximos">Próximos</a>
-                        <a href="#calendario">Calendario</a>
-                        <a href="#archivo">Archivo</a>
-                    </nav>
-                    <div class="evp-chipfilters" role="group" aria-label="Categorías">
-                            <button type="button" class="evp-chipfilter evp-all" aria-pressed="true" hidden>Todas</button>
+             data-copied="Enlace copiado"
+             data-archive-title="Eventos pasados">
+            <div class="wrap">
+                <!-- ONE panel, the calendar, and everything else is a way of looking at it:
+                     what is next sits in its header, the month is the main view, and the
+                     agenda and the archive are two other views of the same events, driven by
+                     the same filters. It all needs the script, so it is `hidden` until
+                     eventos.js runs; without scripting the page is the archive below. -->
+                <div class="evp-app">
+                    <div class="evp-head" hidden>
+                        <section class="evp-next" aria-labelledby="evp-next-h">
+                            <h2 class="evp-next-h" id="evp-next-h">Lo próximo</h2>
+                            <ol class="evp-next-list" id="evp-next"></ol>
+                            <p class="evp-next-empty" hidden>Ahora mismo no hay nada confirmado con estos filtros. Mira el archivo, o sigue a MultitecUA en Instagram para enterarte el primero.</p>
+                        </section>
+                        <div class="evp-bar">
+                            <div class="evp-monthnav">
+                                <button type="button" class="evp-today">Hoy</button>
+                                <button type="button" class="evp-step evp-prev" aria-label="Mes anterior"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
+                                <button type="button" class="evp-step evp-next-m" aria-label="Mes siguiente"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
+                                <h2 class="evp-month" id="evp-month" aria-live="polite"></h2>
+                            </div>
+                            <h2 class="evp-viewtitle" id="evp-agenda-h" hidden>Todo lo que viene</h2>
+                            <div class="evp-views" role="group" aria-label="Vista">
+                                <button type="button" class="evp-view" data-view="month" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-grid"></use></svg><span>Mes</span></button>
+                                <button type="button" class="evp-view" data-view="agenda" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-list"></use></svg><span>Agenda</span></button>
+                                <button type="button" class="evp-view" data-view="archive" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-archive"></use></svg><span>Archivo</span></button>
+                            </div>
+                        </div>
+                        <div class="evp-filterbar">
+                            <div class="evp-chipfilters" role="group" aria-label="Categorías">
+                                <button type="button" class="evp-chipfilter evp-all" aria-pressed="true" hidden>Todas</button>
                             <button type="button" class="evp-chipfilter evp-cat-hackathon" data-cat="hackathon" aria-pressed="false" hidden><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg><span class="evp-cname">Hackathon</span><span class="evp-n"></span></button>
                             <button type="button" class="evp-chipfilter evp-cat-jam" data-cat="jam" aria-pressed="false" hidden><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jam"></use></svg><span class="evp-cname">Game jam</span><span class="evp-n"></span></button>
                             <button type="button" class="evp-chipfilter evp-cat-taller" data-cat="taller" aria-pressed="false" hidden><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg><span class="evp-cname">Taller</span><span class="evp-n"></span></button>
                             <button type="button" class="evp-chipfilter evp-cat-charla" data-cat="charla" aria-pressed="false" hidden><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg><span class="evp-cname">Charla</span><span class="evp-n"></span></button>
                             <button type="button" class="evp-chipfilter evp-cat-jornada" data-cat="jornada" aria-pressed="false" hidden><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg><span class="evp-cname">Jornada</span><span class="evp-n"></span></button>
                             <button type="button" class="evp-chipfilter evp-cat-social" data-cat="social" aria-pressed="false" hidden><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg><span class="evp-cname">Encuentro</span><span class="evp-n"></span></button>
-                    </div>
-                    <button type="button" class="evp-clear" hidden></button>
-                </div>
-            </div>
-
-            <section id="proximos" class="evp-section evp-upcoming" aria-labelledby="evp-up-h" hidden>
-                <div class="wrap">
-                    <h2 class="title" id="evp-up-h">Próximos eventos</h2>
-                    <ul class="evp-cards" id="evp-upcoming"></ul>
-                    <p class="evp-empty" id="evp-upcoming-empty" hidden>Ahora mismo no hay nada confirmado con estos filtros. Mira el archivo, o sigue a MultitecUA en Instagram para enterarte el primero.</p>
-                </div>
-            </section>
-
-            <section id="calendario" class="evp-section" aria-labelledby="evp-cal-h" hidden>
-                <div class="wrap">
-                    <h2 class="title" id="evp-cal-h">Mes a mes</h2>
-                    <div class="evp-cal" data-label="Calendario de eventos">
-                        <div class="evp-cal-bar">
-                            <h3 class="evp-month" id="evp-month" aria-live="polite"></h3>
-                            <div class="evp-cal-nav">
-                                <button type="button" class="evp-today">Hoy</button>
-                                <button type="button" class="evp-step evp-prev" aria-label="Mes anterior"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
-                                <button type="button" class="evp-step evp-next" aria-label="Mes siguiente"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-chevron"></use></svg></button>
                             </div>
+                            <button type="button" class="evp-clear" hidden></button>
                         </div>
-                        <div class="evp-weekdays" aria-hidden="true"></div>
-                        <div class="evp-grid-days" role="grid" aria-labelledby="evp-month"></div>
-                        <ol class="evp-agenda"></ol>
-                        <div class="evp-tbc"></div>
-                        <p class="evp-empty-month" hidden></p>
                     </div>
-                </div>
-            </section>
 
-            <section id="archivo" class="evp-section" aria-labelledby="evp-arch-h">
-                <div class="wrap">
-                    <h2 class="title" id="evp-arch-h">Eventos pasados</h2>
-                    <p class="lede">Todo lo que ya ha pasado, del más reciente al más antiguo.</p>
-                    <div class="evp-tools" hidden>
-                        <label class="evp-field evp-field-search">
-                            <span>Buscar</span>
-                            <span class="evp-search">
-                                <svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg>
-                                <input type="search" id="evp-search" placeholder="Nombre, lugar o tema" autocomplete="off">
-                                <button type="button" class="evp-search-clear" aria-label="Borrar la búsqueda" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
-                            </span>
-                        </label>
-                        <label class="evp-field">
-                            <span>Año</span>
-                            <select id="evp-year">
-                                <option value="">Todos los años</option>
+                    <section id="calendario" class="evp-pane evp-pane-month" aria-labelledby="evp-month" hidden>
+                        <div class="evp-cal" data-label="Calendario de eventos">
+                            <div class="evp-weekdays" aria-hidden="true"></div>
+                            <div class="evp-grid-days" role="grid" aria-labelledby="evp-month"></div>
+                            <div class="evp-mini">
+                                <div class="evp-mini-wd" aria-hidden="true"></div>
+                                <div class="evp-mini-grid" role="grid" aria-labelledby="evp-month"></div>
+                            </div>
+                            <div class="evp-daylist">
+                                <p class="evp-daylist-h" hidden><span class="evp-daylist-day"></span> <button type="button" class="evp-wholemonth">Todo el mes</button></p>
+                                <ol class="evp-agenda"></ol>
+                            </div>
+                            <div class="evp-tbc"></div>
+                            <p class="evp-empty-month" hidden></p>
+                        </div>
+                    </section>
+
+                    <section id="agenda" class="evp-pane evp-pane-agenda" aria-labelledby="evp-agenda-h" hidden>
+                        <ol class="evp-sched"></ol>
+                        <p class="evp-empty" id="evp-agenda-empty" hidden>Ahora mismo no hay nada confirmado con estos filtros. Mira el archivo, o sigue a MultitecUA en Instagram para enterarte el primero.</p>
+                    </section>
+
+                    <section id="archivo" class="evp-pane evp-pane-archive" aria-labelledby="evp-arch-h">
+                        <h2 class="title evp-arch-title" id="evp-arch-h">Todos los eventos</h2>
+                        <div class="evp-tools" hidden>
+                            <label class="evp-field evp-field-search">
+                                <span class="sr-only">Buscar</span>
+                                <span class="evp-search">
+                                    <svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-search"></use></svg>
+                                    <input type="search" id="evp-search" placeholder="Nombre, lugar o tema" autocomplete="off">
+                                    <button type="button" class="evp-search-clear" aria-label="Borrar la búsqueda" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-close"></use></svg></button>
+                                </span>
+                            </label>
+                            <label class="evp-field">
+                                <span class="sr-only">Año</span>
+                                <select id="evp-year">
+                                    <option value="">Todos los años</option>
                         <option value="2027">2027</option>
                         <option value="2026">2026</option>
                         <option value="2025">2025</option>
@@ -234,20 +264,15 @@
                         <option value="2014">2014</option>
                         <option value="2013">2013</option>
                         <option value="2010">2010</option>
-                            </select>
-                        </label>
-                        <div class="evp-view" role="group" aria-label="Vista">
-                            <button type="button" class="evp-view-btn" data-view="grid" aria-pressed="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-grid"></use></svg><span>Cuadrícula</span></button>
-                            <button type="button" class="evp-view-btn" data-view="list" aria-pressed="false"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-list"></use></svg><span>Lista</span></button>
+                                </select>
+                            </label>
+                            <p class="evp-count" id="evp-count" aria-live="polite"></p>
                         </div>
-                        <p class="evp-count" id="evp-count" aria-live="polite"></p>
-                    </div>
-                    <p class="evp-active" hidden><span class="evp-active-label">Mostrando:</span> <span class="evp-active-list"></span> <button type="button" class="evp-reset">Quitar filtros</button></p>
-                    <ul class="evp-cards evp-cards-past" id="evp-archive">
+                        <ul class="evp-cards evp-cards-past" id="evp-archive">
                     <li class="evp-card" data-id="gamejam-2027" data-start="2027-01-29" data-end="2027-01-31" data-cat="jam" data-year="2027" data-kind="logo" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/logo-gamejam.webp" alt="Escudo de la Game Jam Alicante, usado mientras no hay cartel de esta edición" width="483" height="520" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/logo-gamejam.webp" alt="Escudo de la Game Jam Alicante, usado mientras no hay cartel de esta edición" width="483" height="520" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -264,7 +289,7 @@
                     <li class="evp-card" data-id="santander-explorer-2027" data-start="2027-01" data-end="2027-04" data-cat="taller" data-year="2027" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-c.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-c.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -281,7 +306,7 @@
                     <li class="evp-card" data-id="feria-asociaciones-2026" data-start="2026-12-10" data-cat="jornada" data-year="2026" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de colores planos con un edificio, un puesto con toldo y gente, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de colores planos con un edificio, un puesto con toldo y gente, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -298,7 +323,7 @@
                     <li class="evp-card" data-id="entrena-tu-negocio-2026" data-start="2026-11-30T12:00" data-end="2026-11-30T13:00" data-cat="taller" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-a.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-a.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -315,7 +340,7 @@
                     <li class="evp-card" data-id="hackathon-accesibilidad-2026" data-start="2026-11-26" data-end="2026-12-03" data-cat="hackathon" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -332,7 +357,7 @@
                     <li class="evp-card is-cancelled" data-id="gdg-2026-11-25" data-start="2026-11-25T18:30" data-end="2026-11-25T20:30" data-cat="charla" data-year="2026" data-kind="illustration" data-cancelled="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 <p class="evp-pill">Cancelado</p>
                             </div>
                             <div class="evp-body">
@@ -349,7 +374,7 @@
                     <li class="evp-card" data-id="multifiesta-2026" data-start="2026-11-20T19:00" data-cat="social" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -366,7 +391,7 @@
                     <li class="evp-card" data-id="devfest-valencia-2026" data-start="2026-11-20" data-cat="jornada" data-year="2026" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -383,7 +408,7 @@
                     <li class="evp-card" data-id="nasa-space-apps-2026" data-start="2026-11-13T18:00" data-end="2026-11-15T14:00" data-cat="hackathon" data-year="2026" data-kind="logo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/logo-nasa-space-apps.webp" alt="Logotipo del NASA Space Apps Challenge, usado mientras el cartel de la sede local no está en esta web" width="520" height="203" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/logo-nasa-space-apps.webp" alt="Logotipo del NASA Space Apps Challenge, usado mientras el cartel de la sede local no está en esta web" width="520" height="203" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -400,7 +425,7 @@
                     <li class="evp-card" data-id="gdg-2026-11-12" data-start="2026-11-12T16:30" data-end="2026-11-12T18:30" data-cat="charla" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -417,7 +442,7 @@
                     <li class="evp-card" data-id="charla-coheteria-2026" data-start="2026-10-23T19:00" data-cat="charla" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -434,7 +459,7 @@
                     <li class="evp-card" data-id="brujula-profesional-2026" data-start="2026-10-22T13:00" data-end="2026-10-22T14:00" data-cat="charla" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -451,7 +476,7 @@
                     <li class="evp-card" data-id="carrera-ntt-data-2026" data-start="2026-10-18T09:30" data-cat="social" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -468,7 +493,7 @@
                     <li class="evp-card" data-id="cienciathon-2026" data-start="2026-10-16" data-end="2026-10-18" data-cat="hackathon" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/cienciathon-2026.webp" alt="Cartel con letras verdes sobre un salón de sillones de colores, y los logos de los organizadores abajo" width="800" height="800" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/cienciathon-2026.webp" alt="Cartel con letras verdes sobre un salón de sillones de colores, y los logos de los organizadores abajo" width="800" height="800" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -485,7 +510,7 @@
                     <li class="evp-card" data-id="gdg-2026-10-15" data-start="2026-10-15T16:00" data-end="2026-10-15T22:00" data-cat="jornada" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2026-10-15.webp" alt="Cartel del DevFest Alicante de 2026, con la fecha y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2026-10-15.webp" alt="Cartel del DevFest Alicante de 2026, con la fecha y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -502,7 +527,7 @@
                     <li class="evp-card" data-id="crearte-2026" data-start="2026-10-14T19:00" data-cat="charla" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -519,7 +544,7 @@
                     <li class="evp-card" data-id="lanzadera-aceleradora-2026" data-start="2026-10-14T12:00" data-cat="charla" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -536,7 +561,7 @@
                     <li class="evp-card" data-id="bugamap-2026" data-start="2026-10-06T16:00" data-end="2026-10-06T20:00" data-cat="jornada" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos de un edificio del campus, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos de un edificio del campus, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -553,7 +578,7 @@
                     <li class="evp-card" data-id="modo-founder-2026" data-start="2026-10-06" data-end="2026-11-10" data-cat="taller" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/modo-founder-2026.svg" alt="Ilustración plana con una pantalla, un gráfico al alza y una bombilla, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/modo-founder-2026.svg" alt="Ilustración plana con una pantalla, un gráfico al alza y una bombilla, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -570,7 +595,7 @@
                     <li class="evp-card" data-id="matsuri-2026" data-start="2026-10-03T12:00" data-end="2026-10-03T22:00" data-cat="social" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-c.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-c.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -587,7 +612,7 @@
                     <li class="evp-card is-cancelled" data-id="gdg-2026-09-30" data-start="2026-09-30T18:00" data-end="2026-09-30T20:00" data-cat="taller" data-year="2026" data-kind="poster" data-cancelled="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2026-09-30.webp" alt="Banner del taller: una pasarela LiteLLM con límites de tokens y de presupuesto en Google Cloud" width="1200" height="300" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2026-09-30.webp" alt="Banner del taller: una pasarela LiteLLM con límites de tokens y de presupuesto en Google Cloud" width="1200" height="300" loading="lazy" decoding="async">
                                 <p class="evp-pill">Cancelado</p>
                             </div>
                             <div class="evp-body">
@@ -604,7 +629,7 @@
                     <li class="evp-card" data-id="investigaqueer-2026" data-start="2026-09-29T09:30" data-end="2026-09-29T20:00" data-cat="jornada" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -621,7 +646,7 @@
                     <li class="evp-card" data-id="multi-acampada-2026" data-start="2026-09-25" data-cat="social" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -638,7 +663,7 @@
                     <li class="evp-card is-cancelled" data-id="bienvenida-ua-2026" data-start="2026-09-16" data-end="2026-09-17" data-cat="jornada" data-year="2026" data-kind="logo" data-cancelled="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/logo-ua.webp" alt="Logotipo de la Universidad de Alicante, usado mientras no hay cartel de estas jornadas" width="520" height="101" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/logo-ua.webp" alt="Logotipo de la Universidad de Alicante, usado mientras no hay cartel de estas jornadas" width="520" height="101" loading="lazy" decoding="async">
                                 <p class="evp-pill">Cancelado</p>
                             </div>
                             <div class="evp-body">
@@ -655,7 +680,7 @@
                     <li class="evp-card" data-id="retroalacant-2026" data-start="2026-09-12T10:00" data-end="2026-09-12T22:00" data-cat="jornada" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/retroalacant-2026.webp" alt="Cartel del torneo solidario de Street Fighter II Champion Edition, con Ryu y la fecha del sábado 12" width="560" height="695" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/retroalacant-2026.webp" alt="Cartel del torneo solidario de Street Fighter II Champion Edition, con Ryu y la fecha del sábado 12" width="560" height="695" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -672,7 +697,7 @@
                     <li class="evp-card" data-id="gdg-2026-07-24" data-start="2026-07-24T18:00" data-cat="charla" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2026-07-24.webp" alt="Cartel de la charla sobre modelos de lenguaje ejecutados en hardware propio" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2026-07-24.webp" alt="Cartel de la charla sobre modelos de lenguaje ejecutados en hardware propio" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -689,7 +714,7 @@
                     <li class="evp-card" data-id="gdg-2026-05-11" data-start="2026-05-11T18:00" data-cat="taller" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2026-05-11.webp" alt="Cartel del taller que compara Firebase AI Logic y Genkit, con Sasha Denisov" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2026-05-11.webp" alt="Cartel del taller que compara Firebase AI Logic y Genkit, con Sasha Denisov" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -706,7 +731,7 @@
                     <li class="evp-card" data-id="gdg-2026-04-15" data-start="2026-04-15T17:30" data-cat="taller" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2026-04-15.webp" alt="Cartel del taller de modernización de aplicaciones .NET con Gemini" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2026-04-15.webp" alt="Cartel del taller de modernización de aplicaciones .NET con Gemini" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -723,7 +748,7 @@
                     <li class="evp-card" data-id="gdg-2026-04-10" data-start="2026-04-10T18:30" data-cat="charla" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2026-04-10.webp" alt="Cartel de la charla sobre interfaces generativas con Flutter, Serverpod y Gemini" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2026-04-10.webp" alt="Cartel de la charla sobre interfaces generativas con Flutter, Serverpod y Gemini" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -740,7 +765,7 @@
                     <li class="evp-card" data-id="quiero-ser-ingeniera-2026" data-start="2026-04" data-cat="jornada" data-year="2026" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -757,7 +782,7 @@
                     <li class="evp-card" data-id="uagames-devcon-2026" data-start="2026-03-30" data-end="2026-03-31" data-cat="jornada" data-year="2026" data-kind="logo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/logo-eps.webp" alt="Logotipo de la Escuela Politécnica Superior, usado mientras no hay foto de esta edición" width="520" height="450" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/logo-eps.webp" alt="Logotipo de la Escuela Politécnica Superior, usado mientras no hay foto de esta edición" width="520" height="450" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -774,7 +799,7 @@
                     <li class="evp-card" data-id="gdg-2026-03-04" data-start="2026-03-04T18:00" data-cat="charla" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -791,7 +816,7 @@
                     <li class="evp-card" data-id="taller-fotografia-2026" data-start="2026-02-27T18:00" data-end="2026-02-27T20:00" data-cat="taller" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/taller-fotografia-2026.webp" alt="Cartel del taller de fotografía amateur de Multitec, con un móvil, un carrete y una cámara Kodak" width="620" height="491" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/taller-fotografia-2026.webp" alt="Cartel del taller de fotografía amateur de Multitec, con un móvil, un carrete y una cámara Kodak" width="620" height="491" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -808,7 +833,7 @@
                     <li class="evp-card" data-id="open-mic-2026" data-start="2026-02-26T18:00" data-cat="social" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -825,7 +850,7 @@
                     <li class="evp-card" data-id="exposicion-videojuegos-2026" data-start="2026-02-18T10:00" data-end="2026-02-18T14:00" data-cat="jornada" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/exposicion-videojuegos-2026.webp" alt="Cartel pixel-art de la exposición de videojuegos de estudiantes, con la fecha, la hora y el aula" width="800" height="1422" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/exposicion-videojuegos-2026.webp" alt="Cartel pixel-art de la exposición de videojuegos de estudiantes, con la fecha, la hora y el aula" width="800" height="1422" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -842,7 +867,7 @@
                     <li class="evp-card" data-id="torneo-jojos-2026" data-start="2026-02-13T17:00" data-cat="social" data-year="2026" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -859,7 +884,7 @@
                     <li class="evp-card" data-id="taller-fanzine-2026" data-start="2026-02-06T17:00" data-end="2026-02-06T19:00" data-cat="taller" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/taller-fanzine-2026.webp" alt="Cartel recortable del taller de fanzine, con letras de revista pegadas y la fecha del 6 de febrero" width="560" height="792" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/taller-fanzine-2026.webp" alt="Cartel recortable del taller de fanzine, con letras de revista pegadas y la fecha del 6 de febrero" width="560" height="792" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -876,7 +901,7 @@
                     <li class="evp-card" data-id="gamejam-2026" data-start="2026-01-30T17:00" data-end="2026-02-01T14:00" data-cat="jam" data-year="2026" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gamejam-2026.webp" alt="Cartel ilustrado de la Gamejam Alicante 2026 con las fechas y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gamejam-2026.webp" alt="Cartel ilustrado de la Gamejam Alicante 2026 con las fechas y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -893,7 +918,7 @@
                     <li class="evp-card" data-id="gdg-2025-12-04" data-start="2025-12-04T18:30" data-cat="taller" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-12-04.webp" alt="Cartel del segundo encuentro de Flutter y Dart del GDG Alicante, en diciembre" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-12-04.webp" alt="Cartel del segundo encuentro de Flutter y Dart del GDG Alicante, en diciembre" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -910,7 +935,7 @@
                     <li class="evp-card" data-id="multifiesta-2025" data-start="2025-11-28" data-cat="social" data-year="2025" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/multifiesta-2025.webp" alt="Sala llena de socios de MultitecUA durante la Multifiesta de noviembre de 2025" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/multifiesta-2025.webp" alt="Sala llena de socios de MultitecUA durante la Multifiesta de noviembre de 2025" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -927,7 +952,7 @@
                     <li class="evp-card" data-id="gdg-2025-11-18" data-start="2025-11-18T12:15" data-cat="charla" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-11-18.webp" alt="Cartel de la charla sobre el Google Summer of Code en su edición de Alcoi" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-11-18.webp" alt="Cartel de la charla sobre el Google Summer of Code en su edición de Alcoi" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -944,7 +969,7 @@
                     <li class="evp-card" data-id="gdg-2025-11-17" data-start="2025-11-17T17:30" data-cat="charla" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-11-17.webp" alt="Cartel de la charla sobre el Google Summer of Code en el salón de actos de la EPS" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-11-17.webp" alt="Cartel de la charla sobre el Google Summer of Code en el salón de actos de la EPS" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -961,7 +986,7 @@
                     <li class="evp-card" data-id="cienciathon-2025" data-start="2025-10-24" data-end="2025-10-26" data-cat="hackathon" data-year="2025" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/cienciathon-2025.webp" alt="Presentación de MultitecUA en el VII Cienciathon, con la pantalla mostrando «¿Qué es Multitec?»" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/cienciathon-2025.webp" alt="Presentación de MultitecUA en el VII Cienciathon, con la pantalla mostrando «¿Qué es Multitec?»" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -978,7 +1003,7 @@
                     <li class="evp-card" data-id="nasa-space-apps-2025" data-start="2025-10-03T17:30" data-end="2025-10-05T00:00" data-cat="hackathon" data-year="2025" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/nasa-space-apps-2025.webp" alt="Presentación del NASA Space Apps 2025 en San Vicente del Raspeig ante el público asistente" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/nasa-space-apps-2025.webp" alt="Presentación del NASA Space Apps 2025 en San Vicente del Raspeig ante el público asistente" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -995,7 +1020,7 @@
                     <li class="evp-card" data-id="gdg-2025-09-18" data-start="2025-09-18T16:00" data-cat="jornada" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-09-18.webp" alt="Cartel del DevFest Alicante de 2025 organizado por el GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-09-18.webp" alt="Cartel del DevFest Alicante de 2025 organizado por el GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1012,7 +1037,7 @@
                     <li class="evp-card" data-id="gdg-2025-07-07" data-start="2025-07-07T16:00" data-cat="charla" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-07-07.webp" alt="Cartel de la charla sobre Google Cloud Hub y App Hub del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-07-07.webp" alt="Cartel de la charla sobre Google Cloud Hub y App Hub del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1029,7 +1054,7 @@
                     <li class="evp-card" data-id="gdg-2025-06-12" data-start="2025-06-12T18:00" data-cat="charla" data-year="2025" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-cloud-run-2025.webp" alt="Sala llena de asistentes durante la charla sobre Cloud Run del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-cloud-run-2025.webp" alt="Sala llena de asistentes durante la charla sobre Cloud Run del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1046,7 +1071,7 @@
                     <li class="evp-card" data-id="uagames-devcon-2025" data-start="2025-05-27" data-cat="jornada" data-year="2025" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1063,7 +1088,7 @@
                     <li class="evp-card" data-id="gdg-2025-05-23" data-start="2025-05-23T16:30" data-cat="taller" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-05-23.webp" alt="Cartel de la segunda sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-05-23.webp" alt="Cartel de la segunda sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1080,7 +1105,7 @@
                     <li class="evp-card" data-id="gdg-2025-05-20" data-start="2025-05-20T18:30" data-cat="charla" data-year="2025" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1097,7 +1122,7 @@
                     <li class="evp-card" data-id="gdg-2025-05-09" data-start="2025-05-09T17:00" data-cat="taller" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-05-09.webp" alt="Cartel de la primera sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-05-09.webp" alt="Cartel de la primera sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1114,7 +1139,7 @@
                     <li class="evp-card" data-id="multi-acampada-2025" data-start="2025-05-02" data-end="2025-05-04" data-cat="social" data-year="2025" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1131,7 +1156,7 @@
                     <li class="evp-card" data-id="gdg-2025-04-18" data-start="2025-04-18T17:00" data-cat="charla" data-year="2025" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1148,7 +1173,7 @@
                     <li class="evp-card" data-id="quiero-ser-ingeniera-2025" data-start="2025-04-12" data-cat="jornada" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/quiero-ser-ingeniera-2025.webp" alt="Cartel ilustrado de la jornada Quiero Ser Ingeniera de 2025 en la Universidad de Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/quiero-ser-ingeniera-2025.webp" alt="Cartel ilustrado de la jornada Quiero Ser Ingeniera de 2025 en la Universidad de Alicante" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1165,7 +1190,7 @@
                     <li class="evp-card" data-id="gdg-2025-04-09" data-start="2025-04-09T18:00" data-cat="charla" data-year="2025" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1182,7 +1207,7 @@
                     <li class="evp-card" data-id="hackathon-conecta2-2025" data-start="2025-04" data-cat="hackathon" data-year="2025" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1199,7 +1224,7 @@
                     <li class="evp-card" data-id="gdg-2025-03-14" data-start="2025-03-14T18:30" data-cat="taller" data-year="2025" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-2025-03-14.webp" alt="Cartel del encuentro de Flutter y Dart del GDG Alicante de marzo de 2025" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-2025-03-14.webp" alt="Cartel del encuentro de Flutter y Dart del GDG Alicante de marzo de 2025" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1216,7 +1241,7 @@
                     <li class="evp-card" data-id="multifiesta-2025-03" data-start="2025-03" data-cat="social" data-year="2025" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1233,7 +1258,7 @@
                     <li class="evp-card" data-id="gamejam-2025" data-start="2025-01-24" data-end="2025-01-26" data-cat="jam" data-year="2025" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gamejam-2025.webp" alt="Participante con camiseta de MultitecUA durante la Gamejam Alicante de 2025" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gamejam-2025.webp" alt="Participante con camiseta de MultitecUA durante la Gamejam Alicante de 2025" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1250,7 +1275,7 @@
                     <li class="evp-card" data-id="mediterranean-fi" data-start="2025" data-cat="jornada" data-year="2025" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1267,7 +1292,7 @@
                     <li class="evp-card" data-id="lan-party-2025" data-start="2025" data-cat="social" data-year="2025" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1284,7 +1309,7 @@
                     <li class="evp-card" data-id="cienciathon-2024" data-start="2024-10-25" data-end="2024-10-27" data-cat="hackathon" data-year="2024" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/cienciathon-2024.webp" alt="Equipo ganador del VI Cienciathon recogiendo el premio con el cheque de la edición" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/cienciathon-2024.webp" alt="Equipo ganador del VI Cienciathon recogiendo el premio con el cheque de la edición" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1301,7 +1326,7 @@
                     <li class="evp-card" data-id="hackathon-onklub-2024" data-start="2024-10-19" data-cat="hackathon" data-year="2024" data-kind="poster">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/hackathon-onklub-2024.webp" alt="Cartel del hackathon de ciberseguridad de ONKLUB e INCIBE, con 48 horas y premios de hasta 1000 euros" width="900" height="506" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/hackathon-onklub-2024.webp" alt="Cartel del hackathon de ciberseguridad de ONKLUB e INCIBE, con 48 horas y premios de hasta 1000 euros" width="900" height="506" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1318,7 +1343,7 @@
                     <li class="evp-card" data-id="multifiesta-2024" data-start="2024-10" data-cat="social" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-c.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-c.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1335,7 +1360,7 @@
                     <li class="evp-card" data-id="fempa-2024" data-start="2024-09-10T10:00" data-cat="jornada" data-year="2024" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/fempa-2024.webp" alt="Socios de MultitecUA atendiendo a una explicación junto a una máquina en los talleres de FEMPA" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/fempa-2024.webp" alt="Socios de MultitecUA atendiendo a una explicación junto a una máquina en los talleres de FEMPA" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1352,7 +1377,7 @@
                     <li class="evp-card" data-id="anuncio-bienvenida-2024" data-start="2024-09" data-cat="jornada" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1369,7 +1394,7 @@
                     <li class="evp-card" data-id="curso-impresion-3d-2024" data-start="2024-09" data-cat="taller" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-b.svg" alt="Ilustración de un curso práctico de impresión 3D en resina, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-b.svg" alt="Ilustración de un curso práctico de impresión 3D en resina, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1386,7 +1411,7 @@
                     <li class="evp-card" data-id="gdg-2024-07-25" data-start="2024-07-25T18:00" data-cat="charla" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-b.svg" alt="Ilustración de colores planos que representa una taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-b.svg" alt="Ilustración de colores planos que representa una taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1403,7 +1428,7 @@
                     <li class="evp-card" data-id="gdg-2024-07-11" data-start="2024-07-11T18:00" data-cat="charla" data-year="2024" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gdg-io-extended-2024.webp" alt="Asistentes sentados en círculo durante la charla del Google I/O Extended en Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gdg-io-extended-2024.webp" alt="Asistentes sentados en círculo durante la charla del Google I/O Extended en Alicante" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1420,7 +1445,7 @@
                     <li class="evp-card" data-id="gdg-gen-ai-2024-03-13" data-start="2024-03-13" data-cat="charla" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1437,7 +1462,7 @@
                     <li class="evp-card" data-id="uagames-devcon-2024" data-start="2024-03" data-cat="jornada" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1454,7 +1479,7 @@
                     <li class="evp-card" data-id="mes-cultural-2024" data-start="2024-02" data-cat="jornada" data-year="2024" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1471,7 +1496,7 @@
                     <li class="evp-card" data-id="curso-intro-programacion-2024" data-start="2024-02" data-cat="taller" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-a.svg" alt="Ilustración de un curso de introducción a la programación con ordenadores, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-a.svg" alt="Ilustración de un curso de introducción a la programación con ordenadores, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1488,7 +1513,7 @@
                     <li class="evp-card" data-id="gamejam-2024" data-start="2024" data-cat="jam" data-year="2024" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-a.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-a.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1505,7 +1530,7 @@
                     <li class="evp-card" data-id="nasa-space-apps-2024" data-start="2024" data-cat="hackathon" data-year="2024" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1522,7 +1547,7 @@
                     <li class="evp-card" data-id="multifiesta-2023" data-start="2023-11-06" data-cat="social" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1539,7 +1564,7 @@
                     <li class="evp-card" data-id="cienciathon-2023" data-start="2023-10-22" data-cat="hackathon" data-year="2023" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/cienciathon-2023.webp" alt="Grupos de participantes del V Cienciathon reunidos en el Parque Científico de Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/cienciathon-2023.webp" alt="Grupos de participantes del V Cienciathon reunidos en el Parque Científico de Alicante" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1556,7 +1581,7 @@
                     <li class="evp-card" data-id="bienvenida-2023" data-start="2023-09-27" data-cat="social" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-c.svg" alt="Ilustración de un juego de la oca gigante en una feria de bienvenida, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-c.svg" alt="Ilustración de un juego de la oca gigante en una feria de bienvenida, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1573,7 +1598,7 @@
                     <li class="evp-card" data-id="curso-intro-programacion-2023" data-start="2023-09" data-cat="taller" data-year="2023" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-a.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-a.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1590,7 +1615,7 @@
                     <li class="evp-card" data-id="uagames-devcon-2023" data-start="2023-04-03" data-end="2023-04-04" data-cat="jornada" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1607,7 +1632,7 @@
                     <li class="evp-card" data-id="gamejam-2023" data-start="2023" data-cat="jam" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-a.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-a.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1624,7 +1649,7 @@
                     <li class="evp-card" data-id="hackingfortrust-santander" data-start="2023" data-cat="hackathon" data-year="2023" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1641,7 +1666,7 @@
                     <li class="evp-card" data-id="opensourcejam-2023" data-start="2023" data-cat="jam" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-c.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-c.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1658,7 +1683,7 @@
                     <li class="evp-card" data-id="charla-flutter-2023" data-start="2023" data-cat="charla" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-c.svg" alt="Ilustración de una charla técnica sobre desarrollo móvil con Flutter, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-c.svg" alt="Ilustración de una charla técnica sobre desarrollo móvil con Flutter, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1675,7 +1700,7 @@
                     <li class="evp-card" data-id="doeactua-2023" data-start="2023" data-cat="jornada" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de la jornada de orientación y empleo de la Universidad, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de la jornada de orientación y empleo de la Universidad, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1692,7 +1717,7 @@
                     <li class="evp-card" data-id="quiero-ser-ingeniera-2023" data-start="2023" data-cat="taller" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-c.svg" alt="Ilustración de un taller de ingeniería dirigido a alumnas de secundaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-c.svg" alt="Ilustración de un taller de ingeniería dirigido a alumnas de secundaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1709,7 +1734,7 @@
                     <li class="evp-card" data-id="gamejam-verano-2023" data-start="2023" data-cat="jam" data-year="2023" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-b.svg" alt="Ilustración de una jam de videojuegos celebrada durante el verano, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-b.svg" alt="Ilustración de una jam de videojuegos celebrada durante el verano, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1726,7 +1751,7 @@
                     <li class="evp-card" data-id="cienciathon-2022" data-start="2022-10" data-cat="hackathon" data-year="2022" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1743,7 +1768,7 @@
                     <li class="evp-card" data-id="doeactua-2022" data-start="2022-09" data-cat="jornada" data-year="2022" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de una jornada de orientación y empleo universitaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de una jornada de orientación y empleo universitaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1760,7 +1785,7 @@
                     <li class="evp-card" data-id="uagames-devcon-2022" data-start="2022-03-29" data-cat="jornada" data-year="2022" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/uagames-devcon-2022.webp" alt="Participante mostrando su videojuego en un portátil durante la UAGames DevCon de 2022" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/uagames-devcon-2022.webp" alt="Participante mostrando su videojuego en un portátil durante la UAGames DevCon de 2022" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1777,7 +1802,7 @@
                     <li class="evp-card" data-id="datathon-upv-2022" data-start="2022-03" data-cat="hackathon" data-year="2022" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-a.svg" alt="Ilustración de la segunda edición del datathon con equipos analizando datos, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-a.svg" alt="Ilustración de la segunda edición del datathon con equipos analizando datos, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1794,7 +1819,7 @@
                     <li class="evp-card" data-id="gymkana-tecnologica-2022" data-start="2022" data-cat="social" data-year="2022" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1811,7 +1836,7 @@
                     <li class="evp-card" data-id="torneo-padel-2022" data-start="2022" data-cat="social" data-year="2022" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de un torneo de pádel por parejas en las pistas del campus, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de un torneo de pádel por parejas en las pistas del campus, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1828,7 +1853,7 @@
                     <li class="evp-card" data-id="quiero-ser-ingeniera-2022" data-start="2022" data-cat="taller" data-year="2022" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-b.svg" alt="Ilustración de talleres para acercar las ingenierías a alumnas de secundaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-b.svg" alt="Ilustración de talleres para acercar las ingenierías a alumnas de secundaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1845,7 +1870,7 @@
                     <li class="evp-card" data-id="charla-mainframe-2022" data-start="2022" data-cat="charla" data-year="2022" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de una charla técnica sobre desarrollo en entornos mainframe, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de una charla técnica sobre desarrollo en entornos mainframe, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1862,7 +1887,7 @@
                     <li class="evp-card" data-id="cienciathon-2021" data-start="2021-11-05" data-cat="hackathon" data-year="2021" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/cienciathon-2021.webp" alt="Equipos trabajando en sus retos durante el III Cienciathon en el Parque Científico" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/cienciathon-2021.webp" alt="Equipos trabajando en sus retos durante el III Cienciathon en el Parque Científico" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1879,7 +1904,7 @@
                     <li class="evp-card" data-id="multifiesta-2021" data-start="2021-10-15" data-cat="social" data-year="2021" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1896,7 +1921,7 @@
                     <li class="evp-card" data-id="datathon-upv-2021" data-start="2021-06" data-cat="hackathon" data-year="2021" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de un datathon con equipos analizando datos en línea, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de un datathon con equipos analizando datos en línea, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1913,7 +1938,7 @@
                     <li class="evp-card" data-id="torneo-ajedrez-2021" data-start="2021" data-cat="social" data-year="2021" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de un torneo de ajedrez jugado en línea entre socios, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de un torneo de ajedrez jugado en línea entre socios, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1930,7 +1955,7 @@
                     <li class="evp-card" data-id="cienciathon-2020" data-start="2020-10-23" data-end="2020-10-25" data-cat="hackathon" data-year="2020" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/cienciathon-2020.webp" alt="Mesa de ponentes del II Cienciathon con los roll-ups de MultitecUA y del Parque Científico" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/cienciathon-2020.webp" alt="Mesa de ponentes del II Cienciathon con los roll-ups de MultitecUA y del Parque Científico" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1947,7 +1972,7 @@
                     <li class="evp-card" data-id="tabarca-emprende-2020" data-start="2020-02-28" data-cat="jornada" data-year="2020" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de una jornada de emprendimiento celebrada en una isla, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de una jornada de emprendimiento celebrada en una isla, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1964,7 +1989,7 @@
                     <li class="evp-card" data-id="hash-code-2020" data-start="2020-02-20" data-cat="hackathon" data-year="2020" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de una ronda clasificatoria de programación competitiva, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de una ronda clasificatoria de programación competitiva, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1981,7 +2006,7 @@
                     <li class="evp-card" data-id="entrevistas-rectorado-2020" data-start="2020" data-cat="charla" data-year="2020" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de una ronda de entrevistas retransmitida en línea, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de una ronda de entrevistas retransmitida en línea, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -1998,7 +2023,7 @@
                     <li class="evp-card" data-id="hackovid-2020" data-start="2020" data-cat="hackathon" data-year="2020" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-a.svg" alt="Ilustración de un hackathon celebrado en línea durante la pandemia, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-a.svg" alt="Ilustración de un hackathon celebrado en línea durante la pandemia, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2015,7 +2040,7 @@
                     <li class="evp-card" data-id="ideathon-torrevieja" data-start="2020" data-cat="hackathon" data-year="2020" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de un concurso de ideas en formato mixto presencial y en línea, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de un concurso de ideas en formato mixto presencial y en línea, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2032,7 +2057,7 @@
                     <li class="evp-card" data-id="app-senderismo" data-start="2020" data-cat="taller" data-year="2020" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-a.svg" alt="Ilustración de un proyecto de aplicación móvil de rutas de senderismo, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-a.svg" alt="Ilustración de un proyecto de aplicación móvil de rutas de senderismo, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2049,7 +2074,7 @@
                     <li class="evp-card" data-id="cienciathon-2019" data-start="2019-11-29" data-end="2019-12-01" data-cat="hackathon" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2066,7 +2091,7 @@
                     <li class="evp-card" data-id="cibtc-2019" data-start="2019-11-29" data-end="2019-11-30" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de un congreso internacional de blockchain en un museo, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de un congreso internacional de blockchain en un museo, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2083,7 +2108,7 @@
                     <li class="evp-card" data-id="hackea-tu-destino-2019" data-start="2019-11-23" data-end="2019-11-24" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de Equipos trabajando en la tercera edición del hackathon Hackea tu Destino, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de Equipos trabajando en la tercera edición del hackathon Hackea tu Destino, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2100,7 +2125,7 @@
                     <li class="evp-card" data-id="devfest-alicante-2019" data-start="2019-11-16" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de congreso anual de desarrolladores DevFest en Alicante, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de congreso anual de desarrolladores DevFest en Alicante, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2117,7 +2142,7 @@
                     <li class="evp-card" data-id="hackachain-2019" data-start="2019-11-07" data-end="2019-11-09" data-cat="hackathon" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de un hackathon de blockchain con equipos resolviendo retos, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de un hackathon de blockchain con equipos resolviendo retos, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2134,7 +2159,7 @@
                     <li class="evp-card" data-id="semana-cultural-2019" data-start="2019-11" data-cat="social" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2151,7 +2176,7 @@
                     <li class="evp-card" data-id="bitup-2019" data-start="2019-10-26" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de un congreso de ciberseguridad con charlas y demostraciones, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de un congreso de ciberseguridad con charlas y demostraciones, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2168,7 +2193,7 @@
                     <li class="evp-card" data-id="tech-communities-day-2019" data-start="2019-10-25" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de primer encuentro de comunidades técnicas de la provincia, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de primer encuentro de comunidades técnicas de la provincia, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2185,7 +2210,7 @@
                     <li class="evp-card" data-id="concurso-cartel-cienciathon-2019" data-start="2019-10-21" data-end="2019-10-27" data-cat="taller" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-b.svg" alt="Ilustración de un concurso de diseño de cartel para un evento científico, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-b.svg" alt="Ilustración de un concurso de diseño de cartel para un evento científico, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2202,7 +2227,7 @@
                     <li class="evp-card" data-id="escape-emprendedor" data-start="2019-09-24" data-cat="social" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2219,7 +2244,7 @@
                     <li class="evp-card" data-id="quiero-ser-ingeniera-2019" data-start="2019-04-03" data-end="2019-04-04" data-cat="taller" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-taller-a.svg" alt="Ilustración de un taller para acercar las ingenierías a alumnas de secundaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-taller-a.svg" alt="Ilustración de un taller para acercar las ingenierías a alumnas de secundaria, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2236,7 +2261,7 @@
                     <li class="evp-card" data-id="hackforgood-2019" data-start="2019-03-21" data-end="2019-03-23" data-cat="hackathon" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-a.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-a.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2253,7 +2278,7 @@
                     <li class="evp-card" data-id="jornadas-ies-gaia-2019" data-start="2019-03-15" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de una jornada de puertas abiertas en un instituto con talleres, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de una jornada de puertas abiertas en un instituto con talleres, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2270,7 +2295,7 @@
                     <li class="evp-card" data-id="gymkana-torrevieja-2019" data-start="2019-03" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de la gymkana tecnológica llevada fuera del campus, a Torrevieja, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de la gymkana tecnológica llevada fuera del campus, a Torrevieja, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2287,7 +2312,7 @@
                     <li class="evp-card" data-id="gymkana-tecnologica-2019" data-start="2019-02-15" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de una gymkana tecnológica con pruebas de Arduino y acertijos, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de una gymkana tecnológica con pruebas de Arduino y acertijos, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2304,7 +2329,7 @@
                     <li class="evp-card" data-id="jornada-catedra-telefonica-2019" data-start="2019" data-cat="jornada" data-year="2019" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2321,7 +2346,7 @@
                     <li class="evp-card" data-id="torrevieja-feria-2019" data-start="2019" data-cat="jornada" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2338,7 +2363,7 @@
                     <li class="evp-card" data-id="torrejuana-2019" data-start="2019" data-cat="jornada" data-year="2019" data-kind="illustration" data-tentative="1">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de Miembros de Multitec en el encuentro AlicanTec en Torre Juana OST, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de Miembros de Multitec en el encuentro AlicanTec en Torre Juana OST, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2355,7 +2380,7 @@
                     <li class="evp-card" data-id="hash-code-2019" data-start="2019" data-cat="hackathon" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de una competición de programación por equipos contrarreloj, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de una competición de programación por equipos contrarreloj, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2372,7 +2397,7 @@
                     <li class="evp-card" data-id="nasa-space-apps-2019-alicante" data-start="2019" data-cat="hackathon" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de hackathon Space Apps repartido entre dos sedes de Alicante, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de hackathon Space Apps repartido entre dos sedes de Alicante, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2389,7 +2414,7 @@
                     <li class="evp-card" data-id="nasa-space-apps-2019-valencia" data-start="2019" data-cat="hackathon" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-a.svg" alt="Ilustración de un equipo desplazado a Valencia para el hackathon de la NASA, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-a.svg" alt="Ilustración de un equipo desplazado a Valencia para el hackathon de la NASA, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2406,7 +2431,7 @@
                     <li class="evp-card" data-id="gamejam-2019" data-start="2019" data-cat="jam" data-year="2019" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-a.svg" alt="Ilustración de una jam de videojuegos con equipos programando y dibujando, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-a.svg" alt="Ilustración de una jam de videojuegos con equipos programando y dibujando, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2423,7 +2448,7 @@
                     <li class="evp-card" data-id="escape-room-multitec" data-start="2019" data-cat="taller" data-year="2019" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/escape-room-multitec.webp" alt="Tres miembros de Multitec ante el panel de la escape room, con el rótulo ESCAPEROOM y el logotipo" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/escape-room-multitec.webp" alt="Tres miembros de Multitec ante el panel de la escape room, con el rótulo ESCAPEROOM y el logotipo" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2440,7 +2465,7 @@
                     <li class="evp-card" data-id="hackea-tu-destino-2018" data-start="2018-11-24" data-end="2018-11-25" data-cat="hackathon" data-year="2018" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-a.svg" alt="Ilustración de la segunda edición del hackathon de turismo de Torrevieja, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-a.svg" alt="Ilustración de la segunda edición del hackathon de turismo de Torrevieja, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2457,7 +2482,7 @@
                     <li class="evp-card" data-id="nasa-space-apps-2018" data-start="2018-10-19" data-end="2018-10-21" data-cat="hackathon" data-year="2018" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de hackathon Space Apps de la NASA en la sede de Alicante, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de hackathon Space Apps de la NASA en la sede de Alicante, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2474,7 +2499,7 @@
                     <li class="evp-card" data-id="hackea-tu-destino-2017" data-start="2017-11-25" data-end="2017-11-26" data-cat="hackathon" data-year="2017" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de primer hackathon de turismo celebrado en Torrevieja, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de primer hackathon de turismo celebrado en Torrevieja, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2491,7 +2516,7 @@
                     <li class="evp-card" data-id="gamejam-2017" data-start="2017-09" data-cat="jam" data-year="2017" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-b.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-b.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2508,7 +2533,7 @@
                     <li class="evp-card" data-id="hackforgood-2017" data-start="2017" data-cat="hackathon" data-year="2017" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-hackathon-a.svg" alt="Ilustración de un hackathon solidario con equipos trabajando por la noche, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-hackathon-a.svg" alt="Ilustración de un hackathon solidario con equipos trabajando por la noche, mientras no hay foto" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2525,7 +2550,7 @@
                     <li class="evp-card" data-id="gamejam-2016" data-start="2016" data-cat="jam" data-year="2016" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-b.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-b.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2542,7 +2567,7 @@
                     <li class="evp-card" data-id="gamejam-2015" data-start="2015" data-cat="jam" data-year="2015" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gamejam-2015.webp" alt="Foto de familia de los desarrolladores de la Game Jam Play&amp;Care de 2015" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gamejam-2015.webp" alt="Foto de familia de los desarrolladores de la Game Jam Play&amp;Care de 2015" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2559,7 +2584,7 @@
                     <li class="evp-card" data-id="gamejam-2014-sep" data-start="2014-09" data-cat="jam" data-year="2014" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-c.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-c.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2576,7 +2601,7 @@
                     <li class="evp-card" data-id="gamejam-2014-jun" data-start="2014-06" data-cat="jam" data-year="2014" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-c.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-c.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2593,7 +2618,7 @@
                     <li class="evp-card" data-id="gamejam-2013" data-start="2013-09" data-cat="jam" data-year="2013" data-kind="illustration">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/ill-jam-b.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/ill-jam-b.svg" alt="Ilustración de colores planos que representa una game jam, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2610,7 +2635,7 @@
                     <li class="evp-card" data-id="gamejam-2010" data-start="2010" data-cat="jam" data-year="2010" data-kind="photo">
                         <article class="evp-inner">
                             <div class="evp-media">
-                                <img class="evp-img" src="../assets/v24/images/events/gamejam-2010.webp" alt="Participantes de la primera Game Jam de la Universidad de Alicante, en 2010" width="800" height="500" loading="lazy" decoding="async">
+                                <img class="evp-img" src="../assets/v25/images/events/gamejam-2010.webp" alt="Participantes de la primera Game Jam de la Universidad de Alicante, en 2010" width="800" height="500" loading="lazy" decoding="async">
                                 
                             </div>
                             <div class="evp-body">
@@ -2624,11 +2649,12 @@
                             </div>
                         </article>
                     </li>
-                    </ul>
-                    <p class="evp-empty" id="evp-archive-empty" hidden>Ningún evento coincide. Prueba con otra categoría o borra la búsqueda.</p>
-                    <div class="evp-morewrap"><button type="button" class="btn btn-lg btn-ghost evp-more" hidden>Mostrar más</button></div>
+                        </ul>
+                        <p class="evp-empty" id="evp-archive-empty" hidden>Ningún evento coincide. Prueba con otra categoría o borra la búsqueda.</p>
+                        <div class="evp-morewrap"><button type="button" class="btn btn-ghost evp-more" hidden>Mostrar más</button></div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </div>
 
         <dialog class="evp-dialog" id="evp-dialog" aria-labelledby="evp-dialog-title" data-close="Cerrar">
@@ -2670,19 +2696,43 @@
         <div class="wrap">
             <div class="foot-partners">
                 <p>Colaboran con nosotros:</p>
-                <a href="https://pca.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo del Parque Científico de la Universidad de Alicante" src="../assets/v24/images/pca.webp" width="800" height="450" loading="lazy"></a>
-                <a href="https://www.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Universidad de Alicante" src="../assets/v24/images/ua.webp" width="800" height="450" loading="lazy"></a>
-                <a href="https://eps.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Escuela Politécnica Superior de la Universidad de Alicante" src="../assets/v24/images/eps.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://pca.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo del Parque Científico de la Universidad de Alicante" src="../assets/v25/images/pca.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://www.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Universidad de Alicante" src="../assets/v25/images/ua.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://eps.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Escuela Politécnica Superior de la Universidad de Alicante" src="../assets/v25/images/eps.webp" width="800" height="450" loading="lazy"></a>
+            </div>
+            <!-- The same three groups as the header, written out: pages of this site, the
+                 sections of the home page (reachable from every page here, so the footer
+                 is where an anchor from /eventos lives), and the other Multitec websites. -->
+            <div class="foot-cols">
+                <nav class="foot-col" aria-labelledby="foot-h-pages">
+                    <h2 class="foot-h" id="foot-h-pages">Páginas</h2>
+                    <ul>
+                        <li><a href="/">Inicio</a></li>
+                        <li><a href="/eventos" aria-current="page">Eventos</a></li>
+                        <li><a href="/inscripcion.html">Inscríbete</a></li>
+                    </ul>
+                </nav>
+                <nav class="foot-col" aria-labelledby="foot-h-home">
+                    <h2 class="foot-h" id="foot-h-home">La asociación</h2>
+                    <ul>
+                        <li><a href="/#about">Qué es</a></li>
+                        <li><a href="/#activities">Actividades</a></li>
+                        <li><a href="/#multicasa">Multicasa</a></li>
+                        <li><a href="/#members">Socios</a></li>
+                        <li><a href="/#faq">Preguntas</a></li>
+                        <li><a href="/#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+                <nav class="foot-col" aria-labelledby="foot-h-sites">
+                    <h2 class="foot-h" id="foot-h-sites">Otras webs de Multitec</h2>
+                    <ul>
+                        <li><a class="ext" href="https://cohetes.multitecua.com/" hreflang="es">Cohetes Multitec<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                        <li><a class="ext" href="https://socios.multitecua.com/">Portal de socios<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                    </ul>
+                </nav>
             </div>
             <div class="foot-grid">
-                <nav class="foot-nav" aria-label="Navegación principal">
-                    <a href="/#about">Qué es</a>
-                    <a href="eventos">Eventos</a>
-                    <a href="https://cohetes.multitecua.com/" hreflang="es">Cohetes</a>
-                    <a href="inscripcion.html">Inscríbete</a>
-                    <a href="https://socios.multitecua.com/" target="_blank" rel="noopener noreferrer">Socios</a>
-                    <a href="/en/eventos" hreflang="en" lang="en" aria-label="View in English">English</a>
-                </nav>
+                <a class="foot-lang" href="/en/eventos" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>English</a>
                 <div class="social-row">
                     <a href="https://www.instagram.com/multitecua/" target="_blank" rel="noopener noreferrer" aria-label="MultitecUA en Instagram"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-instagram"></use></svg></a>
                     <a href="https://twitter.com/MultiTecUA" target="_blank" rel="noopener noreferrer" aria-label="MultitecUA en Twitter"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-twitter"></use></svg></a>
@@ -2696,8 +2746,8 @@
         </div>
     </footer>
 
-    <script src="../assets/v24/js/script.js" defer></script>
-    <script src="../assets/v24/js/eventos.js" defer></script>
+    <script src="../assets/v25/js/script.js" defer></script>
+    <script src="../assets/v25/js/eventos.js" defer></script>
 </body>
 
 </html>

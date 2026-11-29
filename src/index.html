@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="x-default" href="https://multitecua.com/">
 
     <title>MultitecUA | Asociación de ciencia y tecnología</title>
-    <link rel="shortcut icon" type="image/x-icon" href="../assets/v24/images/favicon.webp" />
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/v25/images/favicon.webp" />
 
     <meta property="og:locale" content="es_ES">
     <meta property="og:locale:alternate" content="en_GB">
@@ -41,8 +41,8 @@
 
     <!-- The hero photograph is the largest thing above the fold; tell the browser about it
          before it has parsed the stylesheet that positions it. -->
-    <link rel="preload" as="image" href="../assets/v24/images/hero.webp">
-    <link href="../assets/v24/css/style.css" rel="stylesheet">
+    <link rel="preload" as="image" href="../assets/v25/images/hero.webp">
+    <link href="../assets/v25/css/style.css" rel="stylesheet">
 
     <script type="application/ld+json">
         {
@@ -114,21 +114,40 @@
         <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M13.2 5.2 19.9 12l-6.7 6.8-1.7-1.7 3.8-3.9H4v-2.4h11.3l-3.8-3.9z"/></symbol>
     </defs></svg>
 
-    <header class="site-head">
+    <!-- The site header, ONE copy for every page that has it (i18n/build.py includes it).
+         Three kinds of destination, and each looks like what it is:
+           1. pages of this site: the tabs next to the wordmark, plus the join button,
+              each marked aria-current="page" where you are;
+           2. sections of the home page: a second row that exists on the home page only,
+              because an anchor is "where on this page", not "where on the site";
+           3. other Multitec websites: grouped under "Más webs", each with the arrow that
+              says it leaves this site.
+         The phone panel lists the same three groups in the same order. -->
+    <header class="site-head has-local-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+            <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="ic-caret" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        </defs></svg>
         <div class="wrap head-bar">
-            <a class="brand" href="/"><img alt="Logo de la asociación MultitecUA de la Universidad de Alicante" src="../assets/v24/images/multitec-logo.webp" width="1080" height="200"></a>
-            <nav class="nav" aria-label="Navegación principal">
-                <a href="#about">Qué es</a>
-                <a href="#activities">Actividades</a>
-                <a href="eventos">Eventos</a>
-                <a href="https://cohetes.multitecua.com/" hreflang="es">Cohetes</a>
-                <a href="#multicasa">Multicasa</a>
-                <a href="#members">Socios</a>
-                <a href="#faq">Preguntas</a>
-                <a href="#contact">Contacto</a>
-                <a href="inscripcion.html" class="btn">Inscríbete</a>
-                <a href="/en/" class="lang-link" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>EN</a>
+            <a class="brand" href="/"><img alt="Logo de la asociación MultitecUA de la Universidad de Alicante" src="../assets/v25/images/multitec-logo.webp" width="1080" height="200"></a>
+            <nav class="nav nav-pages" aria-label="Páginas">
+                <a class="nav-tab" href="/" aria-current="page">Inicio</a>
+                <a class="nav-tab" href="/eventos">Eventos</a>
             </nav>
+            <div class="nav nav-end">
+                <details class="nav-sites">
+                    <summary class="nav-sites-btn">Más webs<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-caret"></use></svg></summary>
+                    <div class="nav-sites-panel">
+                        <p class="nav-sites-h">Otras webs de Multitec</p>
+                        <ul>
+                            <li><a class="ext" href="https://cohetes.multitecua.com/" hreflang="es"><span class="ext-name">Cohetes Multitec<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></span><span class="ext-desc">El equipo de cohetería</span></a></li>
+                            <li><a class="ext" href="https://socios.multitecua.com/"><span class="ext-name">Portal de socios<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></span><span class="ext-desc">Solo socios, con tu cuenta @multitecua.com</span></a></li>
+                        </ul>
+                    </div>
+                </details>
+                <a href="/inscripcion.html" class="btn">Inscríbete</a>
+                <a href="/en/" class="lang-link" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>EN</a>
+            </div>
             <div class="head-tools">
                 <a href="/en/" class="lang-link" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>EN</a>
                 <button type="button" class="menu" id="menu-toggle" aria-controls="menu-item" aria-expanded="false" aria-label="Abrir el menú">
@@ -139,17 +158,38 @@
                 </button>
             </div>
         </div>
+        <nav class="local-nav" aria-label="En esta página">
+            <div class="wrap local-nav-in">
+                <a href="#about">Qué es</a>
+                <a href="#activities">Actividades</a>
+                <a href="#multicasa">Multicasa</a>
+                <a href="#members">Socios</a>
+                <a href="#faq">Preguntas</a>
+                <a href="#contact">Contacto</a>
+            </div>
+        </nav>
         <div id="menu-item" class="menu-item hide-menu">
+            <p class="menu-h">Páginas</p>
             <ul>
+                <li><a href="/" aria-current="page">Inicio</a></li>
+                <li><a href="/eventos">Eventos</a></li>
+            </ul>
+            <p class="menu-h">En esta página</p>
+            <ul class="menu-sections">
                 <li><a href="#about">Qué es</a></li>
                 <li><a href="#activities">Actividades</a></li>
-                <li><a href="eventos">Eventos</a></li>
-                <li><a href="https://cohetes.multitecua.com/" hreflang="es">Cohetes</a></li>
                 <li><a href="#multicasa">Multicasa</a></li>
                 <li><a href="#members">Socios</a></li>
                 <li><a href="#faq">Preguntas</a></li>
                 <li><a href="#contact">Contacto</a></li>
-                <li><a href="inscripcion.html" class="menu-item-cta">Inscríbete</a></li>
+            </ul>
+            <p class="menu-h">Otras webs de Multitec</p>
+            <ul>
+                <li><a class="ext" href="https://cohetes.multitecua.com/" hreflang="es">Cohetes Multitec<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                <li><a class="ext" href="https://socios.multitecua.com/">Portal de socios<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+            </ul>
+            <ul>
+                <li><a href="/inscripcion.html" class="menu-item-cta">Inscríbete</a></li>
             </ul>
         </div>
     </header>
@@ -170,7 +210,7 @@
                     </div>
                     <figure class="hero-photo">
                         <div class="hex-frame">
-                            <img src="../assets/v24/images/hero.webp" alt="Tres participantes de la Gamejam Alicante riéndose delante de una pantalla, en el Parque Científico" width="960" height="960" fetchpriority="high" decoding="async">
+                            <img src="../assets/v25/images/hero.webp" alt="Tres participantes de la Gamejam Alicante riéndose delante de una pantalla, en el Parque Científico" width="960" height="960" fetchpriority="high" decoding="async">
                         </div>
                         <span class="hex-mark" aria-hidden="true"></span>
                         <span class="hex-mark two" aria-hidden="true"></span>
@@ -216,30 +256,30 @@
                 </div>
                 <div class="tiles">
                     <a class="tile wide" href="#events">
-                        <img class="tile-photo" src="../assets/v24/images/act-gamejam.webp" alt="Participantes de la Gamejam Alicante 2025 junto al cartel naranja del evento" width="960" height="640" loading="lazy" decoding="async">
-                        <img class="tile-mark" src="../assets/v24/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" aria-hidden="true">
+                        <img class="tile-photo" src="../assets/v25/images/act-gamejam.webp" alt="Participantes de la Gamejam Alicante 2025 junto al cartel naranja del evento" width="960" height="640" loading="lazy" decoding="async">
+                        <img class="tile-mark" src="../assets/v25/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" aria-hidden="true">
                         <div class="tile-body"><span class="tile-kicker">Desde 2010 · 13 ediciones</span><h3>Gamejam Alicante</h3><p>48 horas para crear un videojuego desde cero, en equipo. La game jam más veterana de la provincia, en el Parque Científico de la UA.</p></div>
                     </a>
                     <a class="tile wide" href="#events">
-                        <img class="tile-photo" src="../assets/v24/images/act-cienciathon.webp" alt="Un equipo del Cienciathon 2024 trabajando alrededor de una mesa con portátiles" width="960" height="640" loading="lazy" decoding="async">
-                        <img class="tile-mark" src="../assets/v24/images/emblems/pca.webp" alt="" width="120" height="24" loading="lazy" aria-hidden="true">
+                        <img class="tile-photo" src="../assets/v25/images/act-cienciathon.webp" alt="Un equipo del Cienciathon 2024 trabajando alrededor de una mesa con portátiles" width="960" height="640" loading="lazy" decoding="async">
+                        <img class="tile-mark" src="../assets/v25/images/emblems/pca.webp" alt="" width="120" height="24" loading="lazy" aria-hidden="true">
                         <div class="tile-body"><span class="tile-kicker">Desde 2019 · 7 ediciones</span><h3>Cienciathon</h3><p>Un hackathon de ciencia con el Parque Científico de Alicante: retos reales de empresas y grupos de investigación, resueltos en un fin de semana.</p></div>
                     </a>
                     <a class="tile" href="#events">
-                        <img class="tile-photo" src="../assets/v24/images/act-talleres.webp" alt="Socios de Multitec visitando el laboratorio de fabricación aditiva de FEMPA" width="800" height="600" loading="lazy" decoding="async">
+                        <img class="tile-photo" src="../assets/v25/images/act-talleres.webp" alt="Socios de Multitec visitando el laboratorio de fabricación aditiva de FEMPA" width="800" height="600" loading="lazy" decoding="async">
                         <div class="tile-body"><span class="tile-kicker">Todo el curso</span><h3>Cursos y talleres</h3><p>Programar desde cero, impresión 3D, IA en tu propia máquina, la nube de Google. Gratis para socios y casi siempre abiertos a todos.</p></div>
                     </a>
                     <a class="tile" href="#events">
-                        <img class="tile-photo" src="../assets/v24/images/act-gdg.webp" alt="Ponente en el escenario del DevFest Alicante 2025, con el logo de Multitec en el panel de patrocinadores" width="800" height="600" loading="lazy" decoding="async">
-                        <img class="tile-mark" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" aria-hidden="true">
+                        <img class="tile-photo" src="../assets/v25/images/act-gdg.webp" alt="Ponente en el escenario del DevFest Alicante 2025, con el logo de Multitec en el panel de patrocinadores" width="800" height="600" loading="lazy" decoding="async">
+                        <img class="tile-mark" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" aria-hidden="true">
                         <div class="tile-body"><span class="tile-kicker">Con GDG Alicante</span><h3>Charlas y DevFest</h3><p>Compartimos casa con Google Developer Group Alicante: charlas cada mes y el DevFest, la cita anual con cientos de asistentes.</p></div>
                     </a>
                     <a class="tile wide" href="#multicasa">
-                        <img class="tile-photo" src="../assets/v24/images/act-comunidad.webp" alt="Socios reunidos en la Multifiesta de 2025" width="800" height="600" loading="lazy" decoding="async">
+                        <img class="tile-photo" src="../assets/v25/images/act-comunidad.webp" alt="Socios reunidos en la Multifiesta de 2025" width="800" height="600" loading="lazy" decoding="async">
                         <div class="tile-body"><span class="tile-kicker">Vida de asociación</span><h3>Acampada, LAN party, torneos</h3><p>La Multiacampada, la Multifiesta, torneos de pádel y noches de LAN. La parte que no cabe en un currículum y es la que más se recuerda.</p></div>
                     </a>
                     <a class="tile full" href="https://cohetes.multitecua.com/" hreflang="es" aria-labelledby="cohetes-tile-title cohetes-tile-go">
-                        <img class="tile-photo" src="../assets/v24/images/act-cohetes.webp" alt="" width="1440" height="640" loading="lazy" decoding="async">
+                        <img class="tile-photo" src="../assets/v25/images/act-cohetes.webp" alt="" width="1440" height="640" loading="lazy" decoding="async">
                         <div class="tile-body"><span class="tile-kicker">Equipo de cohetería</span><h3 id="cohetes-tile-title">Cohetes Multitec</h3><p>Diseñamos, construimos y lanzamos cohetes de alta potencia con aviónica propia. Lucentum voló a 459 m en una competición universitaria L1. El siguiente apunta a unos 2.400 m.</p><span class="tile-go" id="cohetes-tile-go">cohetes.multitecua.com <svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-arrow"></use></svg></span></div>
                     </a>
                 </div>
@@ -275,7 +315,7 @@
                             <li class="ev-card" style="--i:0" data-id="lan-party-2025" data-start="2025" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -288,14 +328,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:1" data-id="gamejam-2025" data-start="2025-01-24" data-end="2025-01-26">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-photo" src="../assets/v24/images/events/gamejam-2025.webp" alt="Participante con camiseta de MultitecUA durante la Gamejam Alicante de 2025" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-photo" src="../assets/v25/images/events/gamejam-2025.webp" alt="Participante con camiseta de MultitecUA durante la Gamejam Alicante de 2025" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jam"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jam"></use></svg>Game jam</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -308,14 +348,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:2" data-id="multifiesta-2025-03" data-start="2025-03" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-b.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -328,14 +368,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:3" data-id="gdg-2025-03-14" data-start="2025-03-14T18:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-03-14.webp" alt="Cartel del encuentro de Flutter y Dart del GDG Alicante de marzo de 2025" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-03-14.webp" alt="Cartel del encuentro de Flutter y Dart del GDG Alicante de marzo de 2025" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -348,14 +388,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:4" data-id="hackathon-conecta2-2025" data-start="2025-04" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-hackathon-b.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-hackathon"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg>Hackathon</p>
                                         <p class="ev-role ev-role-asiste">Asistimos</p>
                                     </div>
@@ -368,14 +408,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:5" data-id="gdg-2025-04-09" data-start="2025-04-09T18:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -388,14 +428,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:6" data-id="quiero-ser-ingeniera-2025" data-start="2025-04-12">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/quiero-ser-ingeniera-2025.webp" alt="Cartel ilustrado de la jornada Quiero Ser Ingeniera de 2025 en la Universidad de Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/quiero-ser-ingeniera-2025.webp" alt="Cartel ilustrado de la jornada Quiero Ser Ingeniera de 2025 en la Universidad de Alicante" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -408,14 +448,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:7" data-id="gdg-2025-04-18" data-start="2025-04-18T17:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -428,14 +468,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:8" data-id="multi-acampada-2025" data-start="2025-05-02" data-end="2025-05-04">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -448,14 +488,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:9" data-id="gdg-2025-05-09" data-start="2025-05-09T17:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-05-09.webp" alt="Cartel de la primera sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-05-09.webp" alt="Cartel de la primera sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -468,14 +508,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:10" data-id="gdg-2025-05-20" data-start="2025-05-20T18:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -488,14 +528,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:11" data-id="gdg-2025-05-23" data-start="2025-05-23T16:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-05-23.webp" alt="Cartel de la segunda sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-05-23.webp" alt="Cartel de la segunda sesión del grupo de estudio de Associate Cloud Engineer" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -508,14 +548,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:12" data-id="uagames-devcon-2025" data-start="2025-05-27">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -528,14 +568,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:13" data-id="gdg-2025-06-12" data-start="2025-06-12T18:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-photo" src="../assets/v24/images/events/gdg-cloud-run-2025.webp" alt="Sala llena de asistentes durante la charla sobre Cloud Run del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-photo" src="../assets/v25/images/events/gdg-cloud-run-2025.webp" alt="Sala llena de asistentes durante la charla sobre Cloud Run del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -548,14 +588,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:14" data-id="gdg-2025-07-07" data-start="2025-07-07T16:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-07-07.webp" alt="Cartel de la charla sobre Google Cloud Hub y App Hub del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-07-07.webp" alt="Cartel de la charla sobre Google Cloud Hub y App Hub del GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -568,14 +608,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:15" data-id="gdg-2025-09-18" data-start="2025-09-18T16:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-09-18.webp" alt="Cartel del DevFest Alicante de 2025 organizado por el GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-09-18.webp" alt="Cartel del DevFest Alicante de 2025 organizado por el GDG Alicante" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -588,14 +628,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:16" data-id="nasa-space-apps-2025" data-start="2025-10-03T17:30" data-end="2025-10-05T00:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-photo" src="../assets/v24/images/events/nasa-space-apps-2025.webp" alt="Presentación del NASA Space Apps 2025 en San Vicente del Raspeig ante el público asistente" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-photo" src="../assets/v25/images/events/nasa-space-apps-2025.webp" alt="Presentación del NASA Space Apps 2025 en San Vicente del Raspeig ante el público asistente" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-hackathon"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg>Hackathon</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -608,14 +648,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/nasa-space-apps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/nasa-space-apps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:17" data-id="cienciathon-2025" data-start="2025-10-24" data-end="2025-10-26">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-photo" src="../assets/v24/images/events/cienciathon-2025.webp" alt="Presentación de MultitecUA en el VII Cienciathon, con la pantalla mostrando «¿Qué es Multitec?»" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-photo" src="../assets/v25/images/events/cienciathon-2025.webp" alt="Presentación de MultitecUA en el VII Cienciathon, con la pantalla mostrando «¿Qué es Multitec?»" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-hackathon"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg>Hackathon</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -628,14 +668,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/pca.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/pca.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:18" data-id="gdg-2025-11-17" data-start="2025-11-17T17:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-11-17.webp" alt="Cartel de la charla sobre el Google Summer of Code en el salón de actos de la EPS" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-11-17.webp" alt="Cartel de la charla sobre el Google Summer of Code en el salón de actos de la EPS" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -648,14 +688,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:19" data-id="gdg-2025-11-18" data-start="2025-11-18T12:15">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-11-18.webp" alt="Cartel de la charla sobre el Google Summer of Code en su edición de Alcoi" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-11-18.webp" alt="Cartel de la charla sobre el Google Summer of Code en su edición de Alcoi" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -668,14 +708,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:20" data-id="multifiesta-2025" data-start="2025-11-28">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-photo" src="../assets/v24/images/events/multifiesta-2025.webp" alt="Sala llena de socios de MultitecUA durante la Multifiesta de noviembre de 2025" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-photo" src="../assets/v25/images/events/multifiesta-2025.webp" alt="Sala llena de socios de MultitecUA durante la Multifiesta de noviembre de 2025" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -688,14 +728,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:21" data-id="gdg-2025-12-04" data-start="2025-12-04T18:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2025-12-04.webp" alt="Cartel del segundo encuentro de Flutter y Dart del GDG Alicante, en diciembre" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2025-12-04.webp" alt="Cartel del segundo encuentro de Flutter y Dart del GDG Alicante, en diciembre" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -708,14 +748,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:22" data-id="gamejam-2026" data-start="2026-01-30T17:00" data-end="2026-02-01T14:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gamejam-2026.webp" alt="Cartel ilustrado de la Gamejam Alicante 2026 con las fechas y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gamejam-2026.webp" alt="Cartel ilustrado de la Gamejam Alicante 2026 con las fechas y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jam"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jam"></use></svg>Game jam</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -728,14 +768,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:23" data-id="taller-fanzine-2026" data-start="2026-02-06T17:00" data-end="2026-02-06T19:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/taller-fanzine-2026.webp" alt="Cartel recortable del taller de fanzine, con letras de revista pegadas y la fecha del 6 de febrero" width="560" height="792" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/taller-fanzine-2026.webp" alt="Cartel recortable del taller de fanzine, con letras de revista pegadas y la fecha del 6 de febrero" width="560" height="792" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -748,14 +788,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:24" data-id="torneo-jojos-2026" data-start="2026-02-13T17:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -768,14 +808,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:25" data-id="exposicion-videojuegos-2026" data-start="2026-02-18T10:00" data-end="2026-02-18T14:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/exposicion-videojuegos-2026.webp" alt="Cartel pixel-art de la exposición de videojuegos de estudiantes, con la fecha, la hora y el aula" width="800" height="1422" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/exposicion-videojuegos-2026.webp" alt="Cartel pixel-art de la exposición de videojuegos de estudiantes, con la fecha, la hora y el aula" width="800" height="1422" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -788,14 +828,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:26" data-id="open-mic-2026" data-start="2026-02-26T18:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -808,14 +848,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:27" data-id="taller-fotografia-2026" data-start="2026-02-27T18:00" data-end="2026-02-27T20:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/taller-fotografia-2026.webp" alt="Cartel del taller de fotografía amateur de Multitec, con un móvil, un carrete y una cámara Kodak" width="620" height="491" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/taller-fotografia-2026.webp" alt="Cartel del taller de fotografía amateur de Multitec, con un móvil, un carrete y una cámara Kodak" width="620" height="491" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -828,14 +868,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:28" data-id="gdg-2026-03-04" data-start="2026-03-04T18:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -848,14 +888,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:29" data-id="uagames-devcon-2026" data-start="2026-03-30" data-end="2026-03-31">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-logo" src="../assets/v24/images/events/logo-eps.webp" alt="Logotipo de la Escuela Politécnica Superior, usado mientras no hay foto de esta edición" width="520" height="450" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-logo" src="../assets/v25/images/events/logo-eps.webp" alt="Logotipo de la Escuela Politécnica Superior, usado mientras no hay foto de esta edición" width="520" height="450" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -868,14 +908,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:30" data-id="quiero-ser-ingeniera-2026" data-start="2026-04" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -888,14 +928,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/eps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:31" data-id="gdg-2026-04-10" data-start="2026-04-10T18:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2026-04-10.webp" alt="Cartel de la charla sobre interfaces generativas con Flutter, Serverpod y Gemini" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2026-04-10.webp" alt="Cartel de la charla sobre interfaces generativas con Flutter, Serverpod y Gemini" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -908,14 +948,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:32" data-id="gdg-2026-04-15" data-start="2026-04-15T17:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2026-04-15.webp" alt="Cartel del taller de modernización de aplicaciones .NET con Gemini" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2026-04-15.webp" alt="Cartel del taller de modernización de aplicaciones .NET con Gemini" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -928,14 +968,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:33" data-id="gdg-2026-05-11" data-start="2026-05-11T18:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2026-05-11.webp" alt="Cartel del taller que compara Firebase AI Logic y Genkit, con Sasha Denisov" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2026-05-11.webp" alt="Cartel del taller que compara Firebase AI Logic y Genkit, con Sasha Denisov" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -948,14 +988,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:34" data-id="gdg-2026-07-24" data-start="2026-07-24T18:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2026-07-24.webp" alt="Cartel de la charla sobre modelos de lenguaje ejecutados en hardware propio" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2026-07-24.webp" alt="Cartel de la charla sobre modelos de lenguaje ejecutados en hardware propio" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -968,14 +1008,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:35" data-id="retroalacant-2026" data-start="2026-09-12T10:00" data-end="2026-09-12T22:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/retroalacant-2026.webp" alt="Cartel del torneo solidario de Street Fighter II Champion Edition, con Ryu y la fecha del sábado 12" width="560" height="695" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/retroalacant-2026.webp" alt="Cartel del torneo solidario de Street Fighter II Champion Edition, con Ryu y la fecha del sábado 12" width="560" height="695" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -988,14 +1028,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card is-cancelled" style="--i:36" data-id="bienvenida-ua-2026" data-start="2026-09-16" data-end="2026-09-17" data-cancelled="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-logo" src="../assets/v24/images/events/logo-ua.webp" alt="Logotipo de la Universidad de Alicante, usado mientras no hay cartel de estas jornadas" width="520" height="101" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-logo" src="../assets/v25/images/events/logo-ua.webp" alt="Logotipo de la Universidad de Alicante, usado mientras no hay cartel de estas jornadas" width="520" height="101" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                         <p class="ev-pill ev-pill-cancelled">Cancelado</p>
@@ -1009,14 +1049,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/ua.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/ua.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:37" data-id="multi-acampada-2026" data-start="2026-09-25">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/multi-acampada.svg" alt="Ilustración de una tienda de campaña y una hoguera, en colores planos, para la Multi Acampada" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -1029,14 +1069,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:38" data-id="investigaqueer-2026" data-start="2026-09-29T09:30" data-end="2026-09-29T20:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1049,14 +1089,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card is-cancelled" style="--i:39" data-id="gdg-2026-09-30" data-start="2026-09-30T18:00" data-end="2026-09-30T20:00" data-cancelled="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2026-09-30.webp" alt="Banner del taller: una pasarela LiteLLM con límites de tokens y de presupuesto en Google Cloud" width="1200" height="300" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2026-09-30.webp" alt="Banner del taller: una pasarela LiteLLM con límites de tokens y de presupuesto en Google Cloud" width="1200" height="300" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                         <p class="ev-pill ev-pill-cancelled">Cancelado</p>
@@ -1070,14 +1110,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:40" data-id="matsuri-2026" data-start="2026-10-03T12:00" data-end="2026-10-03T22:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-c.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-c.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1090,14 +1130,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:41" data-id="modo-founder-2026" data-start="2026-10-06" data-end="2026-11-10">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/modo-founder-2026.svg" alt="Ilustración plana con una pantalla, un gráfico al alza y una bombilla, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/modo-founder-2026.svg" alt="Ilustración plana con una pantalla, un gráfico al alza y una bombilla, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1110,14 +1150,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:42" data-id="bugamap-2026" data-start="2026-10-06T16:00" data-end="2026-10-06T20:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos de un edificio del campus, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-jornada-a.svg" alt="Ilustración de colores planos de un edificio del campus, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1130,14 +1170,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:43" data-id="lanzadera-aceleradora-2026" data-start="2026-10-14T12:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-c.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1150,14 +1190,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:44" data-id="crearte-2026" data-start="2026-10-14T19:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1170,14 +1210,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:45" data-id="gdg-2026-10-15" data-start="2026-10-15T16:00" data-end="2026-10-15T22:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/gdg-2026-10-15.webp" alt="Cartel del DevFest Alicante de 2026, con la fecha y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/gdg-2026-10-15.webp" alt="Cartel del DevFest Alicante de 2026, con la fecha y el lugar del evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -1190,14 +1230,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:46" data-id="cienciathon-2026" data-start="2026-10-16" data-end="2026-10-18">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-poster" src="../assets/v24/images/events/cienciathon-2026.webp" alt="Cartel con letras verdes sobre un salón de sillones de colores, y los logos de los organizadores abajo" width="800" height="800" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-poster" src="../assets/v25/images/events/cienciathon-2026.webp" alt="Cartel con letras verdes sobre un salón de sillones de colores, y los logos de los organizadores abajo" width="800" height="800" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-hackathon"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg>Hackathon</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -1210,14 +1250,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/pca.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/pca.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:47" data-id="carrera-ntt-data-2026" data-start="2026-10-18T09:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1230,14 +1270,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:48" data-id="brujula-profesional-2026" data-start="2026-10-22T13:00" data-end="2026-10-22T14:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1250,14 +1290,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:49" data-id="charla-coheteria-2026" data-start="2026-10-23T19:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-b.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -1270,14 +1310,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:50" data-id="gdg-2026-11-12" data-start="2026-11-12T16:30" data-end="2026-11-12T18:30">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -1290,14 +1330,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:51" data-id="nasa-space-apps-2026" data-start="2026-11-13T18:00" data-end="2026-11-15T14:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-logo" src="../assets/v24/images/events/logo-nasa-space-apps.webp" alt="Logotipo del NASA Space Apps Challenge, usado mientras el cartel de la sede local no está en esta web" width="520" height="203" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-logo" src="../assets/v25/images/events/logo-nasa-space-apps.webp" alt="Logotipo del NASA Space Apps Challenge, usado mientras el cartel de la sede local no está en esta web" width="520" height="203" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-hackathon"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg>Hackathon</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -1310,14 +1350,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/nasa-space-apps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/nasa-space-apps.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:52" data-id="devfest-valencia-2026" data-start="2026-11-20" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-jornada-c.svg" alt="Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-asiste">Asistimos</p>
                                     </div>
@@ -1330,14 +1370,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:53" data-id="multifiesta-2026" data-start="2026-11-20T19:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-social-a.svg" alt="Ilustración de colores planos que representa un encuentro, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-social"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-social"></use></svg>Encuentro</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -1350,14 +1390,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card is-cancelled" style="--i:54" data-id="gdg-2026-11-25" data-start="2026-11-25T18:30" data-end="2026-11-25T20:30" data-cancelled="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-charla-a.svg" alt="Ilustración de colores planos que representa una charla, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-charla"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-charla"></use></svg>Charla</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                         <p class="ev-pill ev-pill-cancelled">Cancelado</p>
@@ -1371,14 +1411,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gdg.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:55" data-id="hackathon-accesibilidad-2026" data-start="2026-11-26" data-end="2026-12-03">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-hackathon-c.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-hackathon-c.svg" alt="Ilustración de colores planos que representa un hackathon, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-hackathon"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-hackathon"></use></svg>Hackathon</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1391,14 +1431,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:56" data-id="entrena-tu-negocio-2026" data-start="2026-11-30T12:00" data-end="2026-11-30T13:00">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-taller-a.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-taller-a.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1411,14 +1451,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:57" data-id="feria-asociaciones-2026" data-start="2026-12-10" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-jornada-b.svg" alt="Ilustración de colores planos con un edificio, un puesto con toldo y gente, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-jornada-b.svg" alt="Ilustración de colores planos con un edificio, un puesto con toldo y gente, mientras no hay foto del evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jornada"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jornada"></use></svg>Jornada</p>
                                         <p class="ev-role ev-role-colabora">Colaboramos</p>
                                     </div>
@@ -1431,14 +1471,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:58" data-id="santander-explorer-2027" data-start="2027-01" data-end="2027-04">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-illustration" src="../assets/v24/images/events/ill-taller-c.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-illustration" src="../assets/v25/images/events/ill-taller-c.svg" alt="Ilustración de colores planos que representa un taller, mientras no hay foto de este evento" width="800" height="500" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-taller"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-taller"></use></svg>Taller</p>
                                         <p class="ev-role ev-role-difunde">Difundimos</p>
                                     </div>
@@ -1451,14 +1491,14 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/multitec.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
                             <li class="ev-card" style="--i:59" data-id="gamejam-2027" data-start="2027-01-29" data-end="2027-01-31" data-tentative="1">
                                 <article class="ev-inner">
                                     <div class="ev-media">
-                                        <img class="ev-img ev-img-logo" src="../assets/v24/images/events/logo-gamejam.webp" alt="Escudo de la Game Jam Alicante, usado mientras no hay cartel de esta edición" width="483" height="520" loading="lazy" decoding="async">
+                                        <img class="ev-img ev-img-logo" src="../assets/v25/images/events/logo-gamejam.webp" alt="Escudo de la Game Jam Alicante, usado mientras no hay cartel de esta edición" width="483" height="520" loading="lazy" decoding="async">
                                         <p class="ev-cat ev-cat-jam"><svg class="ic-cat" aria-hidden="true" focusable="false"><use href="#ic-cat-jam"></use></svg>Game jam</p>
                                         <p class="ev-role ev-role-organiza">Organizamos</p>
                                     </div>
@@ -1471,7 +1511,7 @@
                                     </div>
                                     <div class="ev-foot">
                                         <p class="ev-state"></p>
-                                        <img class="ev-emblem" src="../assets/v24/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                        <img class="ev-emblem" src="../assets/v25/images/emblems/gamejam.webp" alt="" width="120" height="24" loading="lazy" decoding="async" aria-hidden="true">
                                     </div>
                                 </article>
                             </li>
@@ -1490,7 +1530,7 @@
         <section id="multicasa" class="section alt">
             <div class="wrap casa-grid">
                 <figure class="casa-photo">
-                    <img src="../assets/v24/images/multicasa.webp" alt="Gran grupo de socios de Multitec con la camiseta de la asociación bajo un arco de piedra" width="960" height="720" loading="lazy" decoding="async">
+                    <img src="../assets/v25/images/multicasa.webp" alt="Gran grupo de socios de Multitec con la camiseta de la asociación bajo un arco de piedra" width="960" height="720" loading="lazy" decoding="async">
                     <figcaption>Los socios de Multitec, en una de las quedadas de la asociación.</figcaption>
                 </figure>
                 <div>
@@ -1610,35 +1650,35 @@
                 </div>
                 <div class="press-strip">
                     <article class="press-card">
-                        <img alt="Noticia de UAParc sobre Gamejam Alicante" src="../assets/v24/images/news_8.webp" width="768" height="512" loading="lazy" decoding="async">
+                        <img alt="Noticia de UAParc sobre Gamejam Alicante" src="../assets/v25/images/news_8.webp" width="768" height="512" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">UAParc</p><h3><a href="https://uaparc.es/amantes-de-los-videojuegos-se-dan-cita-en-parque-cientifico-de-la-ua-para-participar-en-la-xi-gamejam-alicante/" target="_blank" rel="noopener noreferrer">Amantes de los videojuegos se dan cita en el Parque Científico de la UA para participar en la XI Gamejam Alicante</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de Alicante Plaza sobre MultitecUA" src="../assets/v24/images/news_7.webp" width="600" height="400" loading="lazy" decoding="async">
+                        <img alt="Noticia de Alicante Plaza sobre MultitecUA" src="../assets/v25/images/news_7.webp" width="600" height="400" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">Alicante Plaza</p><h3><a href="https://alicanteplaza.es/el-parque-cientifico-de-la-ua-acoge-la-xi-edicion-de-game-jam-alicante" target="_blank" rel="noopener noreferrer">El Parque Científico de la UA acoge la XI edición de Game Jam Alicante</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de Alicante Plaza sobre MultitecUA" src="../assets/v24/images/news_1.webp" width="768" height="512" loading="lazy" decoding="async">
+                        <img alt="Noticia de Alicante Plaza sobre MultitecUA" src="../assets/v25/images/news_1.webp" width="768" height="512" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">Alicante Plaza</p><h3><a href="https://alicanteplaza.es/multitecua-una-asociacion-de-estudiantes-enfocada-a-emprender-con-proyectos-tecnologicos" target="_blank" rel="noopener noreferrer">MultitecUA: una asociación de estudiantes enfocada a emprender con proyectos tecnológicos</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de Alicante Plaza sobre la Cianciathon de MultitecUA" src="../assets/v24/images/news_3.webp" width="768" height="512" loading="lazy" decoding="async">
+                        <img alt="Noticia de Alicante Plaza sobre la Cianciathon de MultitecUA" src="../assets/v25/images/news_3.webp" width="768" height="512" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">Alicante Plaza</p><h3><a href="https://alicanteplaza.es/cuarta-edicion-cienciathon-pca" target="_blank" rel="noopener noreferrer">Soluciones en el ámbito 'one health' nacen de la cuarta edición del Cienciathon del PCA</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de El Mundo sobre MultitecUA" src="../assets/v24/images/news_2.webp" width="600" height="400" loading="lazy" decoding="async">
+                        <img alt="Noticia de El Mundo sobre MultitecUA" src="../assets/v25/images/news_2.webp" width="600" height="400" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">El Mundo</p><h3><a href="https://www.elmundo.es/comunidad-valenciana/alicante/2019/08/10/5d4da6fafdddffcba18b4610.html" target="_blank" rel="noopener noreferrer">Distrito Digital celebrará su primer gran congreso a finales de octubre</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de diario Información sobre MultitecUA" src="../assets/v24/images/news_6.webp" width="768" height="512" loading="lazy" decoding="async">
+                        <img alt="Noticia de diario Información sobre MultitecUA" src="../assets/v25/images/news_6.webp" width="768" height="512" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">Información</p><h3><a href="https://www.informacion.es/economia/2019/10/23/distrito-digital-congrega-talento-tecnologico-5289659.html" target="_blank" rel="noopener noreferrer">Distrito Digital congrega al talento tecnológico de Alicante en Tech Communities Day</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de MURCIA.COM sobre MultitecUA" src="../assets/v24/images/news_4.webp" width="768" height="512" loading="lazy" decoding="async">
+                        <img alt="Noticia de MURCIA.COM sobre MultitecUA" src="../assets/v25/images/news_4.webp" width="768" height="512" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">Murcia.com</p><h3><a href="https://www.murcia.com/noticias/2019/03/29-hackforgood-ucam.asp" target="_blank" rel="noopener noreferrer">SIET, una App para las alergias alimenticias, gana el H4G 2019</a></h3></div>
                     </article>
                     <article class="press-card">
-                        <img alt="Noticia de Torreviejaip sobre MultitecUA" src="../assets/v24/images/news_5.webp" width="768" height="512" loading="lazy" decoding="async">
+                        <img alt="Noticia de Torreviejaip sobre MultitecUA" src="../assets/v25/images/news_5.webp" width="768" height="512" loading="lazy" decoding="async">
                         <div class="press-body"><p class="press-outlet">TorreviejaIP</p><h3><a href="https://www.torreviejaip.tv/cultura/2019030125334/la-tecnologia-del-futuro-aterriza-en-torrevieja.html" target="_blank" rel="noopener noreferrer">La tecnología del futuro aterriza en Torrevieja</a></h3></div>
                     </article>
                 </div>
@@ -1754,19 +1794,43 @@
         <div class="wrap">
             <div class="foot-partners">
                 <p>Colaboran con nosotros:</p>
-                <a href="https://pca.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo del Parque Científico de la Universidad de Alicante" src="../assets/v24/images/pca.webp" width="800" height="450" loading="lazy"></a>
-                <a href="https://www.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Universidad de Alicante" src="../assets/v24/images/ua.webp" width="800" height="450" loading="lazy"></a>
-                <a href="https://eps.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Escuela Politécnica Superior de la Universidad de Alicante" src="../assets/v24/images/eps.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://pca.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo del Parque Científico de la Universidad de Alicante" src="../assets/v25/images/pca.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://www.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Universidad de Alicante" src="../assets/v25/images/ua.webp" width="800" height="450" loading="lazy"></a>
+                <a href="https://eps.ua.es/" target="_blank" rel="noopener noreferrer"><img alt="Logo de la Escuela Politécnica Superior de la Universidad de Alicante" src="../assets/v25/images/eps.webp" width="800" height="450" loading="lazy"></a>
+            </div>
+            <!-- The same three groups as the header, written out: pages of this site, the
+                 sections of the home page (reachable from every page here, so the footer
+                 is where an anchor from /eventos lives), and the other Multitec websites. -->
+            <div class="foot-cols">
+                <nav class="foot-col" aria-labelledby="foot-h-pages">
+                    <h2 class="foot-h" id="foot-h-pages">Páginas</h2>
+                    <ul>
+                        <li><a href="/" aria-current="page">Inicio</a></li>
+                        <li><a href="/eventos">Eventos</a></li>
+                        <li><a href="/inscripcion.html">Inscríbete</a></li>
+                    </ul>
+                </nav>
+                <nav class="foot-col" aria-labelledby="foot-h-home">
+                    <h2 class="foot-h" id="foot-h-home">La asociación</h2>
+                    <ul>
+                        <li><a href="#about">Qué es</a></li>
+                        <li><a href="#activities">Actividades</a></li>
+                        <li><a href="#multicasa">Multicasa</a></li>
+                        <li><a href="#members">Socios</a></li>
+                        <li><a href="#faq">Preguntas</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+                <nav class="foot-col" aria-labelledby="foot-h-sites">
+                    <h2 class="foot-h" id="foot-h-sites">Otras webs de Multitec</h2>
+                    <ul>
+                        <li><a class="ext" href="https://cohetes.multitecua.com/" hreflang="es">Cohetes Multitec<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                        <li><a class="ext" href="https://socios.multitecua.com/">Portal de socios<svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-ext"></use></svg></a></li>
+                    </ul>
+                </nav>
             </div>
             <div class="foot-grid">
-                <nav class="foot-nav" aria-label="Navegación principal">
-                    <a href="#about">Qué es</a>
-                    <a href="eventos">Eventos</a>
-                    <a href="https://cohetes.multitecua.com/" hreflang="es">Cohetes</a>
-                    <a href="inscripcion.html">Inscríbete</a>
-                    <a href="https://socios.multitecua.com/" target="_blank" rel="noopener noreferrer">Socios</a>
-                    <a href="/en/" hreflang="en" lang="en" aria-label="View in English">English</a>
-                </nav>
+                <a class="foot-lang" href="/en/" hreflang="en" lang="en" aria-label="View in English"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>English</a>
                 <div class="social-row">
                     <a href="https://www.instagram.com/multitecua/" target="_blank" rel="noopener noreferrer" aria-label="MultitecUA en Instagram"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-instagram"></use></svg></a>
                     <a href="https://twitter.com/MultiTecUA" target="_blank" rel="noopener noreferrer" aria-label="MultitecUA en Twitter"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-twitter"></use></svg></a>
@@ -1780,8 +1844,8 @@
         </div>
     </footer>
 
-    <script src="../assets/v24/js/script.js" defer></script>
-    <script src="../assets/v24/js/lixsa.js" defer></script>
+    <script src="../assets/v25/js/script.js" defer></script>
+    <script src="../assets/v25/js/lixsa.js" defer></script>
 </body>
 
 </html>

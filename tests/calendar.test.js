@@ -7,6 +7,11 @@
  * loads the built site in headless Chrome, with the clock frozen on 2026-11-29 12:00
  * Europe/Madrid so the answer does not move with the date, and checks the drawing.
  *
+ * Round 3 (2026-11-29) made the calendar the page: no separate "upcoming" section, the
+ * next event in the panel's own header and on the first screen at 390 and 1440, and a
+ * header that keeps pages, home sections and other websites apart. Those are checked
+ * here too, and every one of them fails on 2189140, the build before it.
+ *
  * Run through tests/test_calendar.sh, which starts it in the puppeteer image:
  *   BASE_URL=http://localhost:8088 bash tests/test_calendar.sh
  * Prints one PASS/FAIL line per check; exit 0 all pass, 1 any failed.
@@ -20,6 +25,12 @@ function check(ok, what, detail) {
     total++;
     if (ok) console.log('PASS ' + what);
     else { failed++; console.log('FAIL ' + what + (detail !== undefined ? ' (' + JSON.stringify(detail) + ')' : '')); }
+}
+
+// A block that throws on a page without the structure it checks counts as failed checks,
+// not as a crash that hides every check after it (the negative control runs on 2189140).
+async function guard(what, fn) {
+    try { await fn(); } catch (e) { check(false, what + ' (threw: ' + String(e.message || e).slice(0, 90) + ')'); }
 }
 
 function freeze(now) {
@@ -90,7 +101,57 @@ function freeze(now) {
     }
     check(keyed, 'arrows move day by day and Enter focuses the day\'s event');
     check(p._errors.length === 0, 'no page errors at 1440', p._errors);
+
+    // the next event is a picture card in its own day, not a line of text
+    const rich = await p.evaluate(() => [...document.querySelectorAll('.evp-grid-days .evp-chip.is-rich')]
+        .map(b => ({ t: b.getAttribute('aria-label'), img: !!b.querySelector('img') })));
+    check(rich.some(r => r.t.indexOf('Entrena tu negocio') === 0 && r.img), 'an upcoming one-day event is a small card with its picture in the grid', rich);
     await p.close();
+
+    // ---- round 3: the calendar IS the page ----------------------------------------
+    for (const w of [1440, 390]) {
+        p = await open('/eventos', w);
+        const r = await p.evaluate(() => {
+            const sec = document.querySelector('#proximos, #evp-upcoming, .evp-upcoming');
+            const nx = document.querySelector('.evp-app .evp-next .evp-row.is-next');
+            const b = nx ? nx.getBoundingClientRect() : null;
+            return { separate: !!sec, scrollY: scrollY, vh: innerHeight,
+                     title: nx ? nx.textContent : '', top: b && Math.round(b.top), bottom: b && Math.round(b.bottom) };
+        });
+        check(!r.separate, 'at ' + w + 'px there is no separate upcoming section', r.separate);
+        check(r.title.indexOf('Entrena tu negocio') !== -1 && r.scrollY === 0 && r.top >= 0 && r.bottom <= r.vh,
+            'at ' + w + 'px the next event is whole on the first screen, in the calendar panel\'s header', r);
+        await p.close();
+    }
+    await guard('the three views and the shared filters', async () => {
+    p = await open('/eventos', 1440);
+    const views = await p.evaluate(() => {
+        const vis = id => !document.getElementById(id).hidden && document.getElementById(id).offsetParent !== null;
+        const out = { month: vis('calendario') && !vis('agenda') && !vis('archivo') };
+        document.querySelector('.evp-view[data-view=agenda]').click();
+        out.agenda = vis('agenda') && !vis('calendario') &&
+            [...document.querySelectorAll('.evp-sched .evp-row')].map(b => b.getAttribute('aria-label').split(',')[0]);
+        document.querySelector('.evp-view[data-view=archive]').click();
+        out.archive = vis('archivo') && !vis('agenda') && [...document.querySelectorAll('#evp-archive .evp-card')].filter(c => !c.hidden).length;
+        document.querySelector('.evp-chipfilter[data-cat=hackathon]').click();
+        out.filteredArchive = [...document.querySelectorAll('#evp-archive .evp-card')].filter(c => !c.hidden).every(c => c.getAttribute('data-cat') === 'hackathon');
+        document.querySelector('.evp-view[data-view=month]').click();
+        out.filteredMonth = [...document.querySelectorAll('.evp-grid-days .evp-chip')].every(c => c.classList.contains('evp-cat-hackathon'));
+        out.filteredNext = [...document.querySelectorAll('.evp-next .evp-row')].every(c => c.classList.contains('evp-cat-hackathon'));
+        return out;
+    });
+    check(views.month, 'the page opens on the month view');
+    check(Array.isArray(views.agenda) && views.agenda[0] === 'Hackathon Accesible' && views.agenda.indexOf('Entrena tu negocio') === 1,
+        'the agenda view lists what is on and what is coming, in order', views.agenda);
+    check(views.archive >= 24, 'the archive view shows the past events', views.archive);
+    check(views.filteredArchive && views.filteredMonth && views.filteredNext, 'one category chip filters the archive, the month and "Lo próximo" alike', views);
+    await p.close();
+    p = await open('/eventos#archivo', 1100);
+    check(await p.evaluate(() => !document.getElementById('archivo').hidden && document.getElementById('calendario').hidden),
+        'a link to #archivo (the skip link) opens the archive view');
+    await p.close();
+
+    });
 
     // ---- October 2026: the five-week programme -----------------------------------
     p = await open('/eventos', 1440);
@@ -108,7 +169,20 @@ function freeze(now) {
     const agendaNasa = await p.$$eval('.evp-agenda button', bs => bs.filter(b => b.textContent.indexOf('NASA Space Apps') !== -1).length);
     check(agendaNasa === 1, 'the phone agenda lists NASA Space Apps once, with its range', agendaNasa);
     check(await p.$eval('.evp-agenda', a => !!a.querySelector('.evp-now')), 'the agenda marks today');
-    check(await p.$eval('#evp-archive', a => a.classList.contains('is-list')), 'on a phone the archive opens as a list');
+    check(await p.$eval('#evp-archive', a => a.classList.contains('is-list')), 'the archive is a list of rows');
+    await guard('the phone mini calendar', async () => {
+    const miniM = await p.evaluate(() => {
+        const cells = [...document.querySelectorAll('.evp-mini-grid [role=gridcell]')];
+        const vis = !!document.querySelector('.evp-mini-grid').offsetParent && !document.querySelector('.evp-grid-days').offsetParent;
+        cells.find(c => c.getAttribute('data-k') === '2026-11-26').click();
+        const rows = [...document.querySelectorAll('.evp-agenda .evp-row')].map(b => b.getAttribute('aria-label').split(',')[0]);
+        const stops = cells.length && [...document.querySelectorAll('.evp-mini-grid [tabindex="0"]')].length;
+        return { n: cells.length, vis, rows, stops };
+    });
+    check(miniM.vis && miniM.n === 42, 'on a phone the month is a mini calendar (the six weeks November 2026 touches)', miniM);
+    check(miniM.rows.length === 1 && miniM.rows[0] === 'Hackathon Accesible', 'tapping 26 Nov narrows the list to that day', miniM.rows);
+    check(miniM.stops === 1, 'the mini calendar is one Tab stop', miniM.stops);
+    });
     await p.close();
 
     for (const w of [1440, 1100, 768, 390]) {
@@ -149,6 +223,48 @@ function freeze(now) {
     });
     check(home.n > 0 && home.glyphs === home.n, 'every wheel card tags its category with the same glyph as /eventos', home);
     check(home.n > 0 && home.links === home.n, 'every wheel card links its own entry on /eventos', home);
+    await p.close();
+
+    // ---- the header: pages, home sections and other websites, kept apart ------------
+    const SITE = /^(https?:\/\/(www\.)?multitecua\.com|\/|#|[a-z])/;
+    for (const [path, cur] of [['/', '/'], ['/eventos', '/eventos'], ['/inscripcion.html', '/inscripcion.html'], ['/en/eventos', '/en/eventos'], ['/en/', '/en/']]) {
+        p = await open(path, 1440);
+        await guard(path + ': the header groups', async () => {
+        const nav = await p.evaluate(() => {
+            const head = document.querySelector('.site-head');
+            const hrefs = sel => [...head.querySelectorAll(sel)].map(a => a.getAttribute('href'));
+            const current = [...head.querySelectorAll('.head-bar [aria-current="page"]')].map(a => new URL(a.href).pathname);
+            return {
+                pages: hrefs('.nav-pages a'),
+                sites: [...head.querySelectorAll('.nav-sites a')].map(a => ({ h: a.getAttribute('href'), marked: a.classList.contains('ext') && !!a.querySelector('use[href="#ic-ext"]') })),
+                local: hrefs('.local-nav a'),
+                current,
+                menuGroups: [...head.querySelectorAll('#menu-item .menu-h')].length,
+                menuExt: [...head.querySelectorAll('#menu-item a')].filter(a => /^https?:/.test(a.getAttribute('href'))).every(a => a.classList.contains('ext')),
+                footAnchors: [...document.querySelectorAll('.site-foot a[href*="#"]')].map(a => a.getAttribute('href'))
+            };
+        });
+        const home = path === '/' || path === '/en/';
+        check(nav.pages.length >= 2 && nav.pages.every(h => !/^https?:/.test(h) && h.indexOf('#') === -1),
+            path + ': the page tabs link pages of this site only', nav.pages);
+        check(nav.sites.length >= 2 && nav.sites.every(s => /^https:\/\//.test(s.h) && !/\/\/(www\.)?multitecua\.com/.test(s.h) && s.marked),
+            path + ': other Multitec websites are grouped apart, each marked as leaving the site', nav.sites);
+        check(nav.current.length === 1 && nav.current[0] === cur, path + ': the page you are on is aria-current="page", once', nav.current);
+        check(home ? nav.local.length >= 5 && nav.local.every(h => h[0] === '#') : nav.local.length === 0,
+            path + ': home sections are a row of anchors ' + (home ? 'on the home page' : 'that this page does not show'), nav.local);
+        check(nav.menuGroups === (home ? 3 : 2) && nav.menuExt, path + ': the phone menu has the same groups, external links marked', nav);
+        check(home || nav.footAnchors.every(h => /^\/(en\/)?#/.test(h)), path + ': section links from another page go to the home page', nav.footAnchors);
+        });
+        await p.close();
+    }
+    p = await open('/', 1440);
+    await guard('"Más webs"', async () => {
+    await p.click('.nav-sites summary');
+    const opened = await p.evaluate(() => { const r = document.querySelector('.nav-sites-panel').getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+    await p.evaluate(() => document.querySelector('main h1, main h2').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    const shut = await p.evaluate(() => !document.querySelector('.nav-sites').open);
+    check(opened && shut, '"Más webs" opens on a click and shuts on a click elsewhere', { opened, shut });
+    });
     await p.close();
 
     await browser.close();

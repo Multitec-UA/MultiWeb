@@ -242,8 +242,13 @@ strong, b { font-weight: 700; }
 }
 .brand { display: inline-flex; align-items: center; min-height: var(--tap); }
 .brand img { width: auto; height: 30px; }
-.nav { display: none; margin-left: auto; align-items: center; gap: var(--s1); }
-.nav a {
+/* The header holds three kinds of destination and draws each one differently
+   (i18n/partials/site_head.html): the pages of this site are TABS beside the wordmark,
+   the page you are on underlined in red; the home page's own sections are a quieter
+   second row that exists on the home page only; other Multitec websites sit together
+   behind "Más webs", each with the arrow that says it leaves the site. */
+.nav { display: none; align-items: center; gap: var(--s1); }
+.nav a, .nav summary {
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
@@ -253,11 +258,76 @@ strong, b { font-weight: 700; }
     font-weight: 500;
     text-decoration: none;
 }
-.nav a:hover, .nav a:focus-visible { color: var(--accent); background: var(--ink-sunken); }
+.nav a:hover, .nav a:focus-visible, .nav summary:hover, .nav summary:focus-visible { color: var(--accent); background: var(--ink-sunken); }
+.nav-pages { margin-left: var(--s4); }
+.nav-end { margin-left: auto; }
+.nav-tab { position: relative; }
+.nav-tab[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.nav-tab[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: var(--s3);
+    right: var(--s3);
+    bottom: -12px;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent);
+}
 .nav .btn { margin-left: var(--s2); color: var(--on-accent); }
 .nav .btn:hover { background: var(--mt-red-4); }
+.nav .btn[aria-current="page"] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--accent); }
 .lang-link { gap: var(--s1); font-weight: 500; letter-spacing: .04em; }
 .lang-link .ic { width: 16px; height: 16px; }
+
+/* "Más webs": a native <details>, so it opens with a click, a key or a screen reader
+   and with scripting off; script.js only closes it on an outside click or Escape. */
+.nav-sites { position: relative; }
+.nav-sites summary { gap: var(--s1); cursor: pointer; list-style: none; }
+.nav-sites summary::-webkit-details-marker { display: none; }
+.nav-sites summary .ic { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+.nav-sites[open] summary { color: var(--accent); background: var(--ink-sunken); }
+.nav-sites[open] summary .ic { transform: rotate(180deg); }
+.nav-sites-panel {
+    position: absolute;
+    top: calc(100% + var(--s2));
+    right: 0;
+    z-index: 60;
+    width: 300px;
+    padding: var(--s2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--ink-raised);
+    box-shadow: 0 12px 32px -8px rgba(30, 33, 33, .28);
+}
+.nav-sites-h { padding: var(--s2) var(--s3) var(--s1); font-size: var(--t-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+.nav-sites-panel ul { margin: 0; padding: 0; list-style: none; }
+.nav-sites-panel a.ext { display: grid; gap: 2px; min-height: var(--tap); padding: var(--s2) var(--s3); }
+.ext-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.ext-desc { font-size: var(--t-sm); color: var(--text-dim); }
+.ext .ic { width: 14px; height: 14px; flex: none; color: var(--text-dim); }
+a.ext:hover .ic, a.ext:focus-visible .ic { color: currentColor; }
+
+/* The home page's sections: a second, quieter row, and only on the home page. */
+.local-nav { display: none; border-top: 1px solid var(--line); }
+.local-nav-in { display: flex; align-items: center; gap: var(--s1); }
+.local-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 var(--s3);
+    color: var(--text-dim);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.local-nav a:first-child { margin-left: calc(-1 * var(--s3)); }
+.local-nav a:hover, .local-nav a:focus-visible { color: var(--accent); }
+.local-nav a[aria-current] { color: var(--text); }
+.local-nav a[aria-current]::after { content: ""; position: absolute; left: var(--s3); right: var(--s3); bottom: 8px; height: 2px; background: var(--accent); }
 
 /* Phone: language + hamburger on the right, panel below the bar. */
 .head-tools { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
@@ -281,13 +351,18 @@ strong, b { font-weight: 700; }
 .menu.c .menu-icon-x { display: block; }
 .menu-item {
     display: none;
+    max-height: calc(100dvh - var(--head-h));
+    overflow-y: auto;
     border-top: 1px solid var(--line);
     padding: var(--s2) 0 var(--s4);
 }
 .menu-item.show-menu { display: block; }
+.menu-item ul { margin: 0; padding: 0; list-style: none; }
+.menu-h { padding: var(--s3) var(--gutter) var(--s1); font-size: var(--t-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
 .menu-item ul li a {
     display: flex;
     align-items: center;
+    gap: var(--s2);
     min-height: 48px;
     padding: 0 var(--gutter);
     color: var(--text);
@@ -295,22 +370,28 @@ strong, b { font-weight: 700; }
     font-weight: 500;
     text-decoration: none;
 }
+.menu-item ul.menu-sections li a { min-height: 44px; font-size: var(--t-base); }
+.menu-item ul li a[aria-current="page"] { color: var(--accent); font-weight: 700; background: var(--ink-sunken); }
+.menu-item ul li a .ic { width: 16px; height: 16px; color: var(--text-dim); }
 .menu-item ul li a:hover, .menu-item ul li a:focus-visible { background: var(--ink-sunken); color: var(--accent); }
-.menu-item ul li a.menu-item-cta { margin: var(--s3) var(--gutter) 0; justify-content: center; background: var(--accent); color: var(--on-accent); border-radius: var(--r); }
+.menu-item ul li a.menu-item-cta { margin: var(--s4) var(--gutter) 0; justify-content: center; background: var(--accent); color: var(--on-accent); border-radius: var(--r); }
 
 @media (min-width: 996px) {
     .nav { display: flex; }
     .nav a { white-space: nowrap; }
     .head-tools { display: none; }
     .menu-item { display: none !important; }
+    .local-nav { display: block; }
     .brand img { height: 34px; }
+    /* the home page's header is two rows: anchors land under both */
+    html:has(.site-head.has-local-nav) { scroll-padding-top: calc(var(--head-h) + var(--tap) + 13px); }
 }
-/* Between the breakpoint and the full container the eight links plus the button share
-   ~900px: tighter padding, and a hair smaller, so none of them wraps to two lines and the
-   logo never gets squeezed (it did at 1000px once "Cohetes" joined the bar, 2026-11-24). */
+/* Between the breakpoint and the full container the bar is tighter, so nothing wraps to
+   two lines and the logo never gets squeezed. */
 .brand { flex-shrink: 0; }
 @media (min-width: 996px) and (max-width: 1179px) {
-    .nav a { padding: 0 6px; font-size: 14px; }
+    .nav a, .nav summary { padding: 0 var(--s2); }
+    .nav-tab[aria-current="page"]::after { left: var(--s2); right: var(--s2); }
     .nav .btn { padding: 0 var(--s3); }
 }
 
@@ -713,8 +794,16 @@ strong, b { font-weight: 700; }
 .foot-grid { display: grid; gap: var(--s5); margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--mt-grey-4); }
 .foot-grid a { color: var(--mt-grey-1); }
 .foot-grid a:hover { color: var(--dark-accent); }
-.foot-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
-.foot-nav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; font-weight: 500; }
+.foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--s5); margin-top: var(--s7); }
+.foot-h { font-size: var(--t-sm); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mt-grey); }
+.foot-col ul { margin: var(--s2) 0 0; padding: 0; list-style: none; }
+.foot-col a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); color: var(--mt-grey-1); font-weight: 500; text-decoration: none; }
+.foot-col a:hover { color: var(--dark-accent); }
+.foot-col a[aria-current="page"] { color: var(--mt-white); font-weight: 700; }
+.foot-col .ic { width: 14px; height: 14px; color: var(--mt-grey); }
+.foot-lang { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--tap); font-weight: 500; text-decoration: none; }
+.foot-lang .ic { width: 16px; height: 16px; }
+@media (min-width: 900px) { .foot-cols { grid-template-columns: 1fr 1fr 1fr; } }
 .site-foot .social-row a { border-color: var(--mt-grey-4); color: var(--mt-grey-1); }
 .site-foot .social-row a:hover, .site-foot .social-row a:focus-visible { border-color: var(--dark-accent); color: var(--dark-accent); }
 .site-foot .social-row { margin-top: 0; }

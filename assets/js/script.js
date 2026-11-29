@@ -51,6 +51,47 @@
             }
         });
     }
+
+    // ---- "Más webs" --------------------------------------------------------------
+    // A native <details>: it opens and shuts by itself, with or without this script. What
+    // a dropdown is also expected to do, and <details> does not, is shut when you click
+    // somewhere else or press Escape.
+    var sites = document.querySelector('.nav-sites');
+    if (sites) {
+        document.addEventListener('click', function (e) {
+            if (sites.open && !sites.contains(e.target)) { sites.open = false; }
+        });
+        sites.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && sites.open) {
+                sites.open = false;
+                sites.querySelector('summary').focus();
+            }
+        });
+    }
+
+    // ---- the home page's sections: mark the one being read -----------------------
+    // aria-current="location" on the second row of the header, from the scroll position:
+    // the last section whose top has passed under the header.
+    var local = Array.prototype.slice.call(document.querySelectorAll('.local-nav a[href^="#"]'));
+    if (local.length) {
+        // every section of the page counts, so reading one that has no entry in the row
+        // (the hero, the events wheel) marks nothing rather than the one before it
+        var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+        var queued = false;
+        var mark = function () {
+            queued = false;
+            var line = (head ? head.getBoundingClientRect().bottom : 0) + 32;
+            var current = '';
+            sections.forEach(function (t) { if (t.getBoundingClientRect().top <= line) { current = '#' + t.id; } });
+            local.forEach(function (a) {
+                if (a.getAttribute('href') === current) { a.setAttribute('aria-current', 'location'); } else { a.removeAttribute('aria-current'); }
+            });
+        };
+        window.addEventListener('scroll', function () {
+            if (!queued) { queued = true; window.requestAnimationFrame(mark); }
+        }, { passive: true });
+        mark();
+    }
 })();
 
 // ===========================================================================
