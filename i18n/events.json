@@ -3597,17 +3597,17 @@
       "audience": "publico",
       "start": "2026-12-10",
       "end": null,
-      "tentative": true,
+      "tentative": false,
       "image": "events/ill-jornada-b.svg",
       "image_kind": "illustration",
       "link": null,
       "title": {
-        "es": "Feria de Asociaciones UA",
-        "en": "UA Associations Fair"
+        "es": "Feria de la Solidaridad UA",
+        "en": "UA Solidarity Fair"
       },
       "summary": {
-        "es": "La feria en la que las asociaciones de la UA se dan a conocer. La fecha sigue provisional y el vicerrectorado nos pide opinión sobre cómo montarla.",
-        "en": "The fair where the UA associations introduce themselves. The date is still provisional and the vice-rectorate is asking us how to organise it."
+        "es": "Feria solidaria de la UA, solo por la mañana. Multitec lleva un puesto con el cohete de Cohetería, el piano de limones y juegos de la Game Jam.",
+        "en": "The UA solidarity fair, mornings only. Multitec has a stall with the rocket club's rocket, the lemon piano and games from the Game Jam."
       },
       "location": null,
       "image_alt": {
@@ -3917,7 +3917,7 @@
       "cancelled": true,
       "image": "events/ill-charla-a.svg",
       "image_kind": "illustration",
-      "link": "https://gdg.community.dev/e/m68pcn/",
+      "link": null,
       "title": {
         "es": "AI-Native SDLC",
         "en": "AI-Native SDLC"
