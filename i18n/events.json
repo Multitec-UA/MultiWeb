@@ -3595,8 +3595,8 @@
       "category": "jornada",
       "role": "colabora",
       "audience": "publico",
-      "start": "2026-12-10",
-      "end": null,
+      "start": "2026-12-10T10:00",
+      "end": "2026-12-10T14:00",
       "tentative": false,
       "image": "events/ill-jornada-b.svg",
       "image_kind": "illustration",
@@ -3606,10 +3606,13 @@
         "en": "UA Solidarity Fair"
       },
       "summary": {
-        "es": "Feria solidaria de la UA, solo por la mañana. Multitec lleva un puesto con el cohete de Cohetería, el piano de limones y juegos de la Game Jam.",
-        "en": "The UA solidarity fair, mornings only. Multitec has a stall with the rocket club's rocket, the lemon piano and games from the Game Jam."
+        "es": "Feria solidaria de la UA. Multitec lleva un puesto con el cohete Lucentum, el piano de limones, el álbum de Multiarte y juegos de la Game Jam.",
+        "en": "The UA solidarity fair. Multitec has a stall with the Lucentum rocket, the lemon piano, the Multiarte album and games from the Game Jam."
       },
-      "location": null,
+      "location": {
+        "es": "Plaza de la Igualdad · UA",
+        "en": "Plaza de la Igualdad, UA"
+      },
       "image_alt": {
         "es": "Ilustración de colores planos con un edificio, un puesto con toldo y gente, mientras no hay foto del evento",
         "en": "A flat-colour illustration of a building, a stall with an awning and people, standing in for a photograph"
