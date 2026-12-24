@@ -64,7 +64,36 @@
             cv.style.width = cv.style.height = ''; FULL = Math.max(H, cv.clientHeight || 0); box.on = -1; box.low = false; wall.ok = false;
             paths.forEach(function (q) { q.top = docTop(q.n); q.h = q.n.offsetHeight; q.u = q.f.getBoundingClientRect().width / 112 || 1; }); room = docTop(copy) - headH - 14; topEvents = docTop(events); topGround = docTop(ground);
             copyR = phone || tall ? 0 : docLeft(copy) + inkRight(); quoteL = phone || tall ? 0 : docLeft(quote);
-            altW = alt ? alt.offsetWidth : 0; measure(); placeCaption(); crowd(); lastY = -1; lastKey = ''; wake();
+            altW = alt ? alt.offsetWidth : 0; measure(); placeCaption(); crowd(); lastY = -1; lastKey = ''; judge(); wake();
+        }
+
+        // Is there room on this phone for the words AND the drawings? The stages are laid out in parts of the window
+        // and the words in letters, so a small phone, or large letters in the phone's settings, puts one on top of the
+        // other (Triny, 2026-12-24: "se solapan animaciones con texto y no se puede leer"). Asked of the layout itself,
+        // never of a list of phones: when one line does not fit, the reader gets the still page, where nothing overlaps.
+        function low(q) { var n = $(q); return n ? n.offsetTop + n.offsetHeight : 0; }
+        function crampedBy() {
+            var h = html.clientHeight, rr = clamp(room / 2.72, 40, W * 0.36), hang = h * 0.25 + rr * 0.77 + Math.min(h * 0.115, rr * 0.88) * 1.2;      // hang: where the rocket under the canopy ends
+            var hall = $('.sala'), r3 = hall.offsetWidth / 1440, bad = [];
+            if (html.scrollWidth > html.clientWidth + 1) { bad.push('width'); }
+            if (room < 104) { bad.push('hero'); }
+            if ($('.caida-a').offsetTop < hang) { bad.push('fall'); }
+            if (quote.offsetTop < hang + (alt ? alt.offsetHeight : 0) * 0.8) { bad.push('quote'); }
+            if (pies.some(function (p) { return p.box && p.box.offsetTop + p.box.offsetHeight > h + 2; })) { bad.push('captions'); }
+            if (low('.casa-copy') > hall.offsetTop - 398 * r3) { bad.push('room'); }      // 398: the top of the tallest thing in .sala-fondo
+            if (all('.rotulos li').some(function (n) { return hall.offsetTop + n.offsetTop + n.offsetHeight > h + 2; })) { bad.push('labels'); }
+            if (low('.falta-copy') > h * HEM - 10) { bad.push('crowd'); }
+            if (all('.lados span').some(function (n) { return n.scrollWidth > n.clientWidth + 14; })) { bad.push('gifts'); }
+            if (low('.rampa-copy') > $('.alto').offsetTop) { bad.push('launch'); }
+            return bad;
+        }
+        // Asked until the page has loaded with its fonts, and again when the width changes; not when only the height
+        // does: a keyboard that opens for the chat must not turn the page into another one under the reader.
+        var settled = false, judgedW = 0, cramped = false;
+        function judge() {
+            if (!phone || E.env.reduced || !html.classList.contains('el-ready') || settled && judgedW === W) { return; }
+            judgedW = W; var bad = crampedBy();
+            if (bad.length) { cramped = true; html.setAttribute('data-mt-quieta', bad.join(' ')); E.setReduced(true); }
         }
 
         // The canvas is only as large as what is on it. While the canopy hangs in the sky that is a small box
@@ -525,7 +554,7 @@
                 var cw0 = stand - (lefts[1] - x), c0 = (phone ? 330 : 700) * unit, c1 = (phone ? 1330 : 1890) * unit - clockW, cp = clamp((cw0 - c0) / (c1 - c0), 0, 1);
                 t3(clock, clamp(cw0, c0, c1), 0);
                 // on its way in or out it has to pass behind the canopy: red on red reads as neither, so it fades there
-                if (!phone) { var cx = lefts[1] - x + clamp(cw0, c0, c1); put(clock, 'opacity', ramp(Math.max(cx - o.wx - rimR, o.x + o.wx - o.R - cx - clockW), -6, 14).toFixed(2)); }
+                { var cx = lefts[1] - x + clamp(cw0, c0, c1); put(clock, 'opacity', ramp(Math.max(cx - o.wx - rimR, o.x + o.wx - o.R - cx - clockW), -6, 14).toFixed(2)); }
                 var left = Math.round(48 * 60 * (1 - cp)), tx = ('0' + Math.floor(left / 60)).slice(-2) + ':' + ('0' + (left % 60)).slice(-2); if (clock.textContent !== tx) { clock.textContent = tx; }
             }
         }
@@ -616,7 +645,8 @@
                 t3(dark3, W * 1.55 * ramp(T, 2.42, 3.1), 0); put(dark3, 'opacity', ramp(T, 1.95, 2.2).toFixed(3));
                 var rr = sala.offsetWidth / 1440, pan = 0;
                 if (W < 996) { pan = (720 - mix(mix(262, 730, ramp(T, 2.72, 2.98)), 1216, ramp(T, 3.22, 3.48))) * rr; }
-                put(sala, 'opacity', (up * (1 - ramp(T, 4.25, 4.5))).toFixed(3)); t3(sala, pan, (1 - up) * H * 0.26 + out3 * H * 0.3);
+                put(sala, 'opacity', (up * (1 - (phone ? ramp(T, 3.94, 4.12) : ramp(T, 4.25, 4.5)))).toFixed(3));      // on a phone the gifts come up through the place of the furniture: it leaves first
+                 t3(sala, pan, (1 - up) * H * 0.26 + out3 * H * 0.3);
                 var lab = W < 996 ? 1 - ramp(T, 3.88, 4.04) : 1 - ramp(T, 3.62, 3.85);     // the last stop of the panned room needs its time too
                 labels.forEach(function (n, i) {
                     // in the panned room only the words of the stop on screen are there
@@ -627,7 +657,7 @@
             if (T > 3.45) {
                 put(joinCopy, 'opacity', ramp(T, 3.72 + late * 0.4, 3.95 + late * 0.4).toFixed(3)); t3(joinCopy, 0, (1 - ramp(T, 3.68, 4.0)) * H * 0.06);
                 t3(halves[0], -o.shift, -o.bob); t3(halves[1], o.shift, -o.bob);
-                t3(front, 0, (1 - ramp(T, 4.05, 4.6)) * H * 0.62);
+                t3(front, 0, (1 - ramp(T, phone ? 4.1 : 4.05, 4.6)) * H * 0.62);
                 // touch: when the button has arrived, one pair of arms shows once what it is for
                 if (touch && !shown1 && T > 4.75) { shown1 = true; sp.want = 1; setTimeout(function () { if (!over) { sp.want = 0; wake(); } }, 2600); }
                 var p = sp.pull; put(you, 'visibility', p > 0.02 ? 'visible' : 'hidden');
@@ -696,7 +726,7 @@
             put(aboutA, 'pointerEvents', o.p1 < 0.3 && o.h > 0.6 ? 'auto' : 'none');
             t3(aboutA, 0, -(1 - o.h) * H - Math.max(0, o.p1 - 0.25) * 0.26 * H);
             // on a phone the words scroll up through the place where the canopy hangs: they leave first
-            copy.style.opacity = phone && arrived ? (1 - ramp(o.h, 0.08, 0.32)).toFixed(3) : '';
+            copy.style.opacity = (phone || tall) && arrived ? (1 - ramp(o.h, 0.08, 0.32)).toFixed(3) : '';
             caption.style.opacity = arrived && o.h > 0.01 ? (1 - ramp(o.h, 0.03, 0.2)).toFixed(3) : '';
             if (alt) {
                 var v = Math.round(459 * (1 - ramp(o.p1, 0.02, 0.8))) + '';
@@ -755,10 +785,14 @@
         function stop() { if (off) { off(); off = null; } }
         E.on('themechange', function () { fading = 0.4; wake(); });
         E.on('modechange', function () { fading = 0.8; wake(); });
-        E.on('resize', function () { size(); setTimeout(size, 60); });
+        E.on('resize', function () {
+            if (cramped && html.clientWidth !== judgedW) { cramped = false; html.removeAttribute('data-mt-quieta'); E.setReduced(null); }      // turned, or a wider window: ask again
+            size(); setTimeout(size, 60);
+        });
+        w.addEventListener('load', function () { setTimeout(function () { settled = true; }, 1500); });
         E.on('reduced', function (e) { var r = E.env.reduced; if (r) { still(); } else { size(); setTimeout(size, 60); } });
         w.addEventListener('scroll', wake, { passive: true });
-        if (!E.env.reduced) { size(); setTimeout(size, 400); w.addEventListener('load', function () { setTimeout(size, 100); }); }
+        if (!E.env.reduced) { size(); setTimeout(size, 50); setTimeout(size, 400); w.addEventListener('load', function () { setTimeout(size, 100); }); }
         // Where a link to a staged scene lands. The browser and the engine know the top of a section; whoever
         // asks for the Multicasa by name wants the room, not the hexagon in the sky before it.
         var STOPS = { multicasa: function (c) { return S(casa).top + 3.12 * H; }, inscription: function () { return S(casa).top + 4.95 * H; }, activities: function () { return S(walkEl).top + S(walkEl).dist * 0.02; } };
@@ -820,8 +854,8 @@
         var was = false, foot = $('.site-foot');
         // is there a link under the place of the bubble (64 px, 24 px from the corner)? Then the link wins.
         function onLink() {
-            for (var i = 0; i < 9; i++) {
-                var under = d.elementsFromPoint(html.clientWidth - 30 - 26 * (i % 3), w.innerHeight - 30 - 26 * (i / 3 | 0));
+            for (var i = 0; i < 25; i++) {      // 20 px apart and from 8 px outside the bubble: a small hexagon icon cannot slip between, nor stop at its edge
+                var under = d.elementsFromPoint(html.clientWidth - 16 - 20 * (i % 5), w.innerHeight - 16 - 20 * (i / 5 | 0));
                 for (var k = 0; k < under.length; k++) { if (under[k].closest('a, button') && !under[k].closest('.local-nav')) { return true; } }
             }
             return false;

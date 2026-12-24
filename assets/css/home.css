@@ -399,6 +399,25 @@
     html.el-ready:not(.el-reduced) .lona { --r: min(calc(100vw / 508), calc(var(--el-vh, 100vh) / 860)); }
     html.el-ready:not(.el-reduced) .bombilla { display: none; }
 }
+/* shorter still (360 x 592: a common phone with the bars of its browser): the line under the buttons goes, the
+   room gets smaller. What does not fit even so is home.js's question, crampedBy(): it shows the still page. */
+@media (max-width: 767px) and (max-height: 639px) and (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .hero-caption { display: none; }
+    html.el-ready:not(.el-reduced) .lona { --r: min(calc(100vw / 508), calc(var(--el-vh, 100vh) / 1060)); }
+    html.el-ready:not(.el-reduced) .sala { top: 81%; }
+    html.el-ready:not(.el-reduced) .rotulos li { font-size: .9375rem; }
+    html.el-ready:not(.el-reduced) .rampa-copy h2 { font-size: 2.1rem; }
+}
+/* a phone of middle height (412 x 732): the words of the room are full size here, so the furniture is a little lower */
+@media (max-width: 767px) and (min-height: 700px) and (max-height: 779px) and (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .lona { --r: min(calc(100vw / 508), calc(var(--el-vh, 100vh) / 1040)); }
+    html.el-ready:not(.el-reduced) .casa-copy p { font-size: 1.0625rem; }
+    html.el-ready:not(.el-reduced) .pie h2, html.el-ready:not(.el-reduced) .pie h3 { font-size: 1.5rem; }
+}
+/* the still page has height to spare: the four gifts stand two by two, so large letters never run into each other */
+@media (max-width: 767px) {
+    html.el-reduced .lados { flex-wrap: wrap; row-gap: 84px; } html.el-reduced .lados li, html.el-reduced .lados li:nth-child(3) { width: 50%; }
+}
 /* a tablet held upright takes the phone's order in the fall: canopy above, words below */
 @media (min-width: 768px) and (max-width: 995px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
     html.el-ready:not(.el-reduced) .caida-a { top: auto; bottom: 14%; width: auto; right: var(--gutter); }

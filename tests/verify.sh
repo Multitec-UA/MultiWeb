@@ -1218,7 +1218,7 @@ fi
 # opacity 0 still takes the tap: the phone hero's join button did nothing through two rounds
 # of review, and an exception in the drawing loop removed half of the page on a tablet held
 # upright (audit 2026-12-24). No file check and no screenshot can see either, so with a
-# preview running, tests/scroll.test.js walks the whole page at seven window sizes.
+# preview running, tests/scroll.test.js walks the whole page at every window size in its list, also with large letters.
 if [ -n "${BASE_URL:-}" ]; then
   head1 "30. The home page, scrolled from end to end ($BASE_URL)"
   out=$(BASE_URL="$BASE_URL" bash tests/test_scroll.sh 2>&1); rc=$?

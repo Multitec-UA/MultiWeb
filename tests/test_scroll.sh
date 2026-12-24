@@ -15,5 +15,5 @@ command -v docker >/dev/null || { echo "test_scroll: docker not found"; exit 3; 
 docker image inspect "$IMAGE" >/dev/null 2>&1 || { echo "test_scroll: image $IMAGE missing (docker pull $IMAGE)"; exit 3; }
 curl -fsS -o /dev/null "$BASE_URL/" || { echo "test_scroll: nothing serves $BASE_URL/"; exit 3; }
 docker run --rm --network host -v "$ROOT/tests:/tests:ro" -w /usr/src/app \
-  -e NODE_PATH=/usr/src/app/node_modules -e BASE_URL="$BASE_URL" -e ONLY="${ONLY:-}" \
+  -e NODE_PATH=/usr/src/app/node_modules -e BASE_URL="$BASE_URL" -e ONLY="${ONLY:-}" -e PAGE="${PAGE:-/}" \
   --entrypoint node "$IMAGE" /tests/scroll.test.js
