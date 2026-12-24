@@ -679,6 +679,17 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+head1 "18b. The preview host asks not to be indexed, and the public one does not"
+if [ -n "${BASE_URL:-}" ]; then
+  for p in / /en/ /eventos /enlaces /inscripcion.html; do
+    d=$(curl -s -o /dev/null -D - -H 'Host: dev.multitecua.com' "$BASE_URL$p" | grep -ci '^x-robots-tag:.*noindex' || true)
+    o=$(curl -s -o /dev/null -D - -H 'Host: multitecua.com' "$BASE_URL$p" | grep -ci '^x-robots-tag' || true)
+    [ "$d" = 1 ] && [ "$o" = 0 ] && pass "$p: noindex on dev only" || fail "$p: noindex on dev=$d (want 1), on the public host=$o (want 0)"
+  done
+else
+  echo "  (skipped: needs BASE_URL)"
+fi
+
 head1 "19. sitemap.xml and robots.txt describe the site that exists"
 # WHY: the sitemap listed exactly one URL — the homepage — with a lastmod of 2023-03-22,
 # and left out inscripcion.html, the canonical, indexable page that carries the whole
