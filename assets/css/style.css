@@ -218,6 +218,10 @@ html:not(.js) .modo { display: none; }
 .menu-item ul li a .ic { width: 16px; height: 16px; }
 .menu-item ul li a:hover { background-color: var(--ink-sunken); }
 .menu-item ul li a.menu-item-cta { margin: var(--s4) var(--gutter) 0; justify-content: center; background: var(--accent); color: var(--on-accent); font-weight: 700; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+/* large letters in the phone's settings: the wordmark gives way first, so the menu never leaves the screen */
+@media (max-width: 995px) { .brand { flex: 0 1 auto; min-width: 0; } .brand svg { max-width: 100%; } .head-tools { flex: none; } .head-tools .btn { font-size: min(1rem, 19px); } }
+#contact { overflow-wrap: anywhere; }      /* the mail address is one long word */
+@media (max-width: 319px) { .head-tools .btn { display: none; } }      /* it is in the menu and in the hero */
 @media (max-width: 479px) { .head-bar { gap: var(--s2); } .brand svg { width: 132px; height: 20px; } }
 @media (max-width: 389px) { .brand svg { width: 112px; height: 17px; } .head-tools .btn { padding-inline: .9em; } }
 @media (max-width: 359px) { .brand svg { width: 100px; height: 15px; } .head-bar, .head-tools { gap: 0; } .head-tools .btn { padding-inline: .7em; } }
