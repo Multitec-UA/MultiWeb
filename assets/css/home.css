@@ -1,0 +1,430 @@
+/* home.css: the scenes of the home page. One object, the red parachute, is drawn by home.js on
+ * the .campana canvas; everything else here is flat paper.
+ *
+ * Two layouts live in this file. The base rules are the STILL page: what a reader gets with no
+ * JavaScript or with reduced motion, every scene as a composed picture with its words under it.
+ * The rules under html.el-ready:not(.el-reduced) (the engine is up, motion is not reduced) are the
+ * staged one; they are written out flat because older phones have no CSS nesting. Everything drawn
+ * is measured in --u, one unit of the drawings, from a ground line --gt, so a figure stands on the
+ * same pavement at every size. */
+
+:root { --izq: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); }      /* the left edge of the header, for words inside a stage */
+.campana, .campana-2, .luces { display: none; }
+/* ── 0. apogee ───────────────────────────────────────────────────────────── */
+.hero { position: relative; }
+.hero-in { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s5); min-height: calc(100svh - var(--head-h)); padding-block: var(--s5) var(--s6); }
+.campana-fija { width: min(72vw, 40svh); height: auto; margin: auto auto 0; overflow: visible; }
+.hero-copy { position: relative; max-width: 760px; }
+.hero h1 { max-width: 9.5em; }
+.hero .kicker { color: var(--text); }
+.hero .lede { max-width: 33em; margin-top: var(--s4); }
+.hero .btn-row { margin-top: var(--s5); }
+.hero-caption { font-size: 1rem; line-height: 1.4; color: var(--text-dim); }
+.campus, .cielo { display: none; }
+@media (min-width: 900px) {
+    .hero-in { justify-content: center; padding-block: var(--s6) 15svh; }
+    .campana-fija { position: absolute; right: 2%; top: 8%; width: min(42%, 62svh); margin: 0; }
+    .hero-caption { position: absolute; right: 0; bottom: 20svh; width: 12em; }
+    .hero-copy { max-width: 58%; }
+}
+
+/* ── 1. the fall ─────────────────────────────────────────────────────────── */
+.caida > .el-stage { padding: clamp(48px, 9vw, 120px) var(--gutter); }
+.caida-a { max-width: 680px; }
+.caida-a .lede { margin-top: var(--s5); }
+.caida-b { max-width: 820px; margin: clamp(40px, 7vw, 96px) 0 0 auto; font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem); font-weight: 700; line-height: 1.3; letter-spacing: -.025em; }
+.caida-b p { max-width: none; }
+.nubes, .altura { display: none; }
+.nube { fill: var(--nube, #FFFFFF); }
+[data-el-mode="dark"] .nube { --nube: #505353; }
+/* The same places at night: pale ground would read as snow. */
+[data-el-mode="dark"] :is(.p-salida .lejos, .p-campo .lugar > path[fill="#DEE5E5"], .campo-1) { fill: color-mix(in srgb, #505353 55%, #1E2121); }
+[data-el-mode="dark"] :is(.p-campo .lugar > path[fill="#BCBFBE"], .lugar-rampa > path[fill="#DEE5E5"]) { fill: #505353; }
+[data-el-mode="dark"] .p-salida .lugar > rect[fill="#DEE5E5"] { fill: #BCBFBE; }
+[data-el-mode="dark"] .p-campo .lugar > path[fill="#1E2121"] { fill: #505353; }   /* the crown of the last pine */
+[data-el-mode="dark"] .p-salida .rotulo-2 { fill: #F6F6F6; }
+
+/* the same without JavaScript, when the system is dark */
+@media (prefers-color-scheme: dark) {
+    html:not([data-el-mode]) .nube { --nube: #505353; }
+    html:not([data-el-mode]) :is(.p-salida .lejos, .p-campo .lugar > path[fill="#DEE5E5"], .campo-1) { fill: color-mix(in srgb, #505353 55%, #1E2121); }
+    html:not([data-el-mode]) :is(.p-campo .lugar > path[fill="#BCBFBE"], .lugar-rampa > path[fill="#DEE5E5"]) { fill: #505353; }
+    html:not([data-el-mode]) .p-salida .lugar > rect[fill="#DEE5E5"] { fill: #BCBFBE; }
+    html:not([data-el-mode]) .p-campo .lugar > path[fill="#1E2121"] { fill: #505353; }   /* the crown of the last pine */
+    html:not([data-el-mode]) .p-salida .rotulo-2 { fill: #F6F6F6; }
+}
+
+/* ── 2. the walk ─────────────────────────────────────────────────────────── */
+.paseo { --u: clamp(.3px, 100vw / var(--w, 1200), .78px); }
+.paseo .el-track { gap: 0; padding: 0; }
+.parada { position: relative; display: flow-root; --u: clamp(.32px, 100vw / var(--w), .78px); --gt: calc(700 * var(--u)); min-height: 60vh; overflow: clip; background: var(--el-bg); color: var(--el-ink); }
+.p-salida { --w: 1200; } .p-pca { --w: 2080; } .p-cristal { --w: 880; } .p-taller { --w: 1280; } .p-salon { --w: 1500; } .p-pinar { --w: 1120; } .p-campo { --w: 2900; }
+.lugar { position: absolute; left: 0; top: calc(var(--gt) - 760 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(760 * var(--u)); max-width: none; overflow: visible; }
+.foto { position: absolute; left: calc(var(--fx) * var(--u)); top: calc(var(--gt) - (var(--fy) + var(--fh)) * var(--u)); width: calc(var(--fw) * var(--u)); height: calc(var(--fh) * var(--u)); max-width: none; object-fit: cover; }
+.p-pca { --fx: 494; --fy: 50; --fw: 660; --fh: 390; }
+.p-cristal { --fx: 150; --fy: 160; --fw: 580; --fh: 330; }
+.p-taller { --fx: 86; --fy: 0; --fw: 588; --fh: 436; }
+.p-salon { --fx: 196; --fy: 74; --fw: 620; --fh: 424; }
+.p-pinar { --fx: 112; --fy: 72; --fw: 552; --fh: 342; }
+.p-campo { --fx: 140; --fy: 52; --fw: 690; --fh: 320; }
+.pie { position: relative; margin-top: calc(var(--gt) + 26px); padding: 0 var(--gutter) var(--s7); display: grid; gap: var(--s3) var(--s6); }
+.pie h2 { max-width: 12em; } .pie h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); letter-spacing: -.03em; line-height: 1.02; }
+.pie .kicker { margin-bottom: var(--s1); }
+.pie-b { max-width: 34em; }
+.mas { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--tap); font-weight: 700; color: var(--text); }
+.mas .ic { width: 1.1em; height: 1.1em; }
+.quietos { position: absolute; left: calc(var(--w) * .62 * var(--u)); top: calc(var(--gt) - 172 * var(--u)); display: flex; }
+.reloj, .equipo { display: none; }
+.marca { position: absolute; left: calc(1250 * var(--u)); top: calc(var(--gt) - 330 * var(--u)); margin: 0; font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -.03em; }
+.marca b { font-size: 3em; }
+@media (min-width: 900px) { .pie { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+
+/* ── 3. the hexagon and the Multicasa ────────────────────────────────────── */
+/* The room is one drawing 1440 units wide; --r is the size of one of them on the screen. */
+.lona { --r: max(calc((100vw - 2 * var(--gutter)) / 1440), .5px); }
+.lona > .el-stage { padding-top: clamp(40px, 7vw, 96px); text-align: left; }
+.hexa-fija { width: min(76vw, 460px); height: auto; margin: 0 auto; }
+.miran, .bombilla, .penumbra, .tu { display: none; }
+.casa { background: var(--el-bg); color: var(--el-ink); padding: clamp(48px, 8vw, 112px) var(--gutter); margin-top: var(--s7); display: grid; gap: var(--s6); }
+.casa-copy { max-width: 760px; }
+.casa-sub { margin-top: var(--s4); font-size: clamp(1.25rem, 1.05rem + .8vw, 1.75rem); font-weight: 700; line-height: 1.2; }
+.casa-copy p + p { margin-top: var(--s3); }
+.sala { position: relative; padding-top: calc(410 * var(--r)); overflow: clip; }
+.sala > svg { position: absolute; left: 50%; top: calc(-150 * var(--r)); width: calc(1440 * var(--r)); height: calc(560 * var(--r)); margin-left: calc(-720 * var(--r)); max-width: none; overflow: visible; }
+.casa-foto { position: absolute; left: calc(50% - 230 * var(--r)); top: calc(32 * var(--r)); width: calc(480 * var(--r)); height: calc(308 * var(--r)); margin: 0; }
+.casa-foto img { width: 100%; height: 100%; object-fit: cover; }
+.rotulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3) var(--s5); margin-top: var(--s5); }
+.rotulos li { line-height: 1.35; }
+/* what each one is doing */
+.juega { --a1: 74deg; --a2: 62deg; --e1: -40deg; --e2: -30deg; } .juega-2 { --a1: -60deg; --a2: -74deg; --e1: -20deg; --e2: -30deg; }
+.arregla { --a1: 118deg; --e1: -22deg; --h: -10deg; } .cafe { --a2: -58deg; --e2: -88deg; } .saluda { --a1: 150deg; --e1: 20deg; }
+
+/* ── 4. the missing place ────────────────────────────────────────────────── */
+.falta { --u: clamp(.72px, .1vh, 1.05px); background: var(--el-bg); color: var(--el-ink); padding: clamp(48px, 8vw, 112px) var(--gutter) var(--s5); }
+.falta-copy { max-width: 800px; }
+.falta-copy .lede { margin-top: var(--s4); }
+.fila { display: flex; justify-content: center; }
+.fila .persona, .filas .persona { --a1: 172deg; --e1: -4deg; --a2: -170deg; --e2: 4deg; --h: -14deg; --al: 1.35; }
+.filas { display: flex; justify-content: center; gap: 9vw; overflow-x: clip; margin-bottom: var(--s6); padding-top: 28px; --u: .5px; }
+.mitad { display: flex; }
+.f1 { position: relative; align-items: flex-end; gap: calc(8 * var(--u)); margin-top: calc(90 * var(--u)); padding-bottom: 110px; }
+.lados { display: contents; }
+.lados li { position: relative; display: grid; justify-items: center; width: calc(150 * var(--u)); }
+.lados span { position: absolute; top: calc(100% + 10px); width: 10.5em; text-align: center; font-weight: 500; line-height: 1.25; }
+.trae { transform: translate(0, -262px) scale(1.05); }
+.o-r { fill: #FF3A41; } .o-w { fill: #F6F6F6; } .o-g { fill: #BCBFBE; } .trae path { stroke: #630004; stroke-width: 3; }
+.btn-hueco { order: 0; min-width: 9.5em; min-height: 64px; padding-inline: 1.5em; font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); align-self: flex-end; }
+.l1, .l2 { order: -1; } .l3, .l4 { order: 1; }
+
+/* ── 5. the events, projected on the cloth ───────────────────────────────── */
+.events { background: var(--el-bg); padding-inline: var(--gutter); padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(96px, 12vw, 170px); overflow: clip; position: relative; }
+
+.events .wrap { width: min(var(--wrap), 100%); } .ev-wheel { margin-inline: calc(-1 * var(--gutter)); }
+
+/* ── 6. back on the ground ───────────────────────────────────────────────── */
+.tierra { position: relative; z-index: 3; background: var(--el-bg); color: var(--el-ink); }
+.tierra > .plegada { top: -1px; }
+.tierra .section { padding-block: clamp(56px, 7vw, 104px); }
+/* two short halves in one band: the members' doors, and how to reach the club */
+.banda { display: grid; gap: 72px var(--s8); padding-block: clamp(88px, 9vw, 136px) clamp(56px, 7vw, 104px); }
+.banda .contact-grid, .banda .socios { grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-content: start; }
+.socios { display: grid; gap: var(--s6); }
+.socios .lede { margin-top: var(--s4); }
+.puertas { display: grid; }
+.puerta { display: grid; grid-template-columns: 36px 1fr; gap: var(--s4); align-items: start; padding-block: var(--s5); border-top: 2px solid var(--el-ink); }
+.puerta > svg { width: 32px; height: 32px; fill: var(--shape); }
+.puerta h3 { font-size: clamp(1.375rem, 1.2rem + .8vw, 1.875rem); letter-spacing: -.02em; }
+.puerta p { margin-top: var(--s2); }
+.puerta .btn { grid-column: 2; justify-self: start; }
+/* the press is a dark sheet, its photograph out to the edge */
+.tierra .prensa-banda { padding: 96px var(--gutter); }
+.prensa-banda { background: var(--el-bg); color: var(--el-ink); }
+.prensa-banda > .wrap { width: min(var(--wrap), 100%); }
+[data-el-mode="dark"] .prensa-banda { background: #330002; }
+.prensa-resto summary { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--s3); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.prensa-resto[open] summary { margin-bottom: var(--s2); }
+.prensa-resto:not([open]) .prensa-7 a { visibility: hidden; } /* as in the FAQ: a closed list holds no live link */
+.prensa { display: grid; gap: var(--s5) var(--s7); margin-top: var(--s6); }
+.prensa-1 img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.prensa-1 h3 { font-size: clamp(1.375rem, 1.2rem + .9vw, 2rem); letter-spacing: -.02em; }
+.medio { display: block; margin-top: var(--s4); color: var(--text-dim); font-size: var(--t-base); font-weight: 500; }
+.prensa-7 li { padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.prensa-7 .medio { margin-top: var(--s3); }
+.prensa a { display: inline-block; padding-block: 3px; color: var(--text); font-weight: 700; line-height: 1.3; text-decoration: none; }
+.prensa a:hover { text-decoration: underline; }
+.dudas { display: grid; gap: var(--s5) var(--s7); }
+.contact-list, .contact-grid .title + ul { margin-top: var(--s5); }
+.find-us-plate svg { border-radius: 0; height: clamp(120px, 13vw, 200px); }
+@media (min-width: 900px) {
+    .banda { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .prensa { grid-template-columns: 6fr 5fr; } .dudas { grid-template-columns: 4fr 7fr; } .dudas .title { position: sticky; top: calc(var(--head-h) + 24px); align-self: start; }
+}
+/* The way back: under each plain band, a stretch of ground with somebody on it who carries the canopy, rolled up. */
+.camino { --u: clamp(.55px, .062vw, .95px); position: relative; height: calc(196 * var(--u)); margin-top: clamp(24px, 3vw, 48px); overflow: clip; border-bottom: 6px solid #BCBFBE; }
+.camino > svg { position: absolute; bottom: calc(-4 * var(--u)); }
+.lleva { left: 58%; --l1: -24deg; --l2: 26deg; --k2: 16deg; }
+.lleva, .mira { --a1: 70deg; --e1: 110deg; --a2: -70deg; --e2: -110deg; --h: 0deg; }
+.rollo { transform: translate(0, -158px) rotate(-7deg); }
+.w-noche .camino { border-color: #505353; }
+.tierra .banda + .camino { margin-top: 0; }
+.tierra .prensa-banda { padding-bottom: 14px; } .prensa-banda .camino { margin-inline: calc(-1 * var(--gutter)); }
+/* The last frame answers the first one. One unit of the launch pad is --u; the rocket is 392 of them. */
+.rampa { --u: clamp(.72px, .1vw, 1.5px); --x0: 50% - 720 * var(--u); position: relative; overflow: clip; }
+.rampa > .el-stage { padding-bottom: calc(440 * var(--u)); }
+.rampa-arte { position: absolute; left: 0; right: 0; bottom: 0; height: calc(440 * var(--u)); }
+.lugar-rampa { position: absolute; left: calc(var(--x0)); bottom: 0; width: calc(1440 * var(--u)); height: calc(440 * var(--u)); max-width: none; overflow: visible; }
+.cohete { position: absolute; left: calc(var(--x0) + 1000 * var(--u)); bottom: 0; width: calc(98 * var(--u)); height: calc(400 * var(--u)); overflow: visible; }
+.llama, .humo, .estela { opacity: 0; }
+.humo { position: absolute; left: calc(var(--x0) + 699 * var(--u)); bottom: calc(-10 * var(--u)); width: calc(700 * var(--u)); height: calc(200 * var(--u)); overflow: visible; transform-origin: 50% 90%; }
+.estela { position: absolute; left: calc(var(--x0) + 1019 * var(--u)); bottom: 0; width: calc(60 * var(--u)); height: 100vh; transform-origin: 50% 100%; }
+.mira { position: absolute; left: calc(var(--x0) + 880 * var(--u)); bottom: calc(6 * var(--u)); }
+.alto { position: absolute; left: calc(var(--x0) + 890 * var(--u)); bottom: calc(300 * var(--u)); margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: -.02em; }
+.alto-n { display: block; font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.alto span { display: block; margin-top: 6px; color: var(--text-dim); font-size: 1rem; }
+.rampa-copy { position: relative; padding-block: var(--s6); }
+.rampa-copy h2 { font-size: var(--t-hero); line-height: .98; } .rampa-copy h2 em { font-style: normal; display: block; color: var(--accent-text); }
+.rampa-copy .btn-row { margin-top: var(--s5); }
+
+/* The chat bubble is somebody else's fixed box in the bottom corner, where the captions of the
+   staged scenes are: it steps aside while one of them is on screen, unless it is open. */
+#lixsa-chat-host { transition: opacity .2s linear; }      /* the widget is in its shadow root: only the host can be reached from here */
+.mt-escena #lixsa-chat-host:not(:focus-within) { opacity: 0; pointer-events: none; }      /* not visibility: Tab still finds it, and then it shows */
+
+/* ══ the staged page ═════════════════════════════════════════════════════════
+   .el-ready is on <html> once the engine runs; .el-reduced marks reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .campana { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; pointer-events: none; z-index: 30; }
+    html.el-ready:not(.el-reduced) .campana.es-back { z-index: -1; }
+    html.el-ready:not(.el-reduced) .campana.es-off { visibility: hidden; }
+    html.el-ready:not(.el-reduced) .campana-fija,
+    html.el-ready:not(.el-reduced) .hexa-fija,
+    html.el-ready:not(.el-reduced) .quietos { display: none; }
+    /* behind the page, over the first canvas: the cloth unrolled for the events, and the two lights of the tent */
+    html.el-ready:not(.el-reduced) .campana-2 { display: block; visibility: hidden; position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
+    html.el-ready:not(.el-reduced) .luces { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .luz-1, .luz-2 { position: absolute; border-radius: 50%; opacity: 0; aspect-ratio: 1; transform: translate(-50%, -50%); --luz: 255 58 65; background: radial-gradient(closest-side, rgb(var(--luz) / .4), rgb(var(--luz) / .168) 50%, rgb(var(--luz) / 0)); }
+    .luz-1 { left: 34%; top: 20%; width: max(190vw, 190vh); } .luz-2 { left: 50%; top: 36%; width: max(100vw, 100vh); }
+    [data-el-mode="dark"] .luz-1 { --luz: 163 0 6; } [data-el-mode="dark"] .luz-2 { --luz: 219 0 8; }
+    /* the sky has height: grey at the top, paper at the horizon (light only; the night is flat) */
+    html.el-ready:not(.el-reduced) .cielo { display: block; position: fixed; inset: 0; z-index: -2; background: linear-gradient(#DEE5E5, #F6F6F6 78%); pointer-events: none; }
+    [data-el-mode="dark"] .cielo { visibility: hidden; }
+    html.el-ready:not(.el-reduced) .campus { display: block; position: fixed; left: 50%; bottom: 0; z-index: -1; width: max(100%, 760px); transform-origin: 50% 100%; transform: translate3d(-50%, 0, 0) scale(.42); pointer-events: none; }
+    html.el-ready:not(.el-reduced) .campus svg { width: 100%; height: auto; overflow: visible; }
+
+    /* 1 */
+    html.el-ready:not(.el-reduced) .caida > .el-stage { padding: 0; overflow-x: clip; overflow-y: visible; }
+    html.el-ready:not(.el-reduced) .nubes { display: block; pointer-events: none; }
+    html.el-ready:not(.el-reduced) .nube { position: absolute; left: 0; top: 0; }
+    html.el-ready:not(.el-reduced) .nube.n1 { width: 34vw; left: 6vw; opacity: .9; }
+    html.el-ready:not(.el-reduced) .nube.n2 { width: 22vw; left: 70vw; }
+    html.el-ready:not(.el-reduced) .nube.n3 { width: 15vw; left: 44vw; opacity: .7; }
+    html.el-ready:not(.el-reduced) .caida-a,
+    html.el-ready:not(.el-reduced) .caida-b { position: absolute; margin: 0; }
+    html.el-ready:not(.el-reduced) .caida-a { left: var(--izq); top: 22%; width: min(46%, 660px); opacity: 0; }
+    html.el-ready:not(.el-reduced) .caida-b { right: calc(var(--gutter) + 28px); top: 30%; width: min(46%, 700px); opacity: calc(clamp(0, (var(--p) - .35) * 20, 1) * clamp(0, (var(--fin, .78) - var(--p)) * 26, 1)); pointer-events: none; }
+    html.el-ready:not(.el-reduced) .altura { display: block; pointer-events: none; position: absolute; left: 0; top: 0; margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1; opacity: 0; letter-spacing: -.02em; }
+    html.el-ready:not(.el-reduced) .altura-n { font-size: clamp(2.5rem, 2rem + 3vw, 5rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+
+    /* 2 */
+    html.el-ready:not(.el-reduced) .paseo { --u: calc(var(--el-vh, 100vh) / 1000); --gt: calc(var(--el-vh, 100vh) * .76); background: none; }
+    html.el-ready:not(.el-reduced) .paseo .el-stage { align-items: stretch; }
+    html.el-ready:not(.el-reduced) .paseo .el-track { align-items: stretch; height: 100%; gap: 0; padding: 0; }
+    html.el-ready:not(.el-reduced) .parada { --u: inherit; --gt: inherit; width: calc(var(--w) * var(--u)); height: 100%; min-height: 0; overflow: visible; }
+    html.el-ready:not(.el-reduced) .p-salida { min-width: 72vw; }
+    html.el-ready:not(.el-reduced) .parada.w-noche { box-shadow: -1px 0 0 var(--el-bg); }      /* no hairline of sky between two places at night */
+    html.el-ready:not(.el-reduced) .parada.w-base { background: none; }      /* the sky of the fall goes on behind them */
+    html.el-ready:not(.el-reduced) .arte,
+    html.el-ready:not(.el-reduced) .foto { will-change: auto; }
+    html.el-ready:not(.el-reduced) .pie { z-index: 2; position: absolute; left: 0; top: calc(var(--gt) + 3vh); width: min(calc(var(--w) * var(--u) - 9vw), 76vw, 1080px); gap: var(--s3) var(--s5); margin: 0; padding: 0; }
+    html.el-ready:not(.el-reduced) .marca { font-size: calc(40 * var(--u)); }
+    @media (min-width: 996px) {      /* the first caption is short, so that it can stand still for a while before its place has gone by */
+        html.el-ready:not(.el-reduced) .p-salida .pie { width: min(calc(var(--w) * var(--u) - 9vw), 43vw); grid-template-columns: auto minmax(0, 1fr); }
+        html.el-ready:not(.el-reduced) .p-salida .pie h2 { max-width: 7.8em; }
+    }
+    html.el-ready:not(.el-reduced) .reloj { display: block; position: absolute; left: 0; top: calc(var(--gt) - 560 * var(--u)); margin: 0; font-weight: 700; font-size: calc(128 * var(--u)); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: #FF3A41; }
+    html.el-ready:not(.el-reduced) .equipo { display: block; position: absolute; inset: 0; pointer-events: none; }
+    html.el-ready:not(.el-reduced) .corre { position: absolute; left: 0; top: 0; margin: calc(-172 * var(--u)) 0 0 calc(-56 * var(--u)); visibility: hidden; }
+    html.el-ready:not(.el-reduced) .sombra { position: absolute; left: 0; top: 0; width: calc(210 * var(--u)); height: calc(18 * var(--u)); margin: calc(-6 * var(--u)) 0 0 calc(-105 * var(--u)); border-radius: 50%; background: #1E2121; opacity: .3; }
+    /* what each place does as the crew goes by: home.js turns on one group of windows at a time (n1..n8),
+       and moves the shutter, the printed piece and the spotlight */
+    html.el-ready:not(.el-reduced) .p-pca .v { opacity: 0; }
+    html.el-ready:not(.el-reduced) .n1 :is(.l1) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n2 :is(.l1, .l2) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n3 :is(.l1, .l2, .l3) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n4 :is(.l1, .l2, .l3, .l4) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n5 :is(.l1, .l2, .l3, .l4, .l5) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n6 :is(.l1, .l2, .l3, .l4, .l5, .l6) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n7 :is(.l1, .l2, .l3, .l4, .l5, .l6, .l7) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .n8 :is(.l1, .l2, .l3, .l4, .l5, .l6, .l7, .l8) { opacity: 1; }
+    html.el-ready:not(.el-reduced) .p-cristal .pieza, html.el-ready:not(.el-reduced) .p-taller .pieza { transform-box: fill-box; transform-origin: 50% 100%; }
+    html.el-ready:not(.el-reduced) .p-salon .foco { transform-box: fill-box; transform-origin: 50% 0; }
+
+    /* 3 and 4: one stage. home.js writes every transform and opacity here, so nothing is inherited */
+    html.el-ready:not(.el-reduced) .lona { --r: min(calc(100vw / 1440), calc(var(--el-vh, 100vh) / 900)); background: none; pointer-events: none; }      /* it lies over the end of the walk while still empty */
+    html.el-ready:not(.el-reduced) .lona > .el-stage { padding: 0; }
+    html.el-ready:not(.el-reduced) .miran { display: block; position: absolute; inset: 0; pointer-events: none; --u: calc(var(--el-vh, 100vh) / 600); }
+    html.el-ready:not(.el-reduced) .miran .persona { position: absolute; left: 0; top: 0; visibility: hidden; --h: -24deg; --al: 1.35; }
+    html.el-ready:not(.el-reduced) .inunda { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; visibility: hidden; }
+    html.el-ready:not(.el-reduced) .casa { position: absolute; inset: 0; margin: 0; padding: 0; background: none; display: block; pointer-events: none; }
+    html.el-ready:not(.el-reduced) .falta { position: absolute; inset: 0; padding: 0; margin: 0; background: none; opacity: 0; pointer-events: none; --u: calc(var(--el-vh, 100vh) / 1000 * 1.38); }
+    /* the words and the links are always there for Tab and for a screen reader (home.js scrolls to them);
+       only the drawings are switched off while they are not on the screen, and nothing unseen takes a tap */
+    html.el-ready:not(.el-reduced) .lona.llegan .falta { opacity: 1; }
+    html.el-ready:not(.el-reduced) .lona.llegan .falta a { pointer-events: auto; }
+    html.el-ready:not(.el-reduced) .lona:not(.dentro) :is(.penumbra, .bombilla, .sala svg), html.el-ready:not(.el-reduced) .lona.llena :is(.penumbra, .bombilla, .sala svg, .casa-foto), html.el-ready:not(.el-reduced) .lona:not(.llegan) :is(.filas, .lados svg) { visibility: hidden; }
+    html.el-ready:not(.el-reduced) .casa-copy { position: absolute; left: var(--izq); top: 12vh; width: min(46%, 640px); max-width: none; opacity: 0; }
+    html.el-ready:not(.el-reduced) .bombilla { display: block; position: absolute; left: 60%; top: -4vh; width: 2px; height: 30vh; background: #330002; transform: translate3d(0, -40vh, 0); }
+    html.el-ready:not(.el-reduced) .bombilla i { position: absolute; left: -17px; bottom: -34px; width: 36px; height: 40px; border-radius: 50% 50% 46% 46%; background: #BCBFBE; box-shadow: 0 -8px 0 -1px #330002; }
+    html.el-ready:not(.el-reduced) .bombilla.luz i { background: #F6F6F6; }
+    /* the dark of the room: transparent on its left half, and it slides off to the right as the lamp comes on */
+    html.el-ready:not(.el-reduced) .penumbra { display: block; position: absolute; left: -110vw; top: 0; width: 320vw; height: 100%; background: linear-gradient(90deg, rgb(51 0 2 / 0) 34%, rgb(51 0 2 / .8) 62%); pointer-events: none; }
+    html.el-ready:not(.el-reduced) .sala { position: absolute; left: 50%; top: 78%; width: calc(1440 * var(--r)); height: 0; margin-left: calc(-720 * var(--r)); padding: 0; overflow: visible; opacity: 0; }
+    html.el-ready:not(.el-reduced) .sala > svg { left: 0; top: auto; bottom: 0; margin: 0; }
+    html.el-ready:not(.el-reduced) .casa-foto { left: calc(490 * var(--r)); top: auto; bottom: calc(68 * var(--r)); }
+    html.el-ready:not(.el-reduced) .rotulos { display: block; margin: 0; }
+    html.el-ready:not(.el-reduced) .rotulos li { position: absolute; top: calc(8px + 20 * var(--r)); left: calc(var(--rx) * var(--r)); width: calc(var(--rw) * var(--r)); font-size: 1rem; font-weight: 500; line-height: 1.28; }
+    .r1 { --rx: 60; --rw: 134; } .r2 { --rx: 200; --rw: 138; } .r3 { --rx: 350; --rw: 134; } .r4 { --rx: 500; --rw: 226; } .r5 { --rx: 746; --rw: 220; } .r6 { --rx: 1024; --rw: 176; } .r7 { --rx: 1222; --rw: 200; }
+
+    html.el-ready:not(.el-reduced) .falta-copy { position: absolute; left: var(--izq); right: var(--gutter); top: 11vh; opacity: 0; }
+    html.el-ready:not(.el-reduced) .filas { display: block; margin: 0; position: absolute; inset: 0; overflow: visible; }
+    html.el-ready:not(.el-reduced) .mitad { display: block; position: absolute; inset: 0; will-change: transform; }
+    html.el-ready:not(.el-reduced) .mitad .persona, html.el-ready:not(.el-reduced) .tu { display: block; position: absolute; left: 0; top: 0; }
+    html.el-ready:not(.el-reduced) .mitad .f3, html.el-ready:not(.el-reduced) .tu { --u: calc(var(--el-vh, 100vh) / 1000 * 1.1); }
+    html.el-ready:not(.el-reduced) .mitad .f2 { --u: calc(var(--el-vh, 100vh) / 1000 * 1.34); }
+    html.el-ready:not(.el-reduced) .tu { visibility: hidden; }
+    html.el-ready:not(.el-reduced) .f1 { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding-bottom: 15vh; }
+
+    html.el-ready:not(.el-reduced) .lleva { left: 0; }
+
+    /* 5 */
+    html.el-ready:not(.el-reduced) .events { background: none; }
+    html.el-ready:not(.el-reduced) .haz { position: absolute; left: 50%; bottom: 0; width: 120vw; height: 78%; transform: translateX(-50%); background: linear-gradient(to top, rgb(246 246 246 / .26), rgb(246 246 246 / 0) 92%); clip-path: polygon(49% 100%, 51% 100%, 88% 0, 12% 0); pointer-events: none; }
+    html.el-ready:not(.el-reduced) .events .wrap,
+    html.el-ready:not(.el-reduced) .ev-wheel { position: relative; }
+
+    /* 6: the launch */
+    html.el-ready:not(.el-reduced) .rampa { --u: min(.1vw, calc(var(--el-vh, 100vh) * .0016)); overflow: visible; }
+    html.el-ready:not(.el-reduced) .rampa > .el-stage { padding: calc(var(--head-h) + 3vh) 0 0; }
+    html.el-ready:not(.el-reduced) .rampa-copy { padding-block: 0; }
+    /* the headline ends before the flight path of the rocket, at every window size */
+    html.el-ready:not(.el-reduced) .rampa-copy h2 { max-width: calc(50vw + 262 * var(--u) - var(--izq)); font-size: calc(var(--t-hero) * .92); }
+    html.el-ready:not(.el-reduced) .rampa-arte { height: 100%; }
+    html.el-ready:not(.el-reduced) .alto { left: var(--izq); bottom: 17vh; }
+    html.el-ready:not(.el-reduced) .alto-n { font-size: clamp(4rem, 9vw, 9rem); }
+}
+
+/* the arrival: the jolt of the canopy drops the headline, then the rest */
+@media (prefers-reduced-motion: no-preference) {
+    html.js:not(.mt-go) .hero-copy > *, html.js:not(.mt-go) .hero-caption { opacity: 0; animation: mt-sale .01s linear 3s forwards; }
+    html.js .hero-copy h1 { transition: opacity .18s linear, transform .7s cubic-bezier(.16, 1, .3, 1); }
+    html.js:not(.mt-go) .hero-copy h1 { transform: translate3d(0, -34px, 0) rotate(-1.2deg); }
+    html.js .hero-copy > :not(h1), html.js .hero-caption { transition: opacity .5s ease .3s, transform .6s var(--ease) .3s; }
+    html.js:not(.mt-go) .hero-copy > :not(h1) { transform: translate3d(0, 18px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+    /* with scripts on, the drawn canopy waits: it is only for the reader whose engine never starts */
+    html.js:not(.el-ready) .campana-fija { opacity: 0; animation: mt-sale .01s linear 3s forwards; }
+}
+@keyframes mt-sale { to { opacity: 1; transform: none; } }
+
+/* ── the designed phone ──────────────────────────────────────────────────── */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .luz-2 { top: 50%; width: max(84vw, 84vh); }
+    html.el-ready:not(.el-reduced) .hero-in { padding-block: 0 44px; gap: 10px; }
+    html.el-ready:not(.el-reduced) .hero .btn-row { margin-top: 18px; gap: 10px; }
+    html.el-ready:not(.el-reduced) .hero .lede { margin-top: 12px; line-height: 1.4; }
+    html.el-ready:not(.el-reduced) .campus { width: 900px; }
+    html.el-ready:not(.el-reduced) .nube.n1 { width: 62vw; left: -12vw; }
+    html.el-ready:not(.el-reduced) .nube.n2 { width: 44vw; left: 66vw; }
+    html.el-ready:not(.el-reduced) .nube.n3 { width: 34vw; left: 40vw; }
+    html.el-ready:not(.el-reduced) .caida-a { top: auto; bottom: 12%; width: auto; right: var(--gutter); }
+    html.el-ready:not(.el-reduced) .altura span { display: block; font-size: 1rem; }
+    html.el-ready:not(.el-reduced) .reloj { font-size: calc(120 * var(--u)); }
+    html.el-ready:not(.el-reduced) .caida-b { --fin: .77; top: auto; bottom: 25%; left: var(--gutter); width: auto; }
+    html.el-ready:not(.el-reduced) .paseo { --u: calc(var(--el-vh, 100vh) * .00078); --gt: calc(var(--el-vh, 100vh) * .72); }
+    html.el-ready:not(.el-reduced) .p-salida { min-width: 100vw; }
+    html.el-ready:not(.el-reduced) .pie { top: calc(var(--gt) + 14px); width: calc(100vw - 40px); gap: 6px; }
+    html.el-ready:not(.el-reduced) .pie h2 { font-size: 1.875rem; }
+    html.el-ready:not(.el-reduced) .pie h3 { font-size: 1.625rem; }
+    html.el-ready:not(.el-reduced) .pie .kicker { margin: 0 0 2px; }
+    html.el-ready:not(.el-reduced) .pie-b { line-height: 1.38; }
+    html.el-ready:not(.el-reduced) .pie .mas { min-height: 36px; }
+    html.el-ready:not(.el-reduced) .miran { --u: calc(var(--el-vh, 100vh) / 470); }
+    html.el-ready:not(.el-reduced) .miran .persona:nth-child(n+4) { display: none; }
+    html.el-ready:not(.el-reduced) .bombilla { display: none; }
+    html.el-ready:not(.el-reduced) .casa-copy { top: calc(var(--head-h) + 3vh); width: auto; right: var(--gutter); }
+    html.el-ready:not(.el-reduced) .casa-copy h2 { font-size: 2.125rem; }
+    html.el-ready:not(.el-reduced) .casa-copy p { line-height: 1.42; }
+    html.el-ready:not(.el-reduced) .rotulos li { font-size: 1rem; line-height: 1.22; }
+    html.el-ready:not(.el-reduced) .falta-copy { top: calc(var(--head-h) + 3vh); }
+    html.el-ready:not(.el-reduced) .falta { --u: calc(var(--el-vh, 100vh) / 1000 * .74); }
+    html.el-ready:not(.el-reduced) .falta .f1 { padding-bottom: 4vh; }
+    html.el-ready:not(.el-reduced) .mitad .f3, html.el-ready:not(.el-reduced) .tu { --u: calc(var(--el-vh, 100vh) / 1000 * .62); }
+    html.el-ready:not(.el-reduced) .mitad .f2 { --u: calc(var(--el-vh, 100vh) / 1000 * .78); }
+    html.el-ready:not(.el-reduced) .rampa { --u: calc(var(--el-vh, 100vh) * .00088); }
+    html.el-ready:not(.el-reduced) .rampa-copy h2 { max-width: none; font-size: 2.45rem; }
+    html.el-ready:not(.el-reduced) .rampa .btn-row { margin-top: 18px; gap: 10px; }
+    html.el-ready:not(.el-reduced) .alto { bottom: 25vh; }
+    html.el-ready:not(.el-reduced) .alto-n { font-size: 3.75rem; }
+}
+@media (max-width: 767px) {
+    .f1 { flex-direction: column; align-items: center; gap: 92px; padding: 0 8px 24px; }
+    .f1 .btn-hueco { align-self: center; min-width: 74vw; }
+    .lados { display: flex; width: 100%; } .lados li { width: 23%; } .lados li:nth-child(3) { width: 31%; } .lados span { width: 100%; padding-inline: 3px; font-size: .875rem; }
+    .rampa { --x0: 97vw - 1090 * var(--u); }
+    .mitad .f3:nth-child(n+5) { display: none; } .mitad .f2:nth-child(n+10) { display: none; }
+    .banda, .tierra .section { padding-block: 72px 0; } .tierra .prensa-banda { margin-top: 0; padding: 72px var(--gutter) 14px; } .tierra #faq { padding-bottom: 72px; }
+    .find-us-plate svg { height: 120px; }
+    /* the number of the flight stands where a narrow screen sees it whole */
+    html.el-ready:not(.el-reduced) .marca { left: calc(1250 * var(--u)); top: calc(var(--gt) - 430 * var(--u)); }
+}
+
+/* a short phone (an old 360 x 640, a 390 x 664 with both bars showing): less sky, tighter words */
+@media (max-width: 767px) and (max-height: 699px) and (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .paseo { --gt: calc(var(--el-vh, 100vh) * .66); }
+    html.el-ready:not(.el-reduced) .pie h2, html.el-ready:not(.el-reduced) .pie h3 { font-size: 1.5rem; }
+    html.el-ready:not(.el-reduced) .pie .mas { min-height: 32px; }
+    html.el-ready:not(.el-reduced) .lona { --r: min(calc(100vw / 508), calc(var(--el-vh, 100vh) / 960)); }
+    html.el-ready:not(.el-reduced) .sala { top: 83%; }
+    html.el-ready:not(.el-reduced) .casa-copy, html.el-ready:not(.el-reduced) .falta-copy { top: calc(var(--head-h) + 10px); }
+    html.el-ready:not(.el-reduced) .casa-copy h2, html.el-ready:not(.el-reduced) .falta-copy h2 { font-size: 1.75rem; }
+    html.el-ready:not(.el-reduced) .casa-copy .casa-sub { margin-top: 6px; font-size: 1.125rem; }
+    html.el-ready:not(.el-reduced) .casa-copy p { font-size: 1rem; line-height: 1.34; } html.el-ready:not(.el-reduced) .casa-copy p + p { margin-top: 6px; }
+    html.el-ready:not(.el-reduced) .falta-copy .lede { margin-top: 8px; font-size: 1.0625rem; line-height: 1.35; } html.el-ready:not(.el-reduced) .falta-copy p + p { margin-top: 2px; }
+    html.el-ready:not(.el-reduced) .falta .f1 { padding-bottom: 14px; }
+}
+
+/* narrow windows see the room in three stops (home.js pans it) */
+@media (max-width: 995px) and (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .lona { --r: min(calc(100vw / 508), calc(var(--el-vh, 100vh) / 860)); }
+    html.el-ready:not(.el-reduced) .bombilla { display: none; }
+}
+/* a tablet held upright takes the phone's order in the fall: canopy above, words below */
+@media (min-width: 768px) and (max-width: 995px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .caida-a { top: auto; bottom: 14%; width: auto; right: var(--gutter); }
+    html.el-ready:not(.el-reduced) .caida-b { --fin: .77; top: auto; bottom: 26%; left: var(--gutter); width: auto; }
+    html.el-ready:not(.el-reduced) .lona { --r: calc(100vw / 640); }
+    html.el-ready:not(.el-reduced) .casa-copy { width: auto; right: var(--gutter); } html.el-ready:not(.el-reduced) .casa-copy p { max-width: none; }
+    html.el-ready:not(.el-reduced) .btn-hueco { white-space: nowrap; } html.el-ready:not(.el-reduced) .f1 { gap: 0; } html.el-ready:not(.el-reduced) .lados li { width: calc(128 * var(--u)); } .lados li:last-child span { width: 7em; } .lados li:nth-child(3) span { width: 8.4em; }
+    html.el-ready:not(.el-reduced) .falta { --u: calc(var(--el-vh, 100vh) / 1000 * .92); }
+    html.el-ready:not(.el-reduced) .mitad .f3, html.el-ready:not(.el-reduced) .tu { --u: calc(var(--el-vh, 100vh) / 1000 * .74); }
+    html.el-ready:not(.el-reduced) .mitad .f2 { --u: calc(var(--el-vh, 100vh) / 1000 * .92); }
+}
+/* a low laptop window: the pavement goes up, so that two lines of title still fit under it */
+@media (min-width: 768px) and (max-height: 779px) and (prefers-reduced-motion: no-preference) {
+    html.el-ready:not(.el-reduced) .paseo { --gt: calc(var(--el-vh, 100vh) * .69); }
+    html.el-ready:not(.el-reduced) .pie { top: calc(var(--gt) + 2vh); }
+    html.el-ready:not(.el-reduced) .pie h2, html.el-ready:not(.el-reduced) .pie h3 { font-size: 1.75rem; }
+    html.el-ready:not(.el-reduced) .casa-copy h2, html.el-ready:not(.el-reduced) .falta-copy h2 { font-size: 2.25rem; }
+    html.el-ready:not(.el-reduced) .casa-copy, html.el-ready:not(.el-reduced) .falta-copy { top: calc(var(--head-h) + 2vh); }
+    html.el-ready:not(.el-reduced) .casa-copy { width: min(66%, 900px); } html.el-ready:not(.el-reduced) .casa-copy p { max-width: none; }
+    html.el-ready:not(.el-reduced) .bombilla { left: 72%; }
+    html.el-ready:not(.el-reduced) .rampa-copy h2 { font-size: 4rem; } html.el-ready:not(.el-reduced) .rampa-copy .btn-row { margin-top: var(--s4); }
+    html.el-ready:not(.el-reduced) .alto { bottom: 13vh; } html.el-ready:not(.el-reduced) .alto-n { font-size: 5rem; }
+}
+
+/* The colours of the page change in one step (elevate.js, themeState.band: a blend rewrites inherited colours
+   on every frame of the scroll and restyles the whole document). The two large surfaces ease here instead. */
+@media (prefers-reduced-motion: no-preference) {
+    html.el-ready, html.el-ready .site-head { transition: background-color .3s ease-out; }
+}

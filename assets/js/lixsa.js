@@ -1,4 +1,4 @@
-/* The Lixsa chat widget — loaded late, on purpose (audit item 4.4).
+/* The Lixsa chat widget - loaded late, on purpose (audit item 4.4).
  *
  * It is NOT dead weight, which is the first thing that had to be established before
  * touching it. Measured 2026-08-29 against a local build of this repo: the bubble opens,
@@ -7,8 +7,8 @@
  * stays.
  *
  * Nor is its bubble in the way, which is the other thing the audit claimed. Measured at
- * 390 x 844: the drawn bubble is 64 x 64 inset 24px from both screen edges — the geometry
- * every chat widget on the web has — and across 103 scroll positions down an 11,158px page
+ * 390 x 844: the drawn bubble is 64 x 64 inset 24px from both screen edges - the geometry
+ * every chat widget on the web has - and across 103 scroll positions down an 11,158px page
  * it passes over a link at 11 of them, all but one of those being an <a> wrapping a logo or
  * a news thumbnail. It never covers MÁS INFORMACIÓN E INSCRIPCIÓN. (An earlier run said it
  * did; that run measured .lixsa-webchat, the 64x64 FIXED wrapper pinned to right:0/bottom:0,
@@ -16,19 +16,30 @@
  * is drawn, not the one that positions it.) So nothing here restyles their DOM.
  *
  * What WAS wrong is WHEN it loaded. This file used to inject the script tag the instant it
- * was parsed, so every single visit fetched https://chat.lixsa.ai/lixsa-chat.umd.cjs —
- * 265,065 bytes measured, a quarter of the whole homepage — in competition with the
+ * was parsed, so every single visit fetched https://chat.lixsa.ai/lixsa-chat.umd.cjs -
+ * 265,065 bytes measured, a quarter of the whole homepage - in competition with the
  * association's own images and fonts, for a bubble in the bottom-right corner that most
  * visitors never press. Nothing above the fold depends on it.
  *
  * So: load it on the first sign of a visitor who might use it (a tap, a key, a scroll), and
  * otherwise when the browser is idle after everything else has finished. Either path leads
- * to the same guarded load(), so the widget always turns up — it just never gets in front
+ * to the same guarded load(), so the widget always turns up - it just never gets in front
  * of the page any more.
  */
 (function (d, w) {
     var loaded = false;
     var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+
+    /* Their bubble is a <div> with a click handler: no Tab stop, no Enter (measured 2026-12-24). It lives in the
+       open shadow root of #lixsa-chat-host, so from here it gets what a button has. */
+    function keyboard(tries) {
+        var host = d.getElementById('lixsa-chat-host'), b = host && host.shadowRoot && host.shadowRoot.querySelector('.lixsa-chat-bubble');
+        if (!b) { if (tries > 0) { w.setTimeout(function () { keyboard(tries - 1); }, 250); } return; }
+        b.setAttribute('role', 'button'); b.tabIndex = 0;
+        b.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
+        });
+    }
 
     function load() {
         if (loaded) { return; }
@@ -48,6 +59,7 @@
         var first = d.getElementsByTagName('script')[0];
         if (first && first.parentNode) { first.parentNode.insertBefore(s, first); }
         else { d.head.appendChild(s); }
+        s.addEventListener('load', function () { keyboard(40); });
     }
 
     events.forEach(function (e) {

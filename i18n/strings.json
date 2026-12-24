@@ -29,11 +29,7 @@
     "press_6",
     "press_7",
     "press_8",
-    "price_amount",
-    "stat_events",
-    "stat_gamejam",
-    "stat_members",
-    "stat_years"
+    "price_amount"
   ],
   "strings": {
     "index_meta_description": {
@@ -97,8 +93,8 @@
       "en": "Contact"
     },
     "nav_join": {
-      "es": "Inscríbete",
-      "en": "Join us"
+      "es": "Hazte socio",
+      "en": "Join"
     },
     "nav_members": {
       "es": "Socios",
@@ -113,96 +109,36 @@
       "en": "Join · {fee} a year"
     },
     "about_title": {
-      "es": "Asociación de la UA",
-      "en": "A University of Alicante association"
+      "es": "De la UA. De cualquier carrera.",
+      "en": "From the UA. From any degree."
     },
     "about_p1": {
-      "es": "Multitec es una asociación multidisciplinar sin ánimo de lucro formada por cualquier entusiasta de la ciencia o la tecnología. El objetivo de formar una comunidad donde poder compartir conocimientos, difundir información y aprender nuevas cosas juntos.",
-      "en": "Multitec is a non-profit, multidisciplinary association open to anyone who is into science or technology. The point of it is a community where we share what we know, pass information around and learn new things together."
-    },
-    "about_p2": {
-      "es": "Somos más que una comunidad. Multitec es una familia que nace del espíritu y del objetivo común de ir más allá en lo tecnológico y personal. Multitec pretende ser un lugar de encuentro, un puente entre lo laboral y lo académico, y ser referentes en nuevas metodologías de aprendizaje.",
-      "en": "We are more than a community. Multitec is a family, built on a shared urge to go further both technically and personally. We want to be a meeting point, a bridge between working life and academic life, and a reference for new ways of learning."
-    },
-    "about_members": {
-      "es": "Actualmente, contamos con más de <b>{members}</b> miembros.",
-      "en": "There are more than <b>{members}</b> of us right now."
+      "es": "Multitec es una asociación multidisciplinar sin ánimo de lucro para quien disfruta con la ciencia y la tecnología. Aquí compartes lo que sabes, aprendes en compañía y te enteras de becas, ofertas de empleo y convocatorias.",
+      "en": "Multitec is a non-profit, multidisciplinary association for anyone who enjoys science and technology. You share what you know, learn in good company and hear about grants, job openings and calls."
     },
     "about_quote": {
       "es": "\"No hay que tener miedo a hacerlo mal, sino miedo a no hacer nada.\"",
       "en": "\"Don't be afraid of doing it badly. Be afraid of doing nothing at all.\""
     },
-    "purpose_title": {
-      "es": "Descubre Multitec",
-      "en": "What Multitec is for"
-    },
-    "purpose_1_title": {
-      "es": "Divulgación",
-      "en": "Sharing what we know"
-    },
-    "purpose_1_body": {
-      "es": "Compartimos lo que encontramos: ofertas de empleo, becas, convocatorias y noticias de ciencia y tecnología, en los grupos de socios y en redes.",
-      "en": "We pass around what we find: job openings, grants, calls and science and technology news, in the members’ groups and on social media."
-    },
-    "purpose_2_title": {
-      "es": "Eventos",
-      "en": "Events"
-    },
-    "purpose_2_body": {
-      "es": "Organizamos la Gamejam Alicante, el Cienciathon y talleres todo el curso, y colaboramos con el DevFest, la NASA Space Apps y las jornadas de la UA. Los socios los viven desde dentro, como staff.",
-      "en": "We run Gamejam Alicante, the Cienciathon and workshops all year, and we take part in DevFest, NASA Space Apps and the UA’s own days. Members see them from the inside, as staff."
-    },
-    "purpose_3_title": {
-      "es": "Proyectos",
-      "en": "Projects"
-    },
-    "purpose_3_link": {
-      "es": "Club de cohetería",
-      "en": "A rocketry club"
-    },
-    "purpose_3_body": {
-      "es": ", impresión 3D, Arduino y robótica, el servidor de Minecraft, esta misma web. Si tienes una idea, ponla sobre la mesa: hay más de {members} socios con quien hacerla.",
-      "en": ", 3D printing, Arduino and robotics, the Minecraft server, this very website. If you have an idea, put it on the table: there are {members}-plus members to build it with."
-    },
     "join_title": {
-      "es": "Forma parte de Multitec",
-      "en": "Become part of Multitec"
-    },
-    "join_cta": {
-      "es": "Inscribirme ahora",
-      "en": "Sign me up"
+      "es": "Falta una mano: la tuya.",
+      "en": "One hand is missing: yours."
     },
     "members_title": {
       "es": "Zona de socios",
       "en": "Members' area"
     },
     "members_intro": {
-      "es": "Ser socio de Multitec no acaba en el carné. Tienes un portal privado donde están, en un solo sitio, los servicios de la asociación y tus propios datos: tu ficha, tu cuota, tus accesos y lo último que se mueve en la comunidad.",
-      "en": "Being a Multitec member does not end with the card. You get a private portal that gathers, in one place, the association's services and your own details: your record, your fee, your accesses and whatever the community has been up to."
-    },
-    "members_portal_eyebrow": {
-      "es": "Para todos los socios",
-      "en": "For every member"
+      "es": "Tu ficha, tu cuota y tus accesos, en un portal privado.",
+      "en": "Your record, your fee and your accounts, in a private portal."
     },
     "members_portal_title": {
       "es": "Portal de socios",
       "en": "Members' portal"
     },
     "members_portal_body": {
-      "es": "Tu tablero. Lo primero que ves al entrar es tu ficha: tu número de socio y hasta qué día está pagada la cuota.",
-      "en": "Your board. The first thing you see when you go in is your own record: your member number and the day your fee is paid up to."
-    },
-    "members_portal_item_1": {
-      "es": "Tu ficha de socio, tu cuota y tus accesos",
-      "en": "Your member record, your fee and your accesses"
-    },
-    "members_portal_item_2": {
-      "es": "Minecraft, Discord, la biblioteca y las carpetas del Drive",
-      "en": "Minecraft, Discord, the library and the Drive folders"
-    },
-    "members_portal_item_3": {
-      "es": "Las novedades de la comunidad, sin ir a buscarlas",
-      "en": "What is new around the association, without going to look for it"
+      "es": "Tu número de socio y hasta qué día está pagada la cuota. Minecraft, Discord, la biblioteca, las carpetas del Drive y las novedades de la comunidad.",
+      "en": "Your member number and the date your fee is paid until. Minecraft, Discord, the library, the Drive folders and community news."
     },
     "members_portal_cta": {
       "es": "Entrar al portal",
@@ -212,29 +148,13 @@
       "es": "Se entra con tu cuenta @multitecua.com, la misma del correo. No hay contraseña nueva que recordar.",
       "en": "Sign in with your @multitecua.com account, the same one as your mail. There is no new password to remember."
     },
-    "members_board_eyebrow": {
-      "es": "Solo junta directiva",
-      "en": "Board members only"
-    },
     "members_board_title": {
       "es": "Panel de la junta directiva",
       "en": "Board panel"
     },
     "members_board_body": {
-      "es": "El mismo portal tiene un segundo tablero, reservado a quien está en la junta. Ahí está lo que hace falta para llevar la asociación al día.",
-      "en": "The same portal holds a second board, kept for whoever is on the committee. It has what running the association day to day actually takes."
-    },
-    "members_board_item_1": {
-      "es": "El libro de miembros: altas, bajas y cuotas",
-      "en": "The members' book: joiners, leavers and fees"
-    },
-    "members_board_item_2": {
-      "es": "Cobros, cuentas y copias de seguridad",
-      "en": "Payments, accounts and backups"
-    },
-    "members_board_item_3": {
-      "es": "El estado de los servicios que la asociación mantiene",
-      "en": "The state of the services the association runs"
+      "es": "El libro de miembros, las cuentas, las copias de seguridad y el estado de los servicios.",
+      "en": "The member register, the accounts, the backups and the state of the services."
     },
     "members_board_cta": {
       "es": "Entrar al panel",
@@ -243,14 +163,6 @@
     "members_board_note": {
       "es": "Si no eres de la junta, el panel no se abre. Lo decide tu cuenta, no el enlace.",
       "en": "If you are not on the committee it will not open. Your account decides that, not the link."
-    },
-    "members_foot": {
-      "es": "¿Todavía no eres socio?",
-      "en": "Not a member yet?"
-    },
-    "members_foot_cta": {
-      "es": "Hazte socio de Multitec",
-      "en": "Join Multitec"
     },
     "members_help": {
       "es": "¿Eres socio y no consigues entrar? Escríbenos a",
@@ -277,12 +189,12 @@
       "en": "MultitecUA on YouTube"
     },
     "events_title": {
-      "es": "Eventos de la asociación",
-      "en": "The events we run"
+      "es": "Lo que viene",
+      "en": "What comes next"
     },
     "events_intro": {
-      "es": "Lo que viene y lo que ya hicimos, en orden. Desliza la rueda para recorrer el calendario.",
-      "en": "What is coming and what we already did, in order. Drag the wheel to travel the calendar."
+      "es": "Más de {events_count} eventos desde 2010, y los próximos. Desliza para recorrerlos, o usa las flechas.",
+      "en": "More than {events_count} events since 2010, and the next ones. Swipe to see them, or use the arrows."
     },
     "events_track_label": {
       "es": "Calendario de eventos, del más antiguo al más próximo",
@@ -380,6 +292,10 @@
       "es": "Solo socios",
       "en": "Members only"
     },
+    "press_all": {
+      "es": "Ver las ocho noticias",
+      "en": "See all eight stories"
+    },
     "press_title": {
       "es": "Multitec en las noticias",
       "en": "Multitec in the press"
@@ -387,30 +303,6 @@
     "alt_news_1": {
       "es": "Noticia de UAParc sobre Gamejam Alicante",
       "en": "UAParc article about Gamejam Alicante"
-    },
-    "alt_news_2": {
-      "es": "Noticia de Alicante Plaza sobre MultitecUA",
-      "en": "Alicante Plaza article about MultitecUA"
-    },
-    "alt_news_3": {
-      "es": "Noticia de El Mundo sobre MultitecUA",
-      "en": "El Mundo article about MultitecUA"
-    },
-    "alt_news_4": {
-      "es": "Noticia de Alicante Plaza sobre la Cianciathon de MultitecUA",
-      "en": "Alicante Plaza article about MultitecUA's Cienciathon"
-    },
-    "alt_news_5": {
-      "es": "Noticia de MURCIA.COM sobre MultitecUA",
-      "en": "MURCIA.COM article about MultitecUA"
-    },
-    "alt_news_6": {
-      "es": "Noticia de Torreviejaip sobre MultitecUA",
-      "en": "Torreviejaip article about MultitecUA"
-    },
-    "alt_news_7": {
-      "es": "Noticia de diario Información sobre MultitecUA",
-      "en": "Información article about MultitecUA"
     },
     "press_1": {
       "es": "Amantes de los videojuegos se dan cita en el Parque Científico de la UA para participar en la XI Gamejam Alicante",
@@ -457,8 +349,8 @@
       "en": "Welcome pack:"
     },
     "faq_b1": {
-      "es": "Recibirás un paquete de bienvenida que incluye una camiseta, bolígrafo y pulsera de MT.",
-      "en": "A T-shirt, a pen and an MT wristband, waiting for you when you arrive."
+      "es": "Un paquete con camiseta, bolígrafo y pulsera de Multitec.",
+      "en": "A pack with a Multitec T-shirt, a pen and a wristband."
     },
     "faq_b2_label": {
       "es": "Acceso a grupos internos:",
@@ -481,36 +373,8 @@
       "en": "The Multicasa:"
     },
     "faq_b4": {
-      "es": "Un espacio exclusivo para socios en el campus, con mesas de estudio, impresoras 3D, electrónica y consola. Está descrito más arriba, en <a href=\"#multicasa\">La Multicasa</a>.",
-      "en": "A members-only space on campus, with study desks, 3D printers, electronics and a console. It is described above, under <a href=\"#multicasa\">The Multicasa</a>."
-    },
-    "faq_b4_item1": {
-      "es": "Mesas de estudio y coworking para socios e invitados.",
-      "en": "Desks for studying and coworking, for members and their guests."
-    },
-    "faq_b4_item2": {
-      "es": "Áreas para eventos y socialización.",
-      "en": "Room for events and for hanging around."
-    },
-    "faq_b4_item3": {
-      "es": "Impresoras 3D (Resina y filamento).",
-      "en": "3D printers, resin and filament."
-    },
-    "faq_b4_item4": {
-      "es": "Proyector para ordenador y videojuegos (Wii con catálogo completo).",
-      "en": "A projector for laptops and games — including a Wii with the full catalogue."
-    },
-    "faq_b4_item5": {
-      "es": "Arduinos y material de electrónica.",
-      "en": "Arduinos and electronics kit."
-    },
-    "faq_b4_item6": {
-      "es": "Ordenadores retirados para montar tu propio servidor linux.",
-      "en": "Retired computers to turn into your own Linux server."
-    },
-    "faq_b4_item7": {
-      "es": "Nevera, microondas y cafetera.",
-      "en": "A fridge, a microwave and a coffee machine."
+      "es": "El local de los socios en el campus, con mesas de estudio, impresoras 3D, electrónica y consola. Está más arriba, en <a href=\"#multicasa\">La Multicasa</a>.",
+      "en": "The members’ room on campus, with study tables, 3D printers, electronics and a console. It is further up, in <a href=\"#multicasa\">The Multicasa</a>."
     },
     "faq_b5_label": {
       "es": "Servidor compartido de Minecraft:",
@@ -561,7 +425,7 @@
       "en": "Gear, events and more, put together for members and nobody else."
     },
     "faq_q2": {
-      "es": "¿Quienes pueden formar parte de Multitec?",
+      "es": "¿Quiénes pueden formar parte de Multitec?",
       "en": "Who can be part of Multitec?"
     },
     "faq_a2": {
@@ -573,8 +437,8 @@
       "en": "When can I sign up?"
     },
     "faq_a3": {
-      "es": "¡En cualquier momento!. Estamos activos durante todo el año y haciendo cosas en todo momento, por lo cual puedes inscribirte a mitad de curso si así lo deseas sin miedo a que llegues tarde.",
-      "en": "Whenever you like. We run all year round, so joining halfway through the term is normal and you have not missed anything."
+      "es": "En cualquier momento. Hay actividad todo el año, así que puedes entrar a mitad de curso sin miedo a llegar tarde.",
+      "en": "At any time. There is something going on all year, so you can join halfway through and not be late."
     },
     "faq_q4": {
       "es": "¿Cómo puedo unirme?",
@@ -589,28 +453,28 @@
       "en": "Are there any requirements?"
     },
     "faq_a5": {
-      "es": "No hay requisitos específicos para unirse a Multitec, más allá de estar interesado en la tecnología, la innovación y estar dispuesto a colaborar y aprender en equipo.",
-      "en": "None beyond an interest in technology and innovation, and a willingness to work and learn alongside other people."
+      "es": "Ninguno en concreto. Basta con que te interese la tecnología y tengas ganas de colaborar y aprender en equipo.",
+      "en": "Nothing specific. You only need an interest in technology and the wish to work and learn with others."
     },
     "faq_q6": {
       "es": "¿Cómo puedo participar en los proyectos de Multitec?",
       "en": "How do I get involved in Multitec's projects?"
     },
     "faq_a6": {
-      "es": "En Multitec existen proyectos internos que, para participar en ellos, debes antes formar parte de la asociación y después eres libre de decidir en qué participar. Por otro lado, organizamos eventos abiertos al público donde todo el mundo puede participar como la Cienciathon o la Gamejam Alicante.",
-      "en": "The internal projects are for members: join first, then pick whichever ones you like. We also run events that are open to everybody, such as Cienciathon and Gamejam Alicante."
+      "es": "Para entrar en los proyectos internos tienes que ser socio, y después eliges en cuáles participas. También hay eventos abiertos a todo el mundo, como el Cienciathon o la Gamejam Alicante.",
+      "en": "Internal projects are for members, and once you are one you choose which to join. There are also events open to everyone, such as the Cienciathon and Gamejam Alicante."
     },
     "faq_q7": {
       "es": "¿Puedo inscribirme a Multitec si soy de intercambio?",
       "en": "Can I join if I am an exchange student?"
     },
     "faq_a7": {
-      "es": "¡Por supuesto! MultitecUA es una asociación abierta a estudiantes de todas partes del mundo que estén cursando estudios en la Universidad de Alicante. Te animamos a unirte y participar en nuestras actividades, ¡será una experiencia enriquecedora!",
-      "en": "Of course. MultitecUA is open to students from anywhere in the world who are studying at the University of Alicante. Come and join in — you will get a lot out of it, and so will we."
+      "es": "Sí. Multitec está abierta a estudiantes de cualquier parte del mundo que estudien en la Universidad de Alicante. Anímate, también los primeros días.",
+      "en": "Yes. Multitec is open to students from anywhere in the world who study at the University of Alicante. Come along, even in your first days here."
     },
     "contact_title": {
-      "es": "Contacta con nosotros",
-      "en": "Get in touch"
+      "es": "Escribe o pásate",
+      "en": "Write or drop by"
     },
     "contact_location_label": {
       "es": "Ubicación",
@@ -621,11 +485,11 @@
       "en": "Colegio Mayor, University of Alicante"
     },
     "contact_social_label": {
-      "es": "Redes Sociales",
+      "es": "Redes sociales",
       "en": "Social media"
     },
     "contact_social": {
-      "es": "Envíanos un mensaje directo",
+      "es": "Mándanos un mensaje directo",
       "en": "Send us a direct message"
     },
     "contact_email_label": {
@@ -693,12 +557,12 @@
       "en": "Join MultitecUA for {fee} a year and get everything that comes with it."
     },
     "insc_h1": {
-      "es": "Inscripción y Membresía",
-      "en": "Sign-up and membership"
+      "es": "Hazte socio de Multitec",
+      "en": "Become a Multitec member"
     },
     "insc_subtitle": {
-      "es": "Únete a la comunidad tecnológica más activa de la Universidad de Alicante. Una cuota al año y estás dentro.",
-      "en": "Join the most active tech community at the University of Alicante. One fee a year and you are in."
+      "es": "Una cuota al año y estás dentro.",
+      "en": "One fee a year and you are in."
     },
     "insc_price_note": {
       "es": "Cuota anual para el mantenimiento y desarrollo de la asociación.",
@@ -709,8 +573,8 @@
       "en": "You can cancel your subscription whenever you want."
     },
     "insc_cta_subscribe": {
-      "es": "Suscribirse",
-      "en": "Subscribe"
+      "es": "Hazte socio",
+      "en": "Join now"
     },
     "insc_cta_manage": {
       "es": "Gestionar mi suscripción",
@@ -721,24 +585,20 @@
       "en": "Board approval"
     },
     "insc_approval_1": {
-      "es": "Para terminar de formalizar la inscripción y tu membresía debes esperar a que la junta directiva apruebe tu solicitud.",
-      "en": "To finish signing up, the board has to approve your application."
+      "es": "La junta directiva aprueba cada alta a mano, así que puede tardar hasta 48 horas.",
+      "en": "The board approves each new member by hand, so it can take up to 48 hours."
     },
     "insc_approval_2": {
-      "es": "Como es un proceso manual, puede tardar hasta 48 horas, ten paciencia.",
-      "en": "It is done by hand, so it can take up to 48 hours. Bear with us."
-    },
-    "insc_approval_3": {
-      "es": "* Si no se aprueba, se devuelve el dinero automáticamente.",
-      "en": "* If it is not approved, you are refunded automatically."
+      "es": "Si no se aprueba, el dinero se devuelve solo.",
+      "en": "If it is not approved, the money is returned automatically."
     },
     "insc_benefits_title": {
       "es": "Ventajas de ser socio",
       "en": "What membership gets you"
     },
     "insc_benefit_1": {
-      "es": "Camiseta de Miembro (A recoger en la Multicasa)",
-      "en": "A member's T-shirt, to pick up at the Multicasa"
+      "es": "Camiseta de socio (se recoge en la Multicasa)",
+      "en": "Member T-shirt (collect it at the Multicasa)"
     },
     "insc_benefit_2": {
       "es": "Cuenta corporativa @multitecua.com (1TB de Google Drive)",
@@ -749,7 +609,7 @@
       "en": "Claude Max at half price, through the association’s agreement with Anthropic (<a href=\"https://claude.multitecua.com\">claude.multitecua.com</a>)"
     },
     "insc_benefit_4": {
-      "es": "Acceso a la Multicasa (Coworking, Impresión 3D, Electrónica, Juegos)",
+      "es": "Acceso a la Multicasa: estudio, impresión 3D, electrónica y juegos",
       "en": "Access to the Multicasa: coworking, 3D printing, electronics, games"
     },
     "insc_benefit_5": {
@@ -801,39 +661,35 @@
       "en": "The official links of MultitecUA, a student association at the University of Alicante."
     },
     "enl_h1": {
-      "es": "MultitecUA — Enlaces oficiales",
-      "en": "MultitecUA — Official links"
-    },
-    "alt_logo_short": {
-      "es": "Logo MultitecUA",
-      "en": "MultitecUA wordmark"
+      "es": "MultitecUA: enlaces oficiales",
+      "en": "MultitecUA: official links"
     },
     "enl_description": {
       "es": "Asociación de estudiantes de la Universidad de Alicante dedicada a fomentar la tecnología\n            y la innovación",
       "en": "A student association at the University of Alicante, for technology and innovation"
     },
     "enl_cta_join": {
-      "es": "INSCRÍBETE EN MULTITECUA",
-      "en": "JOIN MULTITECUA"
+      "es": "Hazte socio de MultitecUA",
+      "en": "Join MultitecUA"
     },
     "enl_section_site": {
-      "es": "Sitio Oficial",
+      "es": "Sitio oficial",
       "en": "Official site"
     },
     "enl_link_site": {
-      "es": "Página Web Oficial",
+      "es": "Página web oficial",
       "en": "Official website"
     },
     "enl_section_podcast": {
-      "es": "Nuestro Podcast",
-      "en": "Our podcast"
+      "es": "El podcast",
+      "en": "The podcast"
     },
     "enl_link_podcast": {
       "es": "MultitecUA Podcast",
       "en": "MultitecUA Podcast"
     },
     "enl_section_social": {
-      "es": "Redes Sociales",
+      "es": "Redes sociales",
       "en": "Social media"
     },
     "enl_link_instagram": {
@@ -864,33 +720,25 @@
       "es": "La página que buscas no existe. Vuelve al inicio de MultitecUA, la asociación de ciencia y tecnología de la Universidad de Alicante.",
       "en": "The page you asked for is not here. Go back to MultitecUA, the science and technology association at the University of Alicante."
     },
-    "e404_home_aria": {
-      "es": "Inicio de MultitecUA",
-      "en": "MultitecUA home"
-    },
-    "alt_logo_404": {
-      "es": "Logo de la asociación MultitecUA",
-      "en": "MultitecUA association wordmark"
-    },
     "e404_hexagons": {
-      "es": "Hexágonos decorativos",
-      "en": "Decorative hexagons"
+      "es": "Lucentum colgado de un árbol por los cordones del paracaídas",
+      "en": "Lucentum hanging from a tree by its parachute cords"
     },
     "e404_h1": {
       "es": "Página no encontrada",
       "en": "Page not found"
     },
     "e404_body": {
-      "es": "Que tengamos <i>multi</i> en el nombre no significa que existan muchas páginas...",
-      "en": "Having <i>multi</i> in the name does not mean there are that many pages..."
+      "es": "Que tengamos <i>multi</i> en el nombre no significa que existan muchas páginas. Esta se quedó colgada de un árbol.",
+      "en": "Having <i>multi</i> in the name does not mean there are many pages. This one is stuck in a tree."
     },
     "e404_back": {
       "es": "Volver al inicio",
       "en": "Back to the homepage"
     },
     "e404_join": {
-      "es": "Inscríbete",
-      "en": "Join us"
+      "es": "Hazte socio",
+      "en": "Join"
     },
     "skip_link": {
       "es": "Saltar al contenido",
@@ -908,73 +756,29 @@
       "es": "Asociación de estudiantes · Universidad de Alicante",
       "en": "Student association · University of Alicante"
     },
-    "hero_sub": {
-      "es": "La comunidad de ciencia y tecnología de la Universidad de Alicante.",
-      "en": "The science and technology community of the University of Alicante."
-    },
     "hero_lede": {
-      "es": "Hackathons, game jams, talleres, un club de cohetería, un servidor de Minecraft y un local propio en el campus. Desde 2018, hecho por estudiantes y para estudiantes.",
-      "en": "Hackathons, game jams, workshops, a rocketry club, a Minecraft server and a place of our own on campus. Since 2018, run by students, for students."
+      "es": "Hackathons, game jams, talleres, cohetes, un servidor de Minecraft y un local propio en el campus. Desde {founded}, de estudiantes para estudiantes.",
+      "en": "Hackathons, game jams, workshops, rockets, a Minecraft server and a room of our own on campus. Since {founded}, by students, for students."
     },
     "hero_cta2": {
       "es": "Ver eventos",
       "en": "See the events"
     },
-    "alt_hero": {
-      "es": "Tres participantes de la Gamejam Alicante riéndose delante de una pantalla, en el Parque Científico",
-      "en": "Three Gamejam Alicante participants laughing at a screen, at the Science Park"
-    },
     "hero_caption": {
-      "es": "Gamejam Alicante 2025, en el Parque Científico de Alicante.",
-      "en": "Gamejam Alicante 2025, at the Alicante Science Park."
-    },
-    "stat_members": {
-      "es": "+{members}",
-      "en": "+{members}"
-    },
-    "stat_members_label": {
-      "es": "socios",
-      "en": "members"
-    },
-    "stat_years": {
-      "es": "{founded}",
-      "en": "{founded}"
-    },
-    "stat_years_label": {
-      "es": "año de fundación",
-      "en": "founded"
-    },
-    "stat_events": {
-      "es": "+{events_count}",
-      "en": "+{events_count}"
-    },
-    "stat_events_label": {
-      "es": "eventos desde 2010",
-      "en": "events since 2010"
-    },
-    "stat_gamejam": {
-      "es": "{gamejam_editions}",
-      "en": "{gamejam_editions}"
-    },
-    "stat_gamejam_label": {
-      "es": "ediciones de Gamejam Alicante",
-      "en": "editions of Gamejam Alicante"
-    },
-    "about_kicker": {
-      "es": "Quiénes somos",
-      "en": "Who we are"
+      "es": "Lucentum, el cohete del equipo de cohetería. Voló a 459 m.",
+      "en": "Lucentum, the rocketry team’s rocket. It flew to 459 m."
     },
     "act_kicker": {
       "es": "Lo que hacemos",
       "en": "What we do"
     },
     "act_title": {
-      "es": "Actividades que nos definen",
-      "en": "The things we are known for"
+      "es": "Corre detrás del paracaídas",
+      "en": "Run after the parachute"
     },
     "act_lede": {
-      "es": "Organizamos algunas de las citas tecnológicas más veteranas de Alicante y colaboramos con quien las hace posibles: la Universidad, el Parque Científico y las comunidades de la ciudad.",
-      "en": "We run some of the longest-standing tech events in Alicante and work with the people who make them possible: the University, the Science Park and the city’s communities."
+      "es": "Del Colegio Mayor al campo de lanzamiento: así es un curso en Multitec.",
+      "en": "From the hall of residence to the launch field: this is a year in Multitec."
     },
     "act_gamejam_kicker": {
       "es": "Desde 2010 · {gamejam_editions} ediciones",
@@ -985,8 +789,8 @@
       "en": "Gamejam Alicante"
     },
     "act_gamejam_body": {
-      "es": "48 horas para crear un videojuego desde cero, en equipo. La game jam más veterana de la provincia, en el Parque Científico de la UA.",
-      "en": "48 hours to build a video game from nothing, as a team. The longest-running game jam in the province, at the UA Science Park."
+      "es": "48 horas para crear un videojuego desde cero, en equipo. La game jam más veterana de la provincia, en el Parque Científico.",
+      "en": "48 hours to make a video game from scratch, as a team. The longest running game jam in the province, at the Science Park."
     },
     "alt_act_gamejam": {
       "es": "Participantes de la Gamejam Alicante 2025 junto al cartel naranja del evento",
@@ -1001,8 +805,8 @@
       "en": "Cienciathon"
     },
     "act_cienciathon_body": {
-      "es": "Un hackathon de ciencia con el Parque Científico de Alicante: retos reales de empresas y grupos de investigación, resueltos en un fin de semana.",
-      "en": "A science hackathon with the Alicante Science Park: real challenges from companies and research groups, solved over a weekend."
+      "es": "Un hackathon de ciencia: retos reales de empresas y grupos de investigación, resueltos en un fin de semana.",
+      "en": "A science hackathon: real problems from companies and research groups, solved in one weekend."
     },
     "alt_act_cienciathon": {
       "es": "Un equipo del Cienciathon 2024 trabajando alrededor de una mesa con portátiles",
@@ -1018,7 +822,7 @@
     },
     "act_talleres_body": {
       "es": "Programar desde cero, impresión 3D, IA en tu propia máquina, la nube de Google. Gratis para socios y casi siempre abiertos a todos.",
-      "en": "Programming from scratch, 3D printing, AI on your own machine, Google’s cloud. Free for members and nearly always open to everyone."
+      "en": "Coding from zero, 3D printing, AI on your own machine, Google Cloud. Free for members and nearly always open to everyone."
     },
     "alt_act_talleres": {
       "es": "Socios de Multitec visitando el laboratorio de fabricación aditiva de FEMPA",
@@ -1033,8 +837,8 @@
       "en": "Talks and DevFest"
     },
     "act_gdg_body": {
-      "es": "Compartimos casa con Google Developer Group Alicante: charlas cada mes y el DevFest, la cita anual con cientos de asistentes.",
-      "en": "We share a home with Google Developer Group Alicante: a talk every month and DevFest, the annual gathering with hundreds of attendees."
+      "es": "Con Google Developer Group Alicante: charlas cada mes y el DevFest, la cita anual con cientos de asistentes.",
+      "en": "With Google Developer Group Alicante: talks every month and DevFest, the yearly event with hundreds of people."
     },
     "alt_act_gdg": {
       "es": "Ponente en el escenario del DevFest Alicante 2025, con el logo de Multitec en el panel de patrocinadores",
@@ -1049,32 +853,24 @@
       "en": "Camping, LAN party, tournaments"
     },
     "act_comunidad_body": {
-      "es": "La Multiacampada, la Multifiesta, torneos de pádel y noches de LAN. La parte que no cabe en un currículum y es la que más se recuerda.",
-      "en": "The Multiacampada, the Multifiesta, padel tournaments and LAN nights. The part that never fits on a CV and is the part people remember."
+      "es": "La Multiacampada, la Multifiesta, torneos de pádel y noches de LAN. Lo que no cabe en un currículum y más se recuerda.",
+      "en": "The Multiacampada camping trip, the Multifiesta, padel tournaments and LAN nights. It does not fit on a CV and it is what people remember."
     },
     "alt_act_comunidad": {
       "es": "Socios reunidos en la Multifiesta de 2025",
       "en": "Members gathered at the 2025 Multifiesta"
-    },
-    "casa_kicker": {
-      "es": "Nuestro local",
-      "en": "Our place"
     },
     "casa_title": {
       "es": "La Multicasa",
       "en": "The Multicasa"
     },
     "casa_lede": {
-      "es": "Un espacio para socios en el Colegio Mayor de la Universidad de Alicante, junto a la parada de bus del Aulario II: para estudiar, montar cosas, jugar y quedar.",
-      "en": "A members’ space at the University of Alicante halls of residence, next to the Aulario II bus stop: to study, build things, play and meet up."
+      "es": "El local de los socios, en el Colegio Mayor de la Universidad de Alicante, junto a la parada de bus del Aulario II.",
+      "en": "The members’ own room, in the Colegio Mayor of the University of Alicante, next to the Aulario II bus stop."
     },
     "casa_note": {
-      "es": "Se abre para los socios; los avisos de apertura llegan por los grupos de la asociación.",
-      "en": "It opens for members; opening notices go out through the association’s groups."
-    },
-    "casa_caption": {
-      "es": "Los socios de Multitec, en una de las quedadas de la asociación.",
-      "en": "Multitec members at one of the association’s get-togethers."
+      "es": "Abre para los socios. Los avisos llegan por los grupos.",
+      "en": "Open to members. Opening times are posted in the groups."
     },
     "alt_multicasa": {
       "es": "Gran grupo de socios de Multitec con la camiseta de la asociación bajo un arco de piedra",
@@ -1083,10 +879,6 @@
     "join_kicker": {
       "es": "Hazte socio",
       "en": "Join"
-    },
-    "join_lede": {
-      "es": "Una cuota al año, la junta te da el alta y ya estás dentro: el local, tu cuenta @multitecua.com, los grupos, el servidor y todo lo que hagamos este curso.",
-      "en": "One fee a year, the board signs you up and you are in: the place, your @multitecua.com account, the groups, the server and everything we do this year."
     },
     "price_amount": {
       "es": "{fee}",
@@ -1124,33 +916,9 @@
       "es": "Ver las preguntas frecuentes",
       "en": "Read the FAQ"
     },
-    "perks_title": {
-      "es": "Qué incluye ser socio",
-      "en": "What membership includes"
-    },
     "insc_benefit_11": {
       "es": "Servidor de Minecraft de la asociación, solo para socios",
       "en": "The association’s Minecraft server, members only"
-    },
-    "members_kicker": {
-      "es": "Ya eres socio",
-      "en": "Already a member"
-    },
-    "press_kicker": {
-      "es": "En los medios",
-      "en": "In the press"
-    },
-    "press_hint": {
-      "es": "Desliza para ver más noticias",
-      "en": "Swipe for more stories"
-    },
-    "faq_kicker": {
-      "es": "Dudas frecuentes",
-      "en": "Common questions"
-    },
-    "contact_kicker": {
-      "es": "Habla con nosotros",
-      "en": "Talk to us"
     },
     "contact_telegram_label": {
       "es": "Telegram",
@@ -1205,8 +973,8 @@
       "en": "Cohetes Multitec"
     },
     "act_cohetes_body": {
-      "es": "Diseñamos, construimos y lanzamos cohetes de alta potencia con aviónica propia. Lucentum voló a 459 m en una competición universitaria L1. El siguiente apunta a unos 2.400 m.",
-      "en": "We design, build and fly high-power rockets with our own avionics. Lucentum flew to 459 m at a university L1 competition. The next one aims at about 2,400 m."
+      "es": "Cohetes de alta potencia con aviónica propia. Lucentum voló a esta altura en una competición universitaria L1.",
+      "en": "High-power rockets with avionics built in house. Lucentum reached this height in an L1 university contest."
     },
     "evp_title": {
       "es": "Eventos | MultitecUA",
@@ -1455,6 +1223,110 @@
     "evp_all_title": {
       "es": "Todos los eventos",
       "en": "All the events"
+    },
+    "theme_toggle": {
+      "es": "Cambiar entre claro y oscuro",
+      "en": "Switch between light and dark"
+    },
+    "nav_language": {
+      "es": "Idioma",
+      "en": "Language"
+    },
+    "altitude_unit": {
+      "es": "m de altura",
+      "en": "m up"
+    },
+    "act_link": {
+      "es": "Ver sus eventos",
+      "en": "See the events"
+    },
+    "casa_sub": {
+      "es": "Aquí debajo cabe todo el mundo.",
+      "en": "There is room for everyone under here."
+    },
+    "casa_1": {
+      "es": "Mesas para estudiar",
+      "en": "Tables to study at"
+    },
+    "casa_2": {
+      "es": "Impresoras 3D de resina y filamento",
+      "en": "Resin and filament 3D printers"
+    },
+    "casa_3": {
+      "es": "Arduinos y material de electrónica",
+      "en": "Arduinos and electronics parts"
+    },
+    "casa_4": {
+      "es": "Proyector y Wii con catálogo completo",
+      "en": "Projector and a Wii with every game"
+    },
+    "casa_5": {
+      "es": "Sitio para eventos y quedadas",
+      "en": "Space for events and meetups"
+    },
+    "casa_6": {
+      "es": "Ordenadores retirados para montar tu servidor Linux",
+      "en": "Retired computers to build your own Linux server"
+    },
+    "casa_7": {
+      "es": "Nevera, microondas y cafetera",
+      "en": "Fridge, microwave and coffee maker"
+    },
+    "join_crowd": {
+      "es": "Más de {members} personas sujetan esta tela.",
+      "en": "More than {members} people are holding this cloth."
+    },
+    "join_step": {
+      "es": "Pagas, la junta te da el alta en menos de 48 horas y ya estás dentro.",
+      "en": "You pay, the board approves you in under 48 hours and you are in."
+    },
+    "join_o1": {
+      "es": "Tu camiseta",
+      "en": "Your T-shirt"
+    },
+    "join_o2": {
+      "es": "La Multicasa",
+      "en": "The Multicasa"
+    },
+    "join_o3": {
+      "es": "Cuenta @multitecua.com con 1 TB",
+      "en": "@multitecua.com account with 1 TB"
+    },
+    "join_o4": {
+      "es": "Servidor de Minecraft",
+      "en": "Minecraft server"
+    },
+    "join_all": {
+      "es": "Todo lo que incluye",
+      "en": "Everything included"
+    },
+    "faq_b12_label": {
+      "es": "Cuenta @multitecua.com:",
+      "en": "@multitecua.com account:"
+    },
+    "faq_b12": {
+      "es": "Correo y 1 TB de Google Drive.",
+      "en": "Email and 1 TB of Google Drive."
+    },
+    "faq_b13_label": {
+      "es": "Claude Max a mitad de precio:",
+      "en": "Claude Max at half price:"
+    },
+    "faq_b13": {
+      "es": "Por el acuerdo de la asociación con Anthropic (<a href=\"https://claude.multitecua.com\">claude.multitecua.com</a>).",
+      "en": "Through the association’s agreement with Anthropic (<a href=\"https://claude.multitecua.com\">claude.multitecua.com</a>)."
+    },
+    "last_title": {
+      "es": "El siguiente cohete apunta a unos 2.400 m.",
+      "en": "The next rocket aims for about 2,400 m."
+    },
+    "last_sub": {
+      "es": "¿Te apuntas?",
+      "en": "Are you in?"
+    },
+    "last_alt": {
+      "es": "2.400",
+      "en": "2,400"
     }
   }
 }

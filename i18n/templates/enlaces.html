@@ -9,10 +9,12 @@
         content="{{enl_meta_description}}">
     <meta name="author" content="MultitecUA" />
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#F6F6F6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1E2121" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href="{{@canonical}}">
 
     <title>{{enl_title}}</title>
-    <link rel="shortcut icon" type="image/x-icon" href="../assets/v25/images/favicon.webp" />
+    <link rel="shortcut icon" type="image/x-icon" href="../assets/v26/images/favicon.webp" />
 
     <meta property="og:locale" content="{{@og_locale}}">
     <meta property="og:locale:alternate" content="{{@og_locale_alt}}">
@@ -35,17 +37,19 @@
     <meta name="twitter:image" content="https://multitecua.com/assets/images/og-card.jpg">
 
     <!-- CSS Resources -->
-        <link href="../assets/v25/css/style.css" rel="stylesheet">
-    <link href="../assets/v25/css/enlaces.css" rel="stylesheet">
+    <script src="../assets/v26/js/theme.js"></script>
+    <link href="../assets/v26/css/style.css" rel="stylesheet">
+    <link href="../assets/v26/css/enlaces.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="enl">
+    <a class="skip" href="#main">{{skip_link}}</a>
     <!-- Every icon on this page, inline. They came from Font Awesome 6 on a public CDN:
-         a stylesheet plus two webfonts, 212,733 B measured at 390px, for 9 glyphs — and a
+         a stylesheet plus two webfonts, 212,733 B measured at 390px, for 9 glyphs: and a
          third-party request on a page whose entire job is to be tapped once from an
          Instagram bio. Brand marks are Simple Icons (CC0); the rest are Font Awesome
          Free 6 (icons: CC BY 4.0, fontawesome.com/license/free). -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" focusable="false"><defs>
         <symbol id="ic-user-plus" viewBox="0 -64 640 640"><path d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3zM504 312l0-64-64 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l64 0 0-64c0-13.3 10.7-24 24-24s24 10.7 24 24l0 64 64 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-64 0 0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></symbol>
         <symbol id="ic-globe" viewBox="0 0 512 512"><path d="M352 256c0 22.2-1.2 43.6-3.3 64l-185.3 0c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64l185.3 0c2.2 20.4 3.3 41.8 3.3 64zm28.8-64l123.1 0c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64l-123.1 0c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32l-116.7 0c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0l-176.6 0c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0L18.6 160C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192l123.1 0c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64L8.1 320C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6l176.6 0c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352l116.7 0zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6l116.7 0z"/></symbol>
         <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 2.8v4.4M16 2.8v4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -56,23 +60,22 @@
         <symbol id="ic-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
     </defs></svg>
 
-    <main class="enlaces-container">
+{{>art_signs}}
+{{>site_head}}
+
+    <main id="main" class="enlaces-container">
+        <svg class="campana-mini" viewBox="-300 -215 600 545" aria-hidden="true" focusable="false"><use href="#campana-lado"></use></svg>
         <!-- The page's only heading level 1. The logo is the visible title, so this
              is announced and not drawn: without it the outline started at h3. -->
-        <h1 class="sr-only">{{enl_h1}}</h1>
-        <div class="logo-container">
-            <img src="../assets/v25/images/multitec-logo.webp" alt="{{alt_logo_short}}" width="1080" height="200"
-                loading="eager">
-        </div>
+        <h1 class="enl-h1">{{enl_h1}}</h1>
 
         <p class="description">{{enl_description}}</p>
 
-        <a href="{{@alt_href}}" class="lang-switch" hreflang="{{@alt_lang}}" lang="{{@alt_lang}}" aria-label="{{@alt_aria}}"><svg class="ic-fa" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>{{@alt_endonym}}</a>
 
         <!-- SECCIÓN 1: INSCRIPCIÓN -->
         <section class="links-container">
             <!-- Audit item 3.1. This pointed at a forms.gle Google Form, which
-                 answers 401 to anyone not signed in to the right Google account — measured
+                 answers 401 to anyone not signed in to the right Google account: measured
                  2026-08-29, and again the same day from this host. It is the single button
                  every visitor arriving from the Instagram bio is meant to press, so the whole
                  conversion path from Instagram was dead. It now goes to the page that takes
@@ -140,6 +143,18 @@
             </div>
         </section>
     </main>
+
+    <footer class="site-foot">
+        <div class="wrap">
+{{>site_foot}}
+            <div class="foot-grid">
+                <a class="foot-lang" href="{{@alt_href}}" hreflang="{{@alt_lang}}" lang="{{@alt_lang}}" aria-label="{{@alt_aria}}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-globe"></use></svg>{{@alt_endonym}}</a>
+                <p class="foot-copy">{{footer_copy}}</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/v26/js/script.js" defer></script>
 </body>
 
 </html>

@@ -1,8 +1,8 @@
-/* script.js — multitecua.com. Vanilla, no jQuery (removed 2026-09-05 with Bootstrap 3).
+/* script.js - multitecua.com. Vanilla, no jQuery (removed 2026-09-05 with Bootstrap 3).
  *
  * Three small jobs and one big one. The small ones: a hairline under the sticky header
  * once the page has scrolled, the phone menu, and closing that menu when a choice is
- * made. The FAQ needs nothing here any more — it is <details>/<summary>, which the
+ * made. The FAQ needs nothing here any more - it is <details>/<summary>, which the
  * browser opens with a mouse, a keyboard or a screen reader on its own. The big one is
  * the events wheel, unchanged from 2026-08-31 and documented where it starts.
  *
@@ -76,13 +76,18 @@
     if (local.length) {
         // every section of the page counts, so reading one that has no entry in the row
         // (the hero, the events wheel) marks nothing rather than the one before it
-        var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+        var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[id], .tierra section[id]'));
         var queued = false;
         var mark = function () {
             queued = false;
             var line = (head ? head.getBoundingClientRect().bottom : 0) + 32;
             var current = '';
-            sections.forEach(function (t) { if (t.getBoundingClientRect().top <= line) { current = '#' + t.id; } });
+            var best = -Infinity;
+            sections.forEach(function (t) {
+                // two sections side by side share a top: the one that was asked for wins, else the first
+                var y = Math.round(t.getBoundingClientRect().top);
+                if (y <= line && (y > best || (y === best && location.hash === '#' + t.id))) { best = y; current = '#' + t.id; }
+            });
             local.forEach(function (a) {
                 if (a.getAttribute('href') === current) { a.setAttribute('aria-current', 'location'); } else { a.removeAttribute('aria-current'); }
             });
@@ -90,6 +95,7 @@
         window.addEventListener('scroll', function () {
             if (!queued) { queued = true; window.requestAnimationFrame(mark); }
         }, { passive: true });
+        window.addEventListener('hashchange', mark);
         mark();
     }
 })();
@@ -149,7 +155,7 @@
     // which is only ever used for ordering and for the has-it-happened test.
     function at(value) {
         // FOUR shapes: 2015, 2026-10, 2026-10-15 and 2026-10-15T17:00. The month is
-        // OPTIONAL, and that is the whole point of this rewrite — it used to require
+        // OPTIONAL, and that is the whole point of this rewrite - it used to require
         // `-MM`, so every year-only card fell out of here, got no state at all, and sat
         // in the middle of the wheel in full colour with no CELEBRADO pill. Five of them.
         // Sergio found it by looking at the page.
@@ -335,7 +341,7 @@
     //
     // This function SCROLLS and nothing else. It used to also move the .is-centred class
     // straight away, and that produced a visible blink: `scroll-behavior` is smooth, so at
-    // the moment of the click the rail has not moved yet — and the very next scroll frame
+    // the moment of the click the rail has not moved yet - and the very next scroll frame
     // turn() found the OLD card still nearest the middle and marked it back. The class
     // ping-ponged, and with it the 8% scale. Measured over CDP: the incoming card lost
     // 39px of height at 83ms and got it back at 172ms, which is exactly the flicker Sergio

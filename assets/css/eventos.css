@@ -40,73 +40,31 @@
 .evp-card[data-cat="social"] { --cat-mark: var(--cat-social); }
 
 /* ---- the dark scheme, for this page only --------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-    body.evp-page {
-        --ink:        var(--mt-grey-5);
-        --ink-raised: color-mix(in srgb, var(--mt-grey-4) 22%, var(--mt-grey-5));
-        --ink-sunken: color-mix(in srgb, var(--mt-grey-4) 40%, var(--mt-grey-5));
-        --line:       var(--mt-grey-4);
-        --text:       var(--mt-grey-1);
-        --text-dim:   var(--mt-grey);
-        /* Rojo 1 is 5.1:1 on Gris 5 but 4.0:1 on the lifted panels, so the dark accent is
-           Rojo 1 mixed toward Blanco: 4.8:1 on a panel, 5.5:1 on the ground. */
-        --accent:     color-mix(in srgb, var(--mt-red-1) 80%, var(--mt-white));
-        --on-accent:  var(--mt-red-5);
-        color-scheme: dark;
-    }
-    .evp-cat-hackathon, .evp-card[data-cat="hackathon"] { --cat-mark: var(--cat-hackathon-dk); }
-    .evp-cat-jam, .evp-card[data-cat="jam"] { --cat-mark: var(--cat-jam-dk); }
-    .evp-cat-taller, .evp-card[data-cat="taller"] { --cat-mark: var(--cat-taller-dk); }
-    .evp-cat-charla, .evp-card[data-cat="charla"] { --cat-mark: var(--cat-charla-dk); }
-    .evp-cat-jornada, .evp-card[data-cat="jornada"] { --cat-mark: var(--cat-jornada-dk); }
-    .evp-cat-social, .evp-card[data-cat="social"] { --cat-mark: var(--cat-social-dk); }
-    body.evp-page main a:not(.btn):hover { color: var(--mt-white); }
-    body.evp-page .btn-quiet:hover, body.evp-page .btn-quiet:focus-visible, body.evp-page .menu-item ul li a.menu-item-cta:hover, body.evp-page .skip:hover { color: var(--on-accent); }
-    /* the closing band is Rojo with white text in both schemes: scope the light tokens to it */
-    body.evp-page .band { --accent: var(--mt-red); --on-accent: var(--mt-white); }
-    .evp-dialog-inner { border: 1px solid var(--line); }
-    body.evp-page .evp-day.is-weekend { background: color-mix(in srgb, var(--mt-grey-5) 45%, var(--ink-raised)); }
-    /* The wordmark is Rojo on paper: on Gris 5 it is 2.1:1. The bar keeps the light scheme
-       so the logo stays legible, and everything below it follows the preference. */
-    body.evp-page .site-head, body.evp-page .menu-item {
-        --ink-raised: var(--mt-white);
-        --ink-sunken: var(--mt-grey-2);
-        --line:       var(--mt-grey-2);
-        --text:       var(--mt-grey-5);
-        --text-dim:   var(--mt-grey-4);
-        --accent:     var(--mt-red);
-        --on-accent:  var(--mt-white);
-        color-scheme: light;
-        background: rgba(246, 246, 246, .94);
-    }
-    body.evp-page .site-head .btn:hover, body.evp-page .site-head .btn:focus-visible { background: var(--mt-red-4); border-color: var(--mt-red-4); color: var(--mt-white); }
-    body.evp-page .btn:hover, body.evp-page .btn:focus-visible { background: var(--mt-white); border-color: var(--mt-white); color: var(--mt-red-4); }
-    body.evp-page .btn-ghost:hover, body.evp-page .btn-ghost:focus-visible { background: transparent; border-color: var(--text); color: var(--text); }
-}
-@media (prefers-color-scheme: light) {
-    body.evp-page { color-scheme: light; }
-}
+/* Dark: the page follows the data-el-mode attribute that theme.js writes, like every other page. */
+[data-el-mode="dark"] .evp-cat-hackathon, [data-el-mode="dark"] .evp-card[data-cat="hackathon"] { --cat-mark: var(--cat-hackathon-dk); }
+[data-el-mode="dark"] .evp-cat-jam, [data-el-mode="dark"] .evp-card[data-cat="jam"] { --cat-mark: var(--cat-jam-dk); }
+[data-el-mode="dark"] .evp-cat-taller, [data-el-mode="dark"] .evp-card[data-cat="taller"] { --cat-mark: var(--cat-taller-dk); }
+[data-el-mode="dark"] .evp-cat-charla, [data-el-mode="dark"] .evp-card[data-cat="charla"] { --cat-mark: var(--cat-charla-dk); }
+[data-el-mode="dark"] .evp-cat-jornada, [data-el-mode="dark"] .evp-card[data-cat="jornada"] { --cat-mark: var(--cat-jornada-dk); }
+[data-el-mode="dark"] .evp-cat-social, [data-el-mode="dark"] .evp-card[data-cat="social"] { --cat-mark: var(--cat-social-dk); }
+[data-el-mode="dark"] .evp-dialog-inner { border: 1px solid var(--line); }
+[data-el-mode="dark"] .evp-day.is-weekend { background: color-mix(in srgb, var(--mt-grey-5) 45%, var(--ink-raised)); }
 
 /* ---- the header band: the brand's red, short, and the panel rises into it ------------- */
 .evp-hero {
     position: relative;
-    overflow: hidden;
-    background: var(--mt-red);
+    background: var(--el-bg);
     color: var(--mt-white);
     padding-top: clamp(28px, 4vw, 48px);
     padding-bottom: calc(clamp(28px, 4vw, 40px) + var(--rise));
 }
 .evp-page { --rise: 48px; }
-.evp-hero h1 { text-transform: uppercase; letter-spacing: .02em; font-size: var(--t-hero); color: var(--mt-white); }
-.evp-hero h1::after { content: ""; display: block; width: 40px; height: 4px; margin-top: var(--s3); background: var(--mt-white); border-radius: 2px; }
+.evp-hero h1 { font-size: var(--t-hero); }
 .evp-lede { margin-top: var(--s3); font-size: var(--t-md); line-height: 1.45; max-width: 52ch; color: var(--mt-grey-1); }
 .evp-hero .wrap { position: relative; z-index: 1; }
 
-/* The brand's one decorative shape, the hexagon, three times at three sizes. */
-.evp-hex { position: absolute; display: block; clip-path: var(--hex); pointer-events: none; }
-.evp-hex-a { width: clamp(180px, 30vw, 420px); aspect-ratio: 1; right: -4%; top: -14%; background: var(--mt-red-3); }
-.evp-hex-b { width: clamp(90px, 14vw, 200px); aspect-ratio: 1; right: 22%; bottom: -12%; background: var(--mt-red-4); }
-.evp-hex-c { width: clamp(50px, 7vw, 100px); aspect-ratio: 1; right: 9%; bottom: 30%; background: var(--mt-grey); }
+/* The cloth behind the title and its hem over the page (partial art_tela). */
+.evp-hero .plegada { z-index: 0; }
 
 /* ---- the page's one panel ---------------------------------------------------------------- */
 .evp-page main .wrap { width: min(var(--wrap), 100%); }
@@ -120,8 +78,7 @@ html.evp-js .evp-app {
     margin-top: calc(-1 * var(--rise));
     background: var(--ink-raised);
     border: 1px solid var(--line);
-    border-radius: var(--r-xl);
-    box-shadow: 0 1px 2px rgba(30, 33, 33, .06), 0 12px 32px rgba(30, 33, 33, .10);
+    border-radius: var(--r);
     overflow: clip;
 }
 .evp-app > .evp-pane-archive { padding-top: var(--s6); }
@@ -130,7 +87,7 @@ html.evp-js .evp-app > .evp-pane-month { padding: 0; }
 
 /* ---- the panel's header: what is next, the month and the views, the filters ---------- */
 .evp-head { padding: var(--s5) var(--s5) 0; }
-.evp-next-h, .evp-cal h3 { font-size: var(--t-sm); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.evp-next-h, .evp-cal h3 { font-size: var(--t-sm); font-weight: 700; color: var(--text-dim); }
 .evp-next-list { display: grid; gap: var(--s3); margin: var(--s3) 0 0; padding: 0; list-style: none; }
 .evp-next-empty { max-width: none; margin-top: var(--s2); color: var(--text-dim); }
 @media (min-width: 1024px) {
@@ -167,7 +124,7 @@ html.evp-js .evp-app > .evp-pane-month { padding: 0; }
 }
 .evp-step { width: var(--tap); padding: 0; border-radius: 50%; }
 .evp-today { margin-right: var(--s1); padding: 0 var(--s4); border: 1.5px solid var(--line); border-radius: 999px; }
-.evp-step:hover, .evp-step:focus-visible { background: var(--ink-sunken); color: var(--accent); }
+.evp-step:hover, .evp-step:focus-visible { background: var(--ink-sunken); color: var(--accent-text); }
 .evp-today:hover, .evp-today:focus-visible { border-color: var(--text); }
 .evp-today[aria-disabled="true"] { color: var(--text-dim); cursor: default; }
 .evp-today[aria-disabled="true"]:hover { border-color: var(--line); }
@@ -230,7 +187,7 @@ html.evp-js .evp-app > .evp-pane-month { padding: 0; }
     padding: 0 var(--s1);
     border: 0;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-text);
     font: inherit;
     font-size: var(--t-sm);
     font-weight: 700;
@@ -395,7 +352,7 @@ html.evp-js .evp-app > .evp-pane-month { padding: 0; }
 .evp-chip-top .evp-pill { min-height: 20px; padding: 0 6px; font-size: 12px; }
 .evp-chip.is-rich > .evp-t { padding: 2px var(--s2) var(--s2); font-weight: 700; }
 .evp-chip.is-rich.is-next { box-shadow: inset 0 0 0 2px var(--accent); }
-.evp-chip.is-rich.is-next time { color: var(--accent); }
+.evp-chip.is-rich.is-next time { color: var(--accent-text); }
 .evp-chip.is-rich.is-tentative { border: 0; padding: 0; box-shadow: inset 0 0 0 1.5px var(--cat-mark); }
 .evp-more-day {
     position: relative;
@@ -455,15 +412,15 @@ html.evp-js .evp-app > .evp-pane-month { padding: 0; }
 
 .evp-daylist-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); max-width: none; padding: 0 var(--s2); font-weight: 700; }
 .evp-agenda { margin: 0; padding: 0; list-style: none; }
-.evp-arow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.evp-arow { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
 .evp-arow:last-child { border-bottom: 0; }
 .evp-adate { padding-top: var(--s2); text-align: center; line-height: 1; }
 .evp-adate b { display: block; font-size: var(--t-lg); font-weight: 700; color: var(--text); }
 .evp-adate span { display: block; margin-top: var(--s1); font-size: var(--t-sm); font-weight: 700; color: var(--text-dim); }
-.evp-adate.is-cont span { margin-top: var(--s2); line-height: 1.2; }
+.evp-adate.is-cont span { margin-top: var(--s2); line-height: 1.2; font-size: .8125rem; font-weight: 500; }
 .evp-arow.is-past .evp-adate { opacity: .6; }
-.evp-arow.is-today .evp-adate b { color: var(--accent); }
-.evp-now { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; font-size: var(--t-sm); font-weight: 700; color: var(--accent); }
+.evp-arow.is-today .evp-adate b { color: var(--accent-text); }
+.evp-now { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; font-size: var(--t-sm); font-weight: 700; color: var(--accent-text); }
 .evp-now::after { content: ""; flex: 1; height: 2px; background: var(--accent); border-radius: 1px; }
 .evp-achips { display: grid; gap: var(--s1); min-width: 0; }
 .evp-achips .evp-thumb { width: 52px; height: 52px; }
@@ -531,10 +488,10 @@ html.evp-js .evp-app > .evp-pane-month { padding: 0; }
 }
 .evp-stamp b { display: block; font-size: var(--t-md); font-weight: 700; color: var(--text); }
 .evp-stamp b.is-year { font-size: var(--t-base); padding-top: var(--s2); padding-bottom: var(--s2); }
-.evp-stamp span { display: block; margin-top: 2px; font-size: var(--t-sm); font-weight: 700; color: var(--accent); }
+.evp-stamp span { display: block; margin-top: 2px; font-size: var(--t-sm); font-weight: 700; color: var(--accent-text); }
 
 .evp-body { flex: 1; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4) var(--s4) var(--s5); }
-.evp-when { max-width: none; font-size: var(--t-sm); font-weight: 700; color: var(--accent); }
+.evp-when { max-width: none; font-size: var(--t-sm); font-weight: 700; color: var(--accent-text); }
 .evp-time::before, .evp-approx::before { content: "\00b7\00a0"; }
 .evp-time, .evp-approx { margin-left: var(--s1); color: var(--text-dim); }
 .evp-title { font-size: var(--t-md); line-height: 1.2; }
@@ -669,7 +626,7 @@ body:has(.evp-dialog[open]) { overflow: hidden; }
 .evp-dialog-title:focus { outline: none; }
 .evp-facts { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: var(--s2) var(--s3); margin: 0; }
 .evp-facts dt { display: flex; }
-.evp-facts dt .ic { width: 22px; height: 22px; color: var(--accent); }
+.evp-facts dt .ic { width: 22px; height: 22px; color: var(--accent-text); }
 .evp-facts dd { margin: 0; font-size: var(--t-md); font-weight: 500; }
 .evp-facts dd:empty, .evp-facts dt:has(+ dd:empty) { display: none; }
 .evp-dialog-summary { max-width: none; font-size: var(--t-md); line-height: 1.45; color: var(--text-dim); }
@@ -746,7 +703,6 @@ body:has(.evp-dialog[open]) { overflow: hidden; }
     .evp-dialog-primary { grid-column: 1 / -1; display: grid; }
     .evp-dialog-actions .btn { justify-content: center; padding-inline: var(--s2); font-size: var(--t-sm); }
     .evp-dialog-actions .evp-dialog-primary .btn { font-size: var(--t-base); }
-    .evp-hex-b, .evp-hex-c { display: none; }
     .evp-field, .evp-field select { width: 100%; }
     .evp-count { margin-left: 0; }
 }
