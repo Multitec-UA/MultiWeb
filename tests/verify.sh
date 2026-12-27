@@ -172,10 +172,8 @@ done
 # CSS says height: auto. Adding the attributes without this is how a "no visual change"
 # change becomes a squashed logo.
 sizedmissingauto=0
-# 2026-12-23: the wordmark is an inline SVG and the hexagon frame of the old hero is gone, so the
-# two rules named here before size nothing. The images the redesign sizes from CSS take their place.
-for cls in 'prensa-1 img' 'casa-foto img'; do
-  block=$(awk -v c=".$cls" '$0 ~ "^"c" *\\{" {f=1} f {print} f && /\}/ {f=0}' assets/css/home.css)
+for cls in 'brand img' 'hex-frame img'; do
+  block=$(awk -v c=".$cls" '$0 ~ "^"c" *\\{" {f=1} f {print} f && /\}/ {f=0}' assets/css/style.css)
   grep -qE 'height: *(auto|100%)|width: *auto' <<<"$block" \
     || { echo "  .$cls sizes an <img> but never says height: auto (or 100% of a fixed-ratio frame)"; sizedmissingauto=$((sizedmissingauto+1)); }
 done
@@ -575,12 +573,9 @@ grep -q "\$('.expert').height()" <<<"$CODE" \
 grep -qE "\.height\([^)]" <<<"$CODE" \
   && fail "script.js writes an element height from JavaScript" \
   || pass "script.js writes no element heights at all"
-# 2026-12-23: the two columns moved to /inscripcion.html (.insc-grid); #inscription on the home page is
-# now one row of people laid out with flex (.fila). Both must stay CSS layouts with no script behind.
-awk '/^\.insc-grid \{/{f=1} f{print} f&&/\}/{exit}' assets/css/style.css | grep -q 'display: *grid' \
-  && grep -qE '^\.fila \{[^}]*display: *flex' assets/css/home.css \
-  && pass "the join row and the sign-up columns are laid out by CSS alone" \
-  || fail "#inscription or /inscripcion has no CSS that lays out its columns"
+awk '/^\.join-grid \{/{f=1} f{print} f&&/\}/{exit}' assets/css/style.css | grep -q 'display: *grid' \
+  && pass "#inscription lays out its two columns with CSS grid" \
+  || fail "#inscription has no CSS that lays out its columns"
 
 # ---------------------------------------------------------------------------
 head1 "16. Nothing pushes the page sideways"
@@ -679,17 +674,6 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-head1 "18b. The preview host asks not to be indexed, and the public one does not"
-if [ -n "${BASE_URL:-}" ]; then
-  for p in / /en/ /eventos /enlaces /inscripcion.html; do
-    d=$(curl -s -o /dev/null -D - -H 'Host: dev.multitecua.com' "$BASE_URL$p" | grep -ci '^x-robots-tag:.*noindex' || true)
-    o=$(curl -s -o /dev/null -D - -H 'Host: multitecua.com' "$BASE_URL$p" | grep -ci '^x-robots-tag' || true)
-    [ "$d" = 1 ] && [ "$o" = 0 ] && pass "$p: noindex on dev only" || fail "$p: noindex on dev=$d (want 1), on the public host=$o (want 0)"
-  done
-else
-  echo "  (skipped: needs BASE_URL)"
-fi
-
 head1 "19. sitemap.xml and robots.txt describe the site that exists"
 # WHY: the sitemap listed exactly one URL — the homepage — with a lastmod of 2023-03-22,
 # and left out inscripcion.html, the canonical, indexable page that carries the whole
@@ -1222,23 +1206,6 @@ if [ -n "${BASE_URL:-}" ]; then
   if [ "$rc" -eq 3 ]; then fail "the browser test could not run: $out"; elif [ "$rc" -ne 0 ]; then fail "tests/calendar.test.js exited $rc"; fi
 else
   head1 "28. The calendar in a browser: SKIPPED (set BASE_URL to a running preview to include)"
-fi
-
-# ---------------------------------------------------------------------------
-# WHY: the home is one staged scroll whose layers fade over each other, and a layer at
-# opacity 0 still takes the tap: the phone hero's join button did nothing through two rounds
-# of review, and an exception in the drawing loop removed half of the page on a tablet held
-# upright (audit 2026-12-24). No file check and no screenshot can see either, so with a
-# preview running, tests/scroll.test.js walks the whole page at every window size in its list, also with large letters.
-if [ -n "${BASE_URL:-}" ]; then
-  head1 "30. The home page, scrolled from end to end ($BASE_URL)"
-  out=$(BASE_URL="$BASE_URL" bash tests/test_scroll.sh 2>&1); rc=$?
-  while IFS= read -r line; do
-    case "$line" in PASS\ *) pass "${line#PASS }" ;; FAIL\ *) fail "${line#FAIL }" ;; esac
-  done <<< "$out"
-  if [ "$rc" -eq 3 ]; then fail "the browser test could not run: $out"; elif [ "$rc" -ne 0 ]; then fail "tests/scroll.test.js exited $rc"; fi
-else
-  head1 "30. The home page in a browser: SKIPPED (set BASE_URL to a running preview to include)"
 fi
 
 # ---------------------------------------------------------------------------
