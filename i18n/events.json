@@ -154,9 +154,9 @@
       "category": "jam",
       "role": "organiza",
       "audience": "publico",
-      "start": "2027-01-29",
-      "end": "2027-01-31",
-      "tentative": true,
+      "start": "2027-01-29T17:00",
+      "end": "2027-01-31T14:00",
+      "tentative": false,
       "image": "events/logo-gamejam.webp",
       "image_kind": "logo",
       "link": "https://gamejam.multitecua.com/",
@@ -165,12 +165,12 @@
         "en": "XIV Gamejam Alicante"
       },
       "summary": {
-        "es": "La siguiente Gamejam, dentro de la semana mundial de la Global Game Jam. Fin de semana y sede todavía por confirmar.",
-        "en": "The next Gamejam, inside the worldwide Global Game Jam week. The weekend and the venue are still to be confirmed."
+        "es": "Cuarenta y ocho horas para crear un videojuego en equipo, como sede de la Global Game Jam. Entrada de cinco euros; trae tu ordenador.",
+        "en": "Forty-eight hours to make a video game as a team, at an official Global Game Jam site. Entry is five euros; bring your own computer."
       },
       "location": {
-        "es": "Alicante",
-        "en": "Alicante"
+        "es": "Parque Científico de Alicante",
+        "en": "Alicante Science Park"
       },
       "image_alt": {
         "es": "Escudo de la Game Jam Alicante, usado mientras no hay cartel de esta edición",
