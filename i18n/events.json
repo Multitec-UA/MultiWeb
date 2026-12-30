@@ -3416,6 +3416,35 @@
       }
     },
     {
+      "id": "doeactua-2027",
+      "series": "doeactua",
+      "category": "jornada",
+      "role": "colabora",
+      "audience": "publico",
+      "start": "2027-01-27T15:00",
+      "end": "2027-01-30T14:00",
+      "tentative": false,
+      "image": "events/doeactua-2027.webp",
+      "image_kind": "poster",
+      "link": "https://centroempleo.ua.es/es/emprendimiento/ua-emprende-lab/doeactua/doeactua-2027.html",
+      "title": {
+        "es": "DOEACTUA 2027",
+        "en": "DOEACTUA 2027"
+      },
+      "summary": {
+        "es": "Cuatro días para convertir una idea en un proyecto. Multitec lleva un escape room el miércoles 27 a las 17:45. Inscripción hasta el día 25.",
+        "en": "Four days to turn an idea into a real project. Multitec brings an escape room on Wednesday 27 at 17:45. Sign up before noon on the 25th."
+      },
+      "location": {
+        "es": "Parque Científico de Alicante",
+        "en": "Alicante Science Park"
+      },
+      "image_alt": {
+        "es": "Cartel de DOEACTUA: una persona corre hacia una ciudad al atardecer, con las fechas del 27 al 30 de enero",
+        "en": "DOEACTUA poster: a person running towards a city at sunset, with the dates 27 to 30 January 2027"
+      }
+    },
+    {
       "id": "quiero-ser-ingeniera-2023",
       "series": "quiero-ser-ingeniera",
       "category": "taller",
