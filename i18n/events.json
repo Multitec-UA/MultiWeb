@@ -4024,6 +4024,35 @@
         "es": "Ilustración de colores planos que representa un taller, mientras no hay foto de este evento",
         "en": "A flat-colour illustration standing in for a workshop, until this event has a photograph"
       }
+    },
+    {
+      "id": "alcanzando-las-estrellas-2027",
+      "series": "jornadas",
+      "category": "jornada",
+      "role": "difunde",
+      "audience": "publico",
+      "start": "2027-02-25",
+      "end": null,
+      "tentative": false,
+      "image": "events/ill-jornada-c.svg",
+      "image_kind": "illustration",
+      "link": null,
+      "title": {
+        "es": "Alcanzando las Estrellas",
+        "en": "Alcanzando las Estrellas"
+      },
+      "summary": {
+        "es": "Una tarde de ponencias y mesas redondas: equipos, asociaciones, empresas e instituciones del sector espacial presentan sus proyectos. Abierta a todos.",
+        "en": "An afternoon of talks and round tables: teams, associations, companies and institutions from the space sector present their projects. Open to all."
+      },
+      "location": {
+        "es": "Instituto de la Ingeniería, Madrid",
+        "en": "Instituto de la Ingeniería, Madrid"
+      },
+      "image_alt": {
+        "es": "Ilustración de colores planos que representa una jornada, mientras no hay foto de este evento",
+        "en": "A flat-colour illustration standing in for an open day, until this event has a photograph"
+      }
     }
   ]
 }
